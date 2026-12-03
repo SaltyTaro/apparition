@@ -7,7 +7,8 @@
       "text": "of job postings on Greenhouse's platform were ghost listings: roles posted with no hiring activity behind them (18.9% in Q2 2024).",
       "definition": "Greenhouse internal platform data; not a measure of all US postings.",
       "source": "Greenhouse analysis, reported by Entrepreneur",
-      "url": "https://www.entrepreneur.com/business-news/ghost-job-listings-on-the-rise-how-to-spot-avoid-experts/485494"
+      "url": "https://www.entrepreneur.com/business-news/ghost-job-listings-on-the-rise-how-to-spot-avoid-experts/485494",
+      "retrievedAt": "2026-12-03T19:30:00Z"
     },
     {
       "id": "clarify-2026",
@@ -15,7 +16,8 @@
       "text": "of 176,268 active US listings studied in February 2026 had stayed up 30 days or more; 4% had been active four months or longer.",
       "definition": "Clarify Capital flags a listing active 30+ days as a possible ghost job.",
       "source": "Clarify Capital, Ghost Jobs 2026",
-      "url": "https://clarifycapital.com/ghost-jobs-2026"
+      "url": "https://clarifycapital.com/ghost-jobs-2026",
+      "retrievedAt": "2026-12-03T19:30:00Z"
     },
     {
       "id": "resumegenius-2026",
@@ -23,7 +25,8 @@
       "text": "of 1,000 active US job seekers said they had run into postings they believed weren't real or were misleading.",
       "definition": "Self-reported survey (Pollfish, March 2026).",
       "source": "Resume Genius, Job Seeker Insights Report 2026",
-      "url": "https://resumegenius.com/blog/job-hunting/job-seeker-insights-report-2026"
+      "url": "https://resumegenius.com/blog/job-hunting/job-seeker-insights-report-2026",
+      "retrievedAt": "2026-12-03T19:30:00Z"
     },
     {
       "id": "resumebuilder",
@@ -31,7 +34,8 @@
       "text": "of recent US job seekers said they had seen a posting they suspected wasn't tied to an active hiring need.",
       "definition": "Self-reported survey of 1,011 US adults.",
       "source": "ResumeBuilder.com",
-      "url": "https://www.resumebuilder.com/ghost-jobs/"
+      "url": "https://www.resumebuilder.com/ghost-jobs/",
+      "retrievedAt": "2026-12-03T19:30:00Z"
     },
     {
       "id": "ontario-2026",
@@ -39,7 +43,8 @@
       "text": "Ontario requires publicly advertised postings to say whether they are for an existing vacancy (employers with 25+ employees).",
       "definition": "Employment Standards Act, 2000, publicly advertised job postings.",
       "source": "Government of Ontario",
-      "url": "https://www.ontario.ca/document/your-guide-employment-standards-act-0/requirements-related-publicly-advertised-job"
+      "url": "https://www.ontario.ca/document/your-guide-employment-standards-act-0/requirements-related-publicly-advertised-job",
+      "retrievedAt": "2026-12-03T19:30:00Z"
     },
     {
       "id": "us-federal",
@@ -47,7 +52,9 @@
       "text": "In the US, posting a job you don't intend to fill isn't prohibited by federal law; New Jersey (S2136) and California (AB 1251) have bills pending.",
       "definition": "Status as of late 2026.",
       "source": "Congressional Research Service, In Focus IF12977",
-      "url": "https://www.everycrsreport.com/reports/IF12977.html"
+      "url": "https://www.everycrsreport.com/reports/IF12977.html",
+      "retrievedAt": "2026-12-03T19:30:00Z"
     }
-  ]
+  ],
+  "retrievedAt": "2026-12-03T19:30:00Z"
 }

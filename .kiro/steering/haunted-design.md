@@ -24,7 +24,7 @@ Interpolate continuously from the score; the table gives anchor points.
   evidence on the card beneath it.
 - **Keyboard focus is also the lantern**: focusing a card lights it and reveals its evidence.
   Everything the lantern shows must be reachable by keyboard and screen reader.
-- A **"Show only the living"** toggle hides postings above the Alive band.
+- A **"Show only the living"** toggle hides postings in the Haunted and Likely ghost bands (it keeps Alive and Restless).
 
 ## Accessibility (non-negotiable)
 
