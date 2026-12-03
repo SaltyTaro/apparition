@@ -1,0 +1,20 @@
+# dependencies and builds
+node_modules/
+.next/
+dist/
+build/
+coverage/
+*.tsbuildinfo
+
+# secrets: never commit
+.env
+.env.*
+!.env.example
+
+# local caches (the census dataset itself IS committed under census/data/)
+.cache/
+census/raw/
+*.log
+.DS_Store
+
+# NOTE: .kiro/ must stay committed (hackathon rule). Do not ignore it or its subfolders.
