@@ -1,0 +1,28 @@
+{
+  "name": "apparition",
+  "version": "0.1.0",
+  "private": true,
+  "type": "module",
+  "description": "Shows whether a job posting is likely a ghost job, with a sourced evidence item for every fact.",
+  "license": "MIT",
+  "workspaces": [
+    "packages/*",
+    "apps/*"
+  ],
+  "engines": {
+    "node": ">=24"
+  },
+  "scripts": {
+    "test": "vitest --run --passWithNoTests",
+    "test:props": "vitest --run --passWithNoTests .props.test.ts",
+    "typecheck": "npm run typecheck --workspaces --if-present",
+    "lint": "eslint ."
+  },
+  "devDependencies": {
+    "@types/node": "^24.0.0",
+    "eslint": "^9.0.0",
+    "typescript": "^5.9.0",
+    "typescript-eslint": "^8.0.0",
+    "vitest": "^3.2.0"
+  }
+}

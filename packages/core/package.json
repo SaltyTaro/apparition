@@ -1,0 +1,23 @@
+{
+  "name": "@apparition/core",
+  "version": "0.1.0",
+  "private": true,
+  "type": "module",
+  "description": "ATS adapters, normalized postings, signals, score and evidence for Apparition.",
+  "license": "MIT",
+  "exports": {
+    ".": "./src/index.ts"
+  },
+  "engines": {
+    "node": ">=24"
+  },
+  "scripts": {
+    "test": "vitest --run",
+    "test:props": "vitest --run --passWithNoTests .props.test.ts",
+    "typecheck": "tsc --noEmit"
+  },
+  "devDependencies": {
+    "fast-check": "^4.3.0",
+    "vitest": "^3.2.0"
+  }
+}

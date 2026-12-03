@@ -1,0 +1,15 @@
+{
+  "sourceUrl": "https://api.lever.co/v0/postings/palantir?mode=json",
+  "retrievedAt": "2026-12-03T19:03:27.949Z",
+  "method": "GET",
+  "userAgent": "Apparition/0.1 (+https://github.com/SaltyTaro/apparition)",
+  "httpStatus": 200,
+  "originalPostingCount": 304,
+  "keptPostingCount": 15,
+  "trimming": "Kept 15 of 304 postings with every field path and value type of the original response; strings longer than 2000 chars cut to at most 2000.",
+  "oldPostingsInOriginal": 180,
+  "oldPostingsKept": 10,
+  "notes": [
+    "No posting in the recorded response has a salaryRange field."
+  ]
+}
