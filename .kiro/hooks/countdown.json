@@ -1,0 +1,13 @@
+{
+  "version": "v1",
+  "hooks": [
+    {
+      "name": "countdown",
+      "description": "At session start, print the time left until the Kiroween 2026 deadline (2026-12-04T22:00:00Z).",
+      "trigger": "SessionStart",
+      "action": { "type": "command", "command": "node scripts/hooks/countdown.mjs" },
+      "timeout": 10,
+      "enabled": true
+    }
+  ]
+}

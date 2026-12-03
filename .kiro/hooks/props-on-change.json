@@ -1,0 +1,14 @@
+{
+  "version": "v1",
+  "hooks": [
+    {
+      "name": "props-on-change",
+      "description": "After a write under packages/core/src/, run the fast-check property tests (npm run -s test:props --workspace packages/core) and print a pass/fail summary. Skips if the script does not exist yet.",
+      "trigger": "PostToolUse",
+      "matcher": "write",
+      "action": { "type": "command", "command": "node scripts/hooks/props-on-change.mjs" },
+      "timeout": 150,
+      "enabled": true
+    }
+  ]
+}

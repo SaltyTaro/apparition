@@ -1,0 +1,14 @@
+{
+  "version": "v1",
+  "hooks": [
+    {
+      "name": "allow-readonly-fetch",
+      "description": "Auto-allow read-only curl GETs to boards-api.greenhouse.io, api.lever.co, api.eu.lever.co, api.ashbyhq.com and web.archive.org. Anything else defers to the normal permission prompt.",
+      "trigger": "PermissionRequest",
+      "matcher": "shell",
+      "action": { "type": "command", "command": "node scripts/hooks/allow-readonly-fetch.mjs" },
+      "timeout": 10,
+      "enabled": true
+    }
+  ]
+}

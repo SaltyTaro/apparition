@@ -1,0 +1,14 @@
+{
+  "version": "v1",
+  "hooks": [
+    {
+      "name": "voice-guard",
+      "description": "Block writes to apps/web/** or content/** whose text calls a posting or employer fake, a scam, fraud, a liar or lying (product.md voice rule). Exit 2 blocks the write.",
+      "trigger": "PreToolUse",
+      "matcher": "write",
+      "action": { "type": "command", "command": "node scripts/hooks/voice-guard.mjs" },
+      "timeout": 10,
+      "enabled": true
+    }
+  ]
+}

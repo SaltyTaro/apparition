@@ -1,0 +1,13 @@
+{
+  "version": "v1",
+  "hooks": [
+    {
+      "name": "stop-check",
+      "description": "When the agent stops, run npm run typecheck (if the root package.json defines it) and print the result.",
+      "trigger": "Stop",
+      "action": { "type": "command", "command": "node scripts/hooks/stop-check.mjs" },
+      "timeout": 150,
+      "enabled": true
+    }
+  ]
+}
