@@ -16,7 +16,17 @@ rule, ats-adapters, legal-signals). Reuse `packages/core`'s public API; do not d
   - Each match records the matched notice's original name, so the evidence shows exactly what matched.
 - **Run:** score every posting with core's `score()`, with a fixed `now` passed as an argument. The run is deterministic given its inputs.
 - **Outputs**, under `census/data/`:
-  - `census-summary.json`:
+  - `census-summary.json`. **Contract with the web app:** the file must match the `CensusSummary`
+    interface in `.kiro/specs/haunted-ui/design.md` ("Data Models", `lib/census-schema.ts`) and pass
+    `parseCensusSummary` in `apps/web/lib/census-schema.ts` unchanged: `edition: "2026"`,
+    `generatedAt` (Epoch_Ms), `sourceNote`, `companies`, `postings`,
+    `headline { pctOver90Days, pctOver365Days, pctInCloneGroups, ontarioNoStatementPct? }`,
+    `ageHistogram [{ fromDays, toDays?, count }]`, `byProvider [{ provider, companies, postings, pctOver90Days }]`,
+    `evergreenPhrases [{ phrase, postings }]`, `ontario { postingsInOntario, withStatement, withoutStatement }`,
+    `companyRows [{ provider, board, companyName?, postings, medianAgeDays?, pctOver90Days?, boardSourceUrl (https:), retrievedAt (Epoch_Ms) }]`,
+    `csvFile` (a plain basename in `census/data/`, here `"postings.csv"`) and `license: "CC BY 4.0"`.
+    Extra fields are allowed and the items below go in them. Add a test that runs the real
+    `parseCensusSummary` on the generated file. It contains:
     - totals (boards, companies, postings)
     - median age
     - % open over 30, 90 and 365 days

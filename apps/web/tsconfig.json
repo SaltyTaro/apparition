@@ -16,7 +16,9 @@
     "next-env.d.ts",
     ".next/types/**/*.ts",
     "next.config.ts",
+    "proxy.ts",
     "vitest.config.ts",
+    "playwright.config.ts",
     "lib/**/*.ts",
     "lib/**/*.tsx",
     "server/**/*.ts",
@@ -28,5 +30,6 @@
     "test/**/*.tsx",
     "e2e/**/*.ts"
   ],
-  "exclude": ["node_modules", ".next"]
+  "exclude": ["node_modules", ".next"],
+  "references": [{ "path": "./tsconfig.core.json" }]
 }

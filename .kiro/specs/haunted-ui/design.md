@@ -1024,8 +1024,12 @@ within that render every occurrence that came from the same entity key shows the
 distinct keys show distinct labels.
 
 **Preconditions:** every real name has trimmed length ≥ 2 and is not a bounded occurrence within the
-label vocabulary (the word "company", or a word of 1–2 letters). `href` attributes are excluded
-because evidence links must keep working (`haunted-design.md`).
+label vocabulary (the word "company", or a word of 1–2 letters) or within the fixed UI vocabulary
+that never passes through the Masker (component literals and copy, class names, ids, numbers, and
+the verbatim UTC time strings); and distinct entity keys have case-insensitively distinct real
+names (a string shared by two keys, such as one board token on two providers, goes to the key that
+comes first in label order, so it cannot show the other key's label). `href` attributes are
+excluded because evidence links must keep working (`haunted-design.md`).
 
 **Validates: Requirements 24.1, 24.2, 24.3, 24.4**
 

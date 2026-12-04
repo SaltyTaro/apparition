@@ -1,0 +1,636 @@
+/*
+ * ghost.css: the Ghost_Card, its Art_Layer (the spectre) and the Lantern light.
+ * Uses the tokens in styles/tokens.css. Import after tokens.css (root layout, task 8.6).
+ *
+ * ── Rules this file keeps (Requirements 12.6, 13.4, 13.7, 15.2, 15.4, 29.4) ─────────────────────
+ *   - Only .ghost-art (and its own pseudo-elements, which hold no text) gets opacity, filter or
+ *     transform; the aria-hidden .lantern-overlay (no text) also moves by transform and fades. .ghost-card, .ghost-plate and every text element get none of them, ever.
+ *   - Keyframes target .ghost-art only: ghost-drift animates `transform`, ghost-flicker animates
+ *     `opacity`. `filter: blur(var(--art-blur))` is static and only transitions on hero entrance.
+ *   - The whisper is revealed by `clip-path` and a decorative glow, never by text opacity.
+ *   - Stacking: art (--z-art 0) < lantern light (--z-lantern 1) < plate (--z-plate 2). This only
+ *     works if .ghost-card does NOT create a stacking context, so it must never get z-index,
+ *     opacity, transform, filter, isolation, contain, container-type or will-change.
+ *
+ * ── Contract for GhostCard (task 8.3) ──────────────────────────────────────────────────────────
+ *   <article class="ghost-card"
+ *            data-size="grid" | "hero"               required
+ *            data-band="alive" | "restless" | "haunted" | "likely-ghost"   tints the halo
+ *            data-visible="true" | "false"           optional; "false" pauses the art (Lantern sets)
+ *            data-lit="true" | "false"               optional mirror of the whisper's data-lit
+ *            data-entrance="pending" | "done"        hero only, see "Entrance" below
+ *            style="--lit: 0..1"                     optional; continuous lantern warmth (custom
+ *                                                    property only, never opacity/filter/transform)
+ *            aria-labelledby aria-describedby>
+ *     <div class="ghost-art" aria-hidden="true"
+ *          style={artStyleVars(ghostStyle(score, { reducedMotion }))}
+ *          data-drift="on"     only when style.driftPx > 0
+ *          data-flicker="on"   only when artStyleVars(...)["--flicker-delay"] !== "none"
+ *     ></div>                  EMPTY: the spectre, halo, stars and fog are drawn here by CSS.
+ *     <div class="ghost-plate">
+ *       <h3 class="ghost-title" id=…><a href=…>{title}</a></h3>   (the link stretches over the plate)
+ *       <p class="ghost-meta">{locations · age}</p>                optional
+ *       <p class="band-label">{scoreLabel(band, score)}</p>
+ *       <p class="whisper" id=… data-lit="true"|"false">{text} <SourceLink …/></p>
+ *     </div>
+ *   </article>
+ *
+ *   Why attributes for motion: `--flicker-delay: none` is not a valid <time>. Putting it in an
+ *   `animation` list would make the whole declaration invalid at computed-value time and kill the
+ *   drift too. So the animations are opt-in: no data-drift/data-flicker attribute, no animation.
+ *   Missing custom properties fall back to a solid, still spectre (opacity 1, blur 0).
+ *
+ *   Entrance (Requirement 4.4/4.5): a hero card renders data-entrance="pending" (art held at
+ *   opacity 1, blur 0), then after mount (two requestAnimationFrames) sets data-entrance="done";
+ *   the art transitions to its ghost style over 1.2 s. With reduced motion, render "done" at once
+ *   (or omit the attribute). Where `@starting-style` is supported, a hero card mounted without the
+ *   attribute also fades in. Grid cards have no entrance.
+ *
+ * ── Contract for Lantern (task 9.3) ────────────────────────────────────────────────────────────
+ *   <div class="lantern-field">                     wraps the card grid; isolates and clips the light
+ *     <div class="lantern-overlay" aria-hidden="true"
+ *          data-active="true" | "false"             "false" (pointer left, no focus) fades it out
+ *          style="--lx: <px>; --ly: <px>"></div>    pointer position RELATIVE TO the field's
+ *                                                    top-left: clientX - field.getBoundingClientRect().left
+ *     …cards (any wrappers, e.g. ul/li, as long as they create no stacking context)…
+ *   </div>
+ *   The overlay is absolutely positioned inside the field (not position: fixed) so the light is
+ *   clipped to the grid and never tints page text outside it. It moves only by transform and has
+ *   pointer-events: none. --lantern-radius must equal LANTERN_RADIUS_PX in lib/lantern.ts.
+ */
+
+:root {
+  --lantern-radius: 220px; /* = LANTERN_RADIUS_PX */
+  --duration-entrance: 1.2s; /* hero art: solid → its ghost style (Requirement 4.4) */
+  --art-bleed: 32px; /* art overhang: max drift 24px + room for an 8px blur edge */
+}
+
+/* ── The card ─────────────────────────────────────────────────────────────────────────────── */
+
+.ghost-card {
+  --spectre-size: 5.5rem;
+  --spectre-left: 50%;
+  --spectre-top: 1.1rem;
+  --spectre-tilt: 0deg;
+  --halo: rgba(215, 255, 233, 0.16);
+  --window: 8.5rem; /* height of the art window above the plate */
+
+  position: relative; /* containing block for the art; NO z-index (see stacking rule) */
+  display: flex;
+  flex-direction: column;
+  min-width: 0;
+  overflow: hidden; /* clips the drifting, blurred art to the card shape */
+  background-color: var(--night-ink-deep);
+  border: var(--border-hairline);
+  border-radius: 50% 50% var(--radius-lg) var(--radius-lg) / 7.5rem 7.5rem var(--radius-lg)
+    var(--radius-lg); /* a tombstone-window arch over the plate */
+  box-shadow: var(--shadow-md);
+  color: var(--slate-text);
+  transition:
+    box-shadow var(--duration-slow) var(--ease-out),
+    border-color var(--duration-slow) var(--ease-out);
+}
+
+.ghost-card[data-size="hero"] {
+  --spectre-size: clamp(8rem, 6rem + 8vw, 12rem);
+  --spectre-top: 2.25rem;
+  --window: clamp(13rem, 10rem + 10vw, 17rem);
+  min-height: clamp(22rem, 18rem + 14vw, 30rem);
+  border-radius: 14rem 14rem var(--radius-xl) var(--radius-xl) / 9rem 9rem var(--radius-xl)
+    var(--radius-xl);
+  box-shadow: var(--shadow-lg), var(--glow-moon);
+}
+
+/* Wide hero: the spectre floats in a moonlit window on the left, the plate stands on the right. */
+@media (min-width: 52rem) {
+  .ghost-card[data-size="hero"] {
+    --spectre-left: 30%;
+    --spectre-top: 22%;
+    display: grid;
+    grid-template-columns: minmax(0, 1fr) minmax(0, 30rem);
+    border-radius: var(--radius-xl);
+  }
+
+  .ghost-card[data-size="hero"] > .ghost-plate {
+    grid-column: 2;
+    margin-top: 0;
+    border-top: 0;
+    border-left: 1px solid var(--plate-edge);
+    border-radius: 0;
+    justify-content: center;
+    padding: var(--space-7) var(--space-6);
+  }
+}
+
+/* Gentle variety across a grid, so a board reads as a crowd and not a stamp. Static only. */
+.ghost-card:nth-child(3n + 2),
+:nth-child(3n + 2) > .ghost-card {
+  --spectre-left: 40%;
+  --spectre-tilt: -4deg;
+}
+.ghost-card:nth-child(3n),
+:nth-child(3n) > .ghost-card {
+  --spectre-left: 60%;
+  --spectre-tilt: 3deg;
+}
+
+/* The halo colour hints at the band (the text label is the real carrier of the band). */
+.ghost-card[data-band="alive"] {
+  --halo: rgba(244, 184, 96, 0.2);
+}
+.ghost-card[data-band="restless"] {
+  --halo: rgba(159, 180, 216, 0.2);
+}
+.ghost-card[data-band="haunted"] {
+  --halo: rgba(215, 255, 233, 0.18);
+}
+.ghost-card[data-band="likely-ghost"] {
+  --halo: rgba(215, 255, 233, 0.26);
+}
+
+/* Lit by the lantern or by keyboard focus: a candle glow around the card (box-shadow only). */
+.ghost-card[data-lit="true"],
+.ghost-card:has(.whisper[data-lit="true"]),
+.ghost-card:focus-within {
+  border-color: rgba(244, 184, 96, 0.45);
+  box-shadow: var(--shadow-md), var(--glow-candle);
+}
+.ghost-card[data-size="hero"]:is([data-lit="true"], :has(.whisper[data-lit="true"])) {
+  box-shadow: var(--shadow-lg), var(--glow-moon), var(--glow-candle);
+}
+
+/* Keyboard focus is the lantern too: the ring goes on the whole card. */
+.ghost-card:has(:focus-visible) {
+  outline: var(--focus-ring-width) solid var(--focus-ring-color);
+  outline-offset: var(--focus-ring-offset);
+  box-shadow: var(--shadow-md), var(--glow-candle-strong);
+}
+@supports selector(:has(*)) {
+  .ghost-title a:focus-visible {
+    outline: none; /* the card carries the ring instead */
+  }
+}
+
+/* Warm light pooling in the art window as the lantern nears (continuous, via --lit). Sits below
+   the plate, holds no text, and scales its colour alpha by --lit instead of using opacity. */
+@property --lit {
+  syntax: "<number>";
+  inherits: true;
+  initial-value: 0;
+}
+
+.ghost-card::after {
+  content: "";
+  position: absolute;
+  inset: 0;
+  z-index: var(--z-lantern);
+  pointer-events: none;
+  border-radius: inherit;
+  background: radial-gradient(
+    ellipse 70% 55% at var(--spectre-left) 30%,
+    rgba(244, 184, 96, calc(0.22 * var(--lit, 0))) 0%,
+    rgba(201, 119, 46, calc(0.08 * var(--lit, 0))) 45%,
+    transparent 75%
+  );
+}
+.ghost-card:focus-within {
+  --lit: 1; /* focus is the lantern at full strength */
+}
+
+/* ── The Art_Layer: the spectre ───────────────────────────────────────────────────────────── */
+
+.ghost-art {
+  position: absolute;
+  inset: calc(-1 * var(--art-bleed));
+  z-index: var(--z-art);
+  pointer-events: none;
+  overflow: hidden;
+  background:
+    /* the spectre's own glow */
+    radial-gradient(
+      circle at var(--spectre-left) calc(var(--art-bleed) + var(--spectre-top) + var(--spectre-size) * 0.5),
+      var(--halo) 0,
+      transparent calc(var(--spectre-size) * 1.15)
+    ),
+    /* a few far stars */
+    radial-gradient(1.5px 1.5px at 18% 22%, rgba(243, 237, 226, 0.7), transparent 60%),
+    radial-gradient(1.5px 1.5px at 78% 14%, rgba(243, 237, 226, 0.55), transparent 60%),
+    radial-gradient(1.5px 1.5px at 66% 34%, rgba(215, 255, 233, 0.5), transparent 60%),
+    radial-gradient(1.5px 1.5px at 32% 44%, rgba(159, 180, 216, 0.6), transparent 60%),
+    var(--moon-wash),
+    linear-gradient(180deg, var(--night-ink-raised) 0%, var(--night-ink) 55%, var(--night-ink-deep) 100%);
+
+  /* The ghost style. Static: opacity and blur come from artStyleVars. */
+  opacity: var(--art-opacity, 1);
+  filter: blur(var(--art-blur, 0px));
+}
+
+/* The spectre: a friendly sheet ghost with a scalloped hem, drawn in one pseudo-element. */
+.ghost-art::before {
+  content: "";
+  position: absolute;
+  top: calc(var(--art-bleed) + var(--spectre-top));
+  left: var(--spectre-left);
+  width: var(--spectre-size);
+  aspect-ratio: 0.82;
+  translate: -50% 0;
+  rotate: var(--spectre-tilt);
+  border-radius: 50% 50% 0 0 / 42% 42% 0 0;
+  background:
+    /* eyes */
+    radial-gradient(circle at 37% 38%, var(--night-ink) 0 5.5%, transparent 6.5%),
+    radial-gradient(circle at 63% 38%, var(--night-ink) 0 5.5%, transparent 6.5%),
+    /* a small round "oh" */
+    radial-gradient(ellipse 6% 4.5% at 50% 52%, rgba(11, 13, 18, 0.7) 0 70%, transparent 100%),
+    /* candlelit cheeks */
+    radial-gradient(circle at 29% 49%, rgba(244, 184, 96, 0.32) 0, transparent 9%),
+    radial-gradient(circle at 71% 49%, rgba(244, 184, 96, 0.32) 0, transparent 9%),
+    /* the sheet */
+    radial-gradient(
+      ellipse 90% 80% at 42% 24%,
+      #f8fffb 0%,
+      var(--ectoplasm) 42%,
+      rgba(215, 255, 233, 0.78) 78%,
+      rgba(159, 180, 216, 0.55) 100%
+    );
+  /* the body, then four rounded lobes for the hem */
+  mask:
+    linear-gradient(#000 0 0) top / 100% 84% no-repeat,
+    radial-gradient(ellipse 50% 100% at 50% 0, #000 97%, transparent 100%) left bottom / 25% 17%
+      repeat-x;
+}
+
+/* Ground fog the spectre floats over. */
+.ghost-art::after {
+  content: "";
+  position: absolute;
+  inset: auto 0 0 0;
+  height: 60%;
+  background: var(--fog-veil), var(--fog-low);
+}
+
+/* ── Motion: drift (transform) and flicker (opacity), on .ghost-art only ──────────────────── */
+
+@keyframes ghost-drift {
+  0%,
+  100% {
+    transform: translate3d(0, 0, 0) rotate(0deg);
+  }
+  25% {
+    transform: translate3d(calc(var(--drift, 0px) * 0.5), calc(var(--drift, 0px) * -0.35), 0)
+      rotate(0.6deg);
+  }
+  50% {
+    transform: translate3d(0, calc(var(--drift, 0px) * -0.7), 0) rotate(0deg);
+  }
+  75% {
+    transform: translate3d(calc(var(--drift, 0px) * -0.5), calc(var(--drift, 0px) * -0.35), 0)
+      rotate(-0.6deg);
+  }
+}
+
+/*
+ * One flicker event per cycle; the cycle length is --flicker-delay (60 / flickerPerMin s, at
+ * least 3 s because flickerPerMin ≤ 20). Each event is two soft dips. At the shortest cycle (3 s)
+ * the dip centres (72 %, 88 %) are 0.48 s apart inside a 0.78 s window and the next event is 2.2 s later, so no
+ * one-second window ever holds more than two dips (FLICKER_MAX_HZ = 2, below 3 flashes/s).
+ * Longer cycles only spread the dips further apart.
+ */
+@keyframes ghost-flicker {
+  0%,
+  68%,
+  78%,
+  82%,
+  94%,
+  100% {
+    opacity: var(--art-opacity, 1);
+  }
+  72% {
+    opacity: calc(var(--art-opacity, 1) * 0.45);
+  }
+  88% {
+    opacity: calc(var(--art-opacity, 1) * 0.7);
+  }
+}
+
+.ghost-art[data-drift="on"] {
+  animation: ghost-drift var(--drift-period) var(--ease-drift) infinite;
+}
+
+/* The first event waits one full cycle (≥ 3 s), so it never fights the 1.2 s entrance fade. */
+.ghost-art[data-flicker="on"] {
+  animation: ghost-flicker var(--flicker-delay) linear var(--flicker-delay) infinite;
+}
+
+.ghost-art[data-drift="on"][data-flicker="on"] {
+  animation:
+    ghost-drift var(--drift-period) var(--ease-drift) infinite,
+    ghost-flicker var(--flicker-delay) linear var(--flicker-delay) infinite;
+}
+
+/* Visible, moving cards get their own compositor layer; off-screen ones don't. */
+.ghost-card:not([data-visible="false"]) > .ghost-art[data-drift="on"] {
+  will-change: transform;
+}
+
+/* Off the current page or outside the viewport: hold still (Requirement 29.4). */
+[data-visible="false"] .ghost-art {
+  animation-play-state: paused;
+}
+
+/* ── Hero entrance: solid → ghost over 1.2 s (opacity and filter on the art only) ─────────── */
+
+.ghost-card[data-size="hero"] > .ghost-art {
+  transition:
+    opacity var(--duration-entrance) var(--ease-out),
+    filter var(--duration-entrance) var(--ease-out);
+}
+
+.ghost-card[data-size="hero"][data-entrance="pending"] > .ghost-art {
+  opacity: 1;
+  filter: blur(0px);
+}
+
+@starting-style {
+  .ghost-card[data-size="hero"]:not([data-entrance]) > .ghost-art {
+    opacity: 1;
+    filter: blur(0px);
+  }
+}
+
+/* ── The Text_Plate: solid night ink; no opacity, no filter, no transform ─────────────────── */
+
+.ghost-plate {
+  position: relative;
+  z-index: var(--z-plate);
+  display: flex;
+  flex: 1 1 auto;
+  flex-direction: column;
+  gap: var(--space-2);
+  margin-top: var(--window);
+  padding: var(--space-4) var(--space-4) var(--space-5);
+  background-color: var(--plate);
+  border-top: 1px solid var(--plate-edge);
+  border-radius: var(--radius-lg) var(--radius-lg) 0 0;
+  /* a candle-lit sill on the plate's top rim, painted as background, behind the text */
+  background-image: linear-gradient(
+    90deg,
+    transparent 0%,
+    rgba(244, 184, 96, 0.18) 50%,
+    transparent 100%
+  );
+  background-size: 100% 1px;
+  background-repeat: no-repeat;
+}
+
+.ghost-card[data-size="hero"] > .ghost-plate {
+  gap: var(--space-3);
+  padding: var(--space-5) var(--space-5) var(--space-6);
+}
+
+.ghost-title {
+  margin: 0;
+  font-family: var(--font-display);
+  font-size: var(--text-lg);
+  font-weight: var(--weight-display);
+  font-variation-settings: var(--fraunces-soft);
+  line-height: var(--leading-snug);
+  letter-spacing: var(--tracking-display);
+  color: var(--title-text);
+  overflow-wrap: anywhere;
+}
+
+.ghost-card[data-size="hero"] .ghost-title {
+  font-size: var(--text-2xl);
+  line-height: var(--leading-tight);
+}
+
+.ghost-title a {
+  color: inherit;
+  text-decoration: none;
+}
+
+/* The title link covers the whole plate, so the card reads as one target. */
+.ghost-title a::after {
+  content: "";
+  position: absolute;
+  inset: 0;
+}
+
+.ghost-title a:hover,
+.ghost-title a:focus-visible {
+  text-decoration: underline;
+  text-decoration-color: var(--candle-amber);
+  text-decoration-thickness: 1px;
+  text-underline-offset: 0.2em;
+}
+
+.ghost-meta {
+  margin: 0;
+  font-size: var(--text-sm);
+  line-height: var(--leading-normal);
+  color: var(--mist-text);
+}
+
+/* "Haunted · 62": always text, always the numeric score (Requirement 13.1). */
+.band-label {
+  display: inline-flex;
+  align-items: center;
+  gap: var(--space-2);
+  align-self: flex-start;
+  margin: 0;
+  padding: var(--space-1) var(--space-3) var(--space-1) var(--space-2);
+  font-family: var(--font-body);
+  font-size: var(--text-sm);
+  font-weight: var(--weight-semibold);
+  font-variant-numeric: tabular-nums;
+  letter-spacing: var(--tracking-caps);
+  text-transform: uppercase;
+  line-height: var(--leading-snug);
+  color: var(--title-text);
+  background-color: var(--night-ink);
+  border: 1px solid var(--night-ink-line);
+  border-radius: var(--radius-pill);
+}
+
+/* A small decorative candle, its colour echoing the band. */
+.band-label::before {
+  content: "";
+  flex: none;
+  width: 0.5rem;
+  height: 0.5rem;
+  border-radius: 50% 50% 50% 50% / 60% 60% 40% 40%;
+  background: var(--candle-amber);
+  box-shadow: 0 0 8px 1px rgba(244, 184, 96, 0.55);
+}
+[data-band="restless"] .band-label::before {
+  background: var(--moonlight);
+  box-shadow: 0 0 8px 1px rgba(159, 180, 216, 0.55);
+}
+[data-band="haunted"] .band-label::before,
+[data-band="likely-ghost"] .band-label::before {
+  background: var(--ectoplasm);
+  box-shadow: 0 0 10px 2px rgba(215, 255, 233, 0.5);
+}
+[data-band="likely-ghost"] .band-label::before {
+  background: transparent;
+  box-shadow:
+    inset 0 0 0 1.5px var(--ectoplasm),
+    0 0 10px 2px rgba(215, 255, 233, 0.4);
+}
+
+.ghost-card[data-size="hero"] .band-label {
+  font-size: var(--text-base);
+  padding: var(--space-2) var(--space-4) var(--space-2) var(--space-3);
+}
+
+/* ── The whisper: always in the DOM and the accessibility tree; the lantern reveals it ────── */
+
+.whisper {
+  position: relative;
+  margin: var(--space-1) 0 0;
+  padding: var(--space-2) var(--space-3);
+  max-width: var(--measure);
+  font-size: var(--text-sm);
+  line-height: var(--leading-normal);
+  color: var(--slate-text); /* unchanged when lit or unlit */
+  border-inline-start: 2px solid var(--candle-amber);
+  border-radius: 0 var(--radius-sm) var(--radius-sm) 0;
+  /* Decorative candlelight behind the words. Alpha 0.06 keeps mist text ≥ 4.5:1 on the
+     worst-case plate (white art): slate 6.1:1, amber 5.7:1, mist 4.6:1. */
+  background: linear-gradient(90deg, rgba(244, 184, 96, 0.06) 0%, transparent 75%);
+  clip-path: inset(0 100% 0 0);
+  transition: clip-path var(--duration-reveal) var(--ease-out);
+}
+
+.ghost-card[data-size="hero"] .whisper {
+  font-size: var(--text-md);
+}
+
+.whisper[data-lit="true"],
+.ghost-card[data-lit="true"] .whisper,
+.ghost-card:focus-within .whisper {
+  clip-path: inset(0 0 0 0);
+}
+
+/* Source links in the whisper sit above the stretched title link. */
+.whisper a {
+  position: relative;
+  z-index: 1;
+  color: var(--candle-amber);
+  text-underline-offset: 0.2em;
+}
+.whisper time {
+  font-family: var(--font-mono);
+  letter-spacing: var(--tracking-mono);
+}
+
+/* No hover lantern on touch screens: the whisper is simply shown. */
+@media (hover: none) {
+  .whisper {
+    clip-path: none;
+  }
+}
+
+/* ── The Lantern light ────────────────────────────────────────────────────────────────────── */
+
+.lantern-field {
+  position: relative;
+  isolation: isolate; /* art, light and plates stack inside the grid only */
+  overflow: clip;
+  overflow-clip-margin: var(--space-3); /* room for card focus rings */
+}
+
+.lantern-overlay {
+  position: absolute;
+  top: 0;
+  left: 0;
+  z-index: var(--z-lantern); /* above every .ghost-art, below every .ghost-plate (Req. 13.7) */
+  width: calc(var(--lantern-radius) * 2);
+  height: calc(var(--lantern-radius) * 2);
+  pointer-events: none;
+  background: var(--lantern-light);
+  mix-blend-mode: screen;
+  transform: translate3d(
+    calc(var(--lx, -9999px) - var(--lantern-radius)),
+    calc(var(--ly, -9999px) - var(--lantern-radius)),
+    0
+  );
+  will-change: transform;
+  opacity: 1;
+  transition: opacity var(--duration-slow) var(--ease-out);
+}
+
+.lantern-overlay[data-active="false"] {
+  opacity: 0;
+}
+
+/* ── Preferences and media ────────────────────────────────────────────────────────────────── */
+
+/* Second guard, independent of the JS reducedMotion option (Requirements 4.5, 15.2). */
+@media (prefers-reduced-motion: reduce) {
+  .ghost-art,
+  .ghost-art[data-drift="on"],
+  .ghost-art[data-flicker="on"],
+  .ghost-art[data-drift="on"][data-flicker="on"],
+  .ghost-card[data-size="hero"] > .ghost-art {
+    animation: none;
+    transition: none;
+    will-change: auto;
+  }
+
+  /* If a hero was left "pending", show its final ghost style at once. */
+  .ghost-card[data-size="hero"][data-entrance="pending"] > .ghost-art {
+    opacity: var(--art-opacity, 1);
+    filter: blur(var(--art-blur, 0px));
+  }
+
+  .ghost-card,
+  .whisper,
+  .lantern-overlay {
+    transition: none;
+  }
+}
+
+/* Less see-through: a fully solid plate (contrast only goes up). */
+@media (prefers-reduced-transparency: reduce) {
+  .ghost-plate {
+    background-color: var(--night-ink);
+  }
+}
+
+/* Forced colours: drop the decoration, keep every word. */
+@media (forced-colors: active) {
+  .ghost-art,
+  .ghost-card::after,
+  .lantern-overlay,
+  .band-label::before {
+    display: none;
+  }
+  .ghost-card,
+  .ghost-plate,
+  .band-label {
+    border: 1px solid CanvasText;
+  }
+  .whisper {
+    clip-path: none;
+  }
+}
+
+@media print {
+  .ghost-art,
+  .ghost-card::after,
+  .lantern-overlay {
+    display: none;
+  }
+  .ghost-card {
+    box-shadow: none;
+    break-inside: avoid;
+  }
+  .ghost-plate {
+    margin-top: 0;
+  }
+  .whisper {
+    clip-path: none;
+  }
+}

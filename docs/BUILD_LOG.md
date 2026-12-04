@@ -63,3 +63,90 @@ Written by the `build-log` hook (`.kiro/hooks/build-log.json`) after each spec t
 | 2026-12-04T01:41:40.245Z | /home/madha/apparition/.kiro/specs/core-engine/tasks.md | 14.1 Write the public exports in `src/index.ts` | yes |
 | 2026-12-04T01:43:44.342Z | /home/madha/apparition/.kiro/specs/core-engine/tasks.md | 14.2 Write an export smoke test | yes |
 | 2026-12-04T01:44:40.155Z | /home/madha/apparition/.kiro/specs/core-engine/tasks.md | 15. Final checkpoint | yes |
+| 2026-12-04T15:39:06.279Z | /home/madha/apparition/.kiro/specs/haunted-ui/tasks.md | 1.1 Create the `apps/web` package skeleton | yes |
+| 2026-12-04T15:42:30.343Z | /home/madha/apparition/.kiro/specs/haunted-ui/tasks.md | 2.1 Implement the LRU cache in `apps/web/lib/lru.ts` | yes |
+| 2026-12-04T15:42:30.437Z | /home/madha/apparition/.kiro/specs/haunted-ui/tasks.md | 2.3 Implement the lantern falloff in `apps/web/lib/lantern.ts` | yes |
+| 2026-12-04T15:42:31.932Z | /home/madha/apparition/.kiro/specs/haunted-ui/tasks.md | 2.5 Implement the ghost intensity mapping in `apps/web/lib/ghost-style.ts` | yes |
+| 2026-12-04T15:42:32.418Z | /home/madha/apparition/.kiro/specs/haunted-ui/tasks.md | 2.9 Implement the palette, the contrast helpers and the design tokens | yes |
+| 2026-12-04T15:42:33.394Z | /home/madha/apparition/.kiro/specs/haunted-ui/tasks.md | 2.11 Implement the voice check in `apps/web/lib/voice.ts` | yes |
+| 2026-12-04T15:43:55.855Z | /home/madha/apparition/.kiro/specs/haunted-ui/tasks.md | 1.2 Apply the purity lint rule to `apps/web/lib/**` (**ROOT FILE**: `eslint.config.js`) | yes |
+| 2026-12-04T15:44:35.571Z | /home/madha/apparition/.kiro/specs/haunted-ui/tasks.md | 1.3 Check that the root `npm run test:props` runs the Web_App property tests (**ROOT FILE**: `package.json`, only if needed) | yes |
+| 2026-12-04T15:46:19.030Z | /home/madha/apparition/.kiro/specs/haunted-ui/tasks.md | 2.2 Write property test for LRU bounds and freshness | yes |
+| 2026-12-04T15:46:20.044Z | /home/madha/apparition/.kiro/specs/haunted-ui/tasks.md | 2.4 Write property test for lantern falloff | yes |
+| 2026-12-04T15:46:20.537Z | /home/madha/apparition/.kiro/specs/haunted-ui/tasks.md | 2.6 Write unit tests for the ghost anchors | yes |
+| 2026-12-04T15:46:21.528Z | /home/madha/apparition/.kiro/specs/haunted-ui/tasks.md | 2.7 Write property test for intensity monotonicity | yes |
+| 2026-12-04T15:46:22.028Z | /home/madha/apparition/.kiro/specs/haunted-ui/tasks.md | 2.8 Write property test for motion safety | yes |
+| 2026-12-04T15:47:50.049Z | /home/madha/apparition/.kiro/specs/haunted-ui/tasks.md | 2.10 Write property test for the contrast floor | yes |
+| 2026-12-04T15:47:51.045Z | /home/madha/apparition/.kiro/specs/haunted-ui/tasks.md | 2.12 Write unit tests for the voice check | yes |
+| 2026-12-04T15:48:44.526Z | /home/madha/apparition/.kiro/specs/haunted-ui/tasks.md | 3. Checkpoint: core-engine public API is available (external dependency) | yes |
+| 2026-12-04T15:52:01.983Z | /home/madha/apparition/.kiro/specs/haunted-ui/tasks.md | 4.1 Define the shared UI types and band labels | yes |
+| 2026-12-04T15:52:02.967Z | /home/madha/apparition/.kiro/specs/haunted-ui/tasks.md | 4.2 Implement the citation helpers in `apps/web/lib/citations.ts` | yes |
+| 2026-12-04T15:52:03.480Z | /home/madha/apparition/.kiro/specs/haunted-ui/tasks.md | 4.3 Implement intake classification in `apps/web/lib/intake.ts` | yes |
+| 2026-12-04T15:52:04.944Z | /home/madha/apparition/.kiro/specs/haunted-ui/tasks.md | 4.5 Implement the recruiter email in `apps/web/lib/recruiter-email.ts` | yes |
+| 2026-12-04T15:52:05.925Z | /home/madha/apparition/.kiro/specs/haunted-ui/tasks.md | 4.7 Implement masking in `apps/web/lib/mask.ts` | yes |
+| 2026-12-04T15:54:42.724Z | /home/madha/apparition/.kiro/specs/haunted-ui/tasks.md | 4.4 Write unit tests for intake classification | yes |
+| 2026-12-04T15:54:42.977Z | /home/madha/apparition/.kiro/specs/haunted-ui/tasks.md | 4.6 Write unit tests for the recruiter email | yes |
+| 2026-12-04T15:54:44.117Z | /home/madha/apparition/.kiro/specs/haunted-ui/tasks.md | 4.9 Implement layoff notices and matching in `apps/web/lib/warn.ts` | yes |
+| 2026-12-04T15:54:44.626Z | /home/madha/apparition/.kiro/specs/haunted-ui/tasks.md | 4.11 Implement the stats and census schemas | yes |
+| 2026-12-04T15:54:45.345Z | /home/madha/apparition/.kiro/specs/haunted-ui/tasks.md | 4.13 Implement the signal catalogue in `apps/web/lib/signal-catalogue.ts` | yes |
+| 2026-12-04T16:00:00.201Z | /home/madha/apparition/.kiro/specs/haunted-ui/tasks.md | 4.15 Implement the whisper in `apps/web/lib/whisper.ts` | yes |
+| 2026-12-04T16:00:00.212Z | /home/madha/apparition/.kiro/specs/haunted-ui/tasks.md | 4.16 Implement the timeline in `apps/web/lib/timeline.ts` | yes |
+| 2026-12-04T16:00:00.398Z | /home/madha/apparition/.kiro/specs/haunted-ui/tasks.md | 4.17 Implement the board view in `apps/web/lib/board-view.ts` | yes |
+| 2026-12-04T16:00:03.695Z | /home/madha/apparition/.kiro/specs/haunted-ui/tasks.md | 4.19 Write the short UI messages in `apps/web/lib/messages.ts` | yes |
+| 2026-12-04T16:00:03.716Z | /home/madha/apparition/.kiro/specs/haunted-ui/tasks.md | 4.20 Create shared fast-check generators in `apps/web/test/arbitraries.ts` | yes |
+| 2026-12-04T16:02:05.014Z | /home/madha/apparition/.kiro/specs/haunted-ui/tasks.md | 4.8 Write unit tests for masking | yes |
+| 2026-12-04T16:02:06.002Z | /home/madha/apparition/.kiro/specs/haunted-ui/tasks.md | 4.10 Write unit tests for layoff matching | yes |
+| 2026-12-04T16:02:07.004Z | /home/madha/apparition/.kiro/specs/haunted-ui/tasks.md | 4.12 Write unit tests for the schemas | yes |
+| 2026-12-04T16:02:07.968Z | /home/madha/apparition/.kiro/specs/haunted-ui/tasks.md | 4.14 Write unit tests for the signal catalogue | yes |
+| 2026-12-04T16:02:08.461Z | /home/madha/apparition/.kiro/specs/haunted-ui/tasks.md | 4.18 Write property test for board view partition | yes |
+| 2026-12-04T16:08:30.956Z | /home/madha/apparition/.kiro/specs/haunted-ui/tasks.md | 4.21 Implement the view-model builders in `apps/web/lib/view-models.ts` | yes |
+| 2026-12-04T16:08:30.965Z | /home/madha/apparition/.kiro/specs/haunted-ui/tasks.md | 5.1 Implement the fetch stack in `apps/web/server/fetch-stack.ts` | yes |
+| 2026-12-04T16:08:31.070Z | /home/madha/apparition/.kiro/specs/haunted-ui/tasks.md | 5.4 Implement the route caches and registries in `apps/web/server/caches.ts` | yes |
+| 2026-12-04T16:08:32.046Z | /home/madha/apparition/.kiro/specs/haunted-ui/tasks.md | 5.5 Implement the data loaders in `apps/web/server/data.ts` | yes |
+| 2026-12-04T16:08:32.352Z | /home/madha/apparition/.kiro/specs/haunted-ui/tasks.md | 5.6 Map adapter errors to UI errors in `apps/web/server/errors.ts` | yes |
+| 2026-12-04T16:12:50.030Z | /home/madha/apparition/.kiro/specs/haunted-ui/tasks.md | 4.22 Write property test for every rendered claim being cited | yes |
+| 2026-12-04T16:12:50.041Z | /home/madha/apparition/.kiro/specs/haunted-ui/tasks.md | 4.23 Write property test for voice in UI-authored text | yes |
+| 2026-12-04T16:12:50.052Z | /home/madha/apparition/.kiro/specs/haunted-ui/tasks.md | 5.3 Implement server deps and fixture mode | yes |
+| 2026-12-04T16:12:51.543Z | /home/madha/apparition/.kiro/specs/haunted-ui/tasks.md | 5.7 Implement the check service in `apps/web/server/check-service.ts` | yes |
+| 2026-12-04T16:12:52.543Z | /home/madha/apparition/.kiro/specs/haunted-ui/tasks.md | 5.9 Implement the resolve service in `apps/web/server/resolve-service.ts` | yes |
+| 2026-12-04T16:15:25.601Z | /home/madha/apparition/.kiro/specs/haunted-ui/tasks.md | 5.8 Implement the company service in `apps/web/server/company-service.ts` | yes |
+| 2026-12-04T16:15:26.645Z | /home/madha/apparition/.kiro/specs/haunted-ui/tasks.md | 5.2 Write unit tests for the fetch stack | yes |
+| 2026-12-04T16:18:10.872Z | /home/madha/apparition/.kiro/specs/haunted-ui/tasks.md | 5.10 Write unit tests for the services | yes |
+| 2026-12-04T16:23:30.022Z | /home/madha/apparition/.kiro/specs/haunted-ui/tasks.md | 6. Checkpoint: pure logic and services | yes |
+| 2026-12-04T16:30:50.132Z | /home/madha/apparition/.kiro/specs/haunted-ui/tasks.md | 7.1 Implement the response helpers in `apps/web/server/http.ts` | yes |
+| 2026-12-04T16:30:50.141Z | /home/madha/apparition/.kiro/specs/haunted-ui/tasks.md | 8.1 Write the art-layer styles in `apps/web/styles/ghost.css` | yes |
+| 2026-12-04T16:30:50.274Z | /home/madha/apparition/.kiro/specs/haunted-ui/tasks.md | 8.2 Implement `components/SourceLink.tsx` | yes |
+| 2026-12-04T16:30:51.737Z | /home/madha/apparition/.kiro/specs/haunted-ui/tasks.md | 8.5 Implement `components/VerdictAnnouncer.tsx` | yes |
+| 2026-12-04T16:30:51.835Z | /home/madha/apparition/.kiro/specs/haunted-ui/tasks.md | 8.9 Write the long UI copy in `content/ui/*.md` | yes |
+| 2026-12-04T16:33:58.033Z | /home/madha/apparition/.kiro/specs/haunted-ui/tasks.md | 8.7 Implement security headers in `apps/web/middleware.ts` | yes |
+| 2026-12-04T16:33:58.045Z | /home/madha/apparition/.kiro/specs/haunted-ui/tasks.md | 8.8 Implement `apps/web/app/error.tsx` and `apps/web/app/not-found.tsx` | yes |
+| 2026-12-04T16:39:02.601Z | /home/madha/apparition/.kiro/specs/haunted-ui/tasks.md | 7.2 Implement `GET /api/check` in `apps/web/app/api/check/route.ts` | yes |
+| 2026-12-04T16:39:02.615Z | /home/madha/apparition/.kiro/specs/haunted-ui/tasks.md | 7.3 Implement `GET /api/company` in `apps/web/app/api/company/route.ts` | yes |
+| 2026-12-04T16:39:02.623Z | /home/madha/apparition/.kiro/specs/haunted-ui/tasks.md | 7.4 Implement `GET /api/resolve` in `apps/web/app/api/resolve/route.ts` | yes |
+| 2026-12-04T16:39:02.853Z | /home/madha/apparition/.kiro/specs/haunted-ui/tasks.md | 8.3 Implement `components/GhostCard.tsx` | yes |
+| 2026-12-04T16:39:03.367Z | /home/madha/apparition/.kiro/specs/haunted-ui/tasks.md | 8.6 Implement the root layout in `apps/web/app/layout.tsx` | yes |
+| 2026-12-04T16:41:36.062Z | /home/madha/apparition/.kiro/specs/haunted-ui/tasks.md | 7.5 Implement `GET /api/census` in `apps/web/app/api/census/route.ts` | yes |
+| 2026-12-04T16:41:37.066Z | /home/madha/apparition/.kiro/specs/haunted-ui/tasks.md | 8.4 Write component tests for GhostCard | yes |
+| 2026-12-04T16:41:37.361Z | /home/madha/apparition/.kiro/specs/haunted-ui/tasks.md | 8.10 Write property test for labels | yes |
+| 2026-12-04T16:50:53.294Z | /home/madha/apparition/.kiro/specs/haunted-ui/tasks.md | 9.6 Implement the About_Page in `apps/web/app/about/page.tsx` | yes |
+| 2026-12-04T16:50:54.280Z | /home/madha/apparition/.kiro/specs/haunted-ui/tasks.md | 9.3 Implement the Company_Page in `apps/web/app/company/[provider]/[board]/page.tsx` | yes |
+| 2026-12-04T16:50:55.263Z | /home/madha/apparition/.kiro/specs/haunted-ui/tasks.md | 7.6 Write route-handler tests | yes |
+| 2026-12-04T16:50:56.250Z | /home/madha/apparition/.kiro/specs/haunted-ui/tasks.md | 7.7 Write property test for the host allowlist at the API boundary | yes |
+| 2026-12-04T16:58:50.424Z | /home/madha/apparition/.kiro/specs/haunted-ui/tasks.md | 9.1 Implement the Home_Page in `apps/web/app/page.tsx` | yes |
+| 2026-12-04T16:58:51.243Z | /home/madha/apparition/.kiro/specs/haunted-ui/tasks.md | 9.2 Implement the Check_Page in `apps/web/app/check/page.tsx` | yes |
+| 2026-12-04T16:58:52.235Z | /home/madha/apparition/.kiro/specs/haunted-ui/tasks.md | 9.5 Implement the Census_Page in `apps/web/app/census/page.tsx` | yes |
+| 2026-12-04T16:58:53.222Z | /home/madha/apparition/.kiro/specs/haunted-ui/tasks.md | 9.4 Write component tests for BoardGrid | yes |
+| 2026-12-04T17:13:36.180Z | /home/madha/apparition/.kiro/specs/haunted-ui/tasks.md | 9.7 Write component tests for the home, check and census pages | yes |
+| 2026-12-04T17:13:36.193Z | /home/madha/apparition/.kiro/specs/haunted-ui/tasks.md | 9.8 Write property test for masking | yes |
+| 2026-12-04T17:19:23.840Z | /home/madha/apparition/.kiro/specs/haunted-ui/tasks.md | 10. Checkpoint: pages and components | yes |
+| 2026-12-04T17:21:57.948Z | /home/madha/apparition/.kiro/specs/haunted-ui/tasks.md | 11.1 Configure Playwright in `apps/web/playwright.config.ts` | yes |
+| 2026-12-04T17:26:13.462Z | /home/madha/apparition/.kiro/specs/haunted-ui/tasks.md | 11.2 Write the Playwright smoke test in `apps/web/e2e/smoke.spec.ts` | yes |
+| 2026-12-04T17:28:19.921Z | /home/madha/apparition/.kiro/specs/haunted-ui/tasks.md | 12. Final checkpoint | yes |
+| 2026-12-04T17:28:31.959Z | /home/madha/apparition/.kiro/specs/haunted-ui/tasks.md | 1. Set up the `apps/web` workspace | yes |
+| 2026-12-04T17:28:32.445Z | /home/madha/apparition/.kiro/specs/haunted-ui/tasks.md | 2. Pure modules that need nothing from core | yes |
+| 2026-12-04T17:28:33.424Z | /home/madha/apparition/.kiro/specs/haunted-ui/tasks.md | 4. Pure UI logic built on core | yes |
+| 2026-12-04T17:28:34.454Z | /home/madha/apparition/.kiro/specs/haunted-ui/tasks.md | 5. Server I/O services | yes |
+| 2026-12-04T17:28:34.929Z | /home/madha/apparition/.kiro/specs/haunted-ui/tasks.md | 7. API routes | yes |
+| 2026-12-04T17:28:35.902Z | /home/madha/apparition/.kiro/specs/haunted-ui/tasks.md | 8. Shared components and the app shell | yes |
+| 2026-12-04T17:28:36.412Z | /home/madha/apparition/.kiro/specs/haunted-ui/tasks.md | 9. Pages | yes |
+| 2026-12-04T17:28:36.950Z | /home/madha/apparition/.kiro/specs/haunted-ui/tasks.md | 11. End-to-end smoke test | yes |

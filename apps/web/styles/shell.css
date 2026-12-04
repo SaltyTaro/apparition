@@ -1,0 +1,336 @@
+/*
+ * shell.css: the app shell around every page (root layout, task 8.6): base element styles, the
+ * night sky (moon wash, low fog, vignette), the skip link, the header, the nav and the footer.
+ * Import after tokens.css, ghost.css and components.css.
+ *
+ * Contrast: the sky layers sit BEHIND all content (z-index -1, aria-hidden, no text). The
+ * brightest point of the moon wash or fog over --night-ink is about #202430, where
+ * --mist-text is ~6.9:1 and --slate-text ~9:1. Only the text tokens colour text, and nothing
+ * here puts opacity, filter or transform on an element that holds text.
+ */
+
+/* ── Base ──────────────────────────────────────────────────────────────────────────────────── */
+
+*,
+*::before,
+*::after {
+  box-sizing: border-box;
+}
+
+html {
+  background-color: var(--night-ink);
+  -webkit-text-size-adjust: 100%;
+  text-size-adjust: 100%;
+}
+
+body {
+  margin: 0;
+  min-height: 100vh;
+  min-height: 100dvh;
+  display: flex;
+  flex-direction: column;
+  font-family: var(--font-body);
+  font-size: var(--text-base);
+  line-height: var(--leading-normal);
+  color: var(--slate-text);
+  background-color: var(--night-ink);
+  text-rendering: optimizeLegibility;
+  -webkit-font-smoothing: antialiased;
+}
+
+h1,
+h2,
+h3,
+h4 {
+  font-family: var(--font-display);
+  font-weight: var(--weight-display);
+  font-variation-settings: var(--fraunces-crisp);
+  letter-spacing: var(--tracking-display);
+  line-height: var(--leading-tight);
+  color: var(--title-text);
+  text-wrap: balance;
+}
+
+p {
+  text-wrap: pretty;
+}
+
+a {
+  color: var(--candle-amber);
+  text-decoration-thickness: 1px;
+  text-underline-offset: 0.2em;
+}
+
+a:hover {
+  text-decoration-thickness: 2px;
+}
+
+code,
+kbd,
+samp,
+pre,
+time {
+  font-family: var(--font-mono);
+  letter-spacing: var(--tracking-mono);
+}
+
+img {
+  max-width: 100%;
+  height: auto;
+}
+
+::selection {
+  background: var(--candle-amber);
+  color: var(--night-ink);
+}
+
+.shell-inner {
+  width: 100%;
+  max-width: var(--content-max);
+  margin-inline: auto;
+  padding-inline: var(--space-gutter);
+}
+
+/* ── The night sky (decoration, behind everything) ────────────────────────────────────────── */
+
+.shell-sky {
+  position: fixed;
+  inset: 0;
+  z-index: -1;
+  pointer-events: none;
+  overflow: hidden;
+}
+
+.shell-sky__moon,
+.shell-sky__fog,
+.shell-sky__vignette {
+  position: absolute;
+}
+
+/* A soft moon high on the right, and its wash across the top of the page. */
+.shell-sky__moon {
+  inset: 0;
+  background:
+    radial-gradient(circle at 84% -4%, rgba(159, 180, 216, 0.16) 0, rgba(159, 180, 216, 0.06) 9rem, transparent 22rem),
+    var(--moon-wash);
+}
+
+/* A faint fog low along the floor of the window, drifting very slowly sideways. */
+.shell-sky__fog {
+  inset: auto -10% 0 -10%;
+  height: 34vh;
+  background:
+    radial-gradient(ellipse 40% 60% at 25% 100%, rgba(215, 255, 233, 0.05) 0%, transparent 70%),
+    radial-gradient(ellipse 45% 55% at 75% 100%, rgba(159, 180, 216, 0.06) 0%, transparent 70%),
+    var(--fog-low);
+  background-size: 120% 100%, 140% 100%, 100% 100%;
+  background-repeat: no-repeat;
+  animation: shell-fog-drift 60s var(--ease-drift) infinite alternate;
+}
+
+@keyframes shell-fog-drift {
+  from {
+    background-position: 0% 100%, 100% 100%, 0 100%;
+  }
+  to {
+    background-position: 100% 100%, 0% 100%, 0 100%;
+  }
+}
+
+.shell-sky__vignette {
+  inset: 0;
+  background: var(--vignette);
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .shell-sky__fog {
+    animation: none;
+  }
+}
+
+/* ── Skip link (Requirement 28.2): hidden until focused, then a candlelit tab ─────────────── */
+
+.skip-link {
+  position: absolute;
+  top: var(--space-3);
+  left: var(--space-3);
+  z-index: var(--z-overlay);
+  padding: var(--space-2) var(--space-4);
+  border: 1px solid var(--candle-ember);
+  border-radius: var(--radius-sm);
+  background: var(--night-ink-raised);
+  color: var(--candle-amber);
+  font-weight: var(--weight-semibold);
+  text-decoration: none;
+  box-shadow: var(--glow-candle);
+}
+
+.skip-link:not(:focus) {
+  /* the same pattern as .visually-hidden, so it stays in the tab order */
+  width: 1px;
+  height: 1px;
+  padding: 0;
+  margin: -1px;
+  overflow: hidden;
+  clip-path: inset(50%);
+  white-space: nowrap;
+  border: 0;
+}
+
+.skip-link:focus-visible {
+  box-shadow: var(--focus-halo), var(--glow-candle);
+}
+
+/* The skip target takes focus programmatically; no ring unless the browser asks for one. */
+.site-main:focus:not(:focus-visible) {
+  outline: none;
+}
+
+/* ── Header ───────────────────────────────────────────────────────────────────────────────── */
+
+.site-header {
+  border-bottom: 1px solid rgba(37, 43, 56, 0.6);
+  background: linear-gradient(to bottom, rgba(6, 7, 10, 0.7), rgba(6, 7, 10, 0));
+}
+
+.site-header__inner {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: var(--space-3) var(--space-5);
+  padding-block: var(--space-4);
+}
+
+.wordmark {
+  display: inline-flex;
+  align-items: center;
+  gap: var(--space-2);
+  color: var(--title-text);
+  text-decoration: none;
+  border-radius: var(--radius-sm);
+}
+
+.wordmark__text {
+  font-family: var(--font-display);
+  font-size: var(--text-lg);
+  font-weight: var(--weight-display);
+  font-variation-settings: var(--fraunces-soft);
+  letter-spacing: var(--tracking-display);
+  line-height: 1;
+}
+
+.wordmark:hover .wordmark__text,
+.wordmark:focus-visible .wordmark__text {
+  color: var(--ectoplasm);
+}
+
+.wordmark__mark {
+  flex: none;
+}
+
+.site-nav__list {
+  display: flex;
+  gap: var(--space-1);
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+
+.site-nav__link {
+  position: relative;
+  display: inline-block;
+  padding: var(--space-2) var(--space-3);
+  border-radius: var(--radius-pill);
+  color: var(--slate-text);
+  font-size: var(--text-sm);
+  font-weight: var(--weight-medium);
+  letter-spacing: 0.01em;
+  text-decoration: none;
+  transition:
+    color var(--duration-fast) var(--ease-out),
+    background-color var(--duration-fast) var(--ease-out);
+}
+
+.site-nav__link:hover {
+  color: var(--title-text);
+  background-color: var(--night-ink-raised);
+}
+
+/* The current page: candle-amber text over a small flame-coloured underline. */
+.site-nav__link[aria-current="page"] {
+  color: var(--candle-amber);
+}
+
+.site-nav__link[aria-current="page"]::after {
+  content: "";
+  position: absolute;
+  left: 50%;
+  bottom: 2px;
+  width: 1.25rem;
+  height: 2px;
+  margin-left: -0.625rem;
+  border-radius: var(--radius-pill);
+  background: var(--candle-amber);
+  box-shadow: var(--glow-candle);
+}
+
+/* ── Main ─────────────────────────────────────────────────────────────────────────────────── */
+
+.site-main {
+  flex: 1 0 auto;
+  display: flex;
+  flex-direction: column;
+  padding-block: var(--space-6) var(--space-8);
+}
+
+/* ── Footer (Requirement 27.1: the Coverage_Statement) ────────────────────────────────────── */
+
+.site-footer {
+  border-top: var(--border-hairline);
+  background: linear-gradient(to bottom, rgba(6, 7, 10, 0.2), rgba(6, 7, 10, 0.75));
+  font-size: var(--text-sm);
+  line-height: var(--leading-relaxed);
+  color: var(--mist-text);
+}
+
+.site-footer__inner {
+  display: grid;
+  gap: var(--space-4) var(--space-7);
+  padding-block: var(--space-6) var(--space-7);
+}
+
+@media (min-width: 52rem) {
+  .site-footer__inner {
+    grid-template-columns: minmax(0, 5fr) minmax(0, 7fr);
+    align-items: start;
+  }
+}
+
+.site-footer__coverage {
+  margin: 0;
+  max-width: 34ch;
+  font-family: var(--font-display);
+  font-size: var(--text-md);
+  font-style: italic;
+  font-variation-settings: var(--fraunces-soft);
+  line-height: var(--leading-snug);
+  color: var(--slate-text);
+}
+
+.site-footer__notes {
+  display: grid;
+  gap: var(--space-2);
+  max-width: var(--measure);
+}
+
+.site-footer__notes p {
+  margin: 0;
+}
+
+@media (forced-colors: active) {
+  .skip-link,
+  .site-nav__link[aria-current="page"] {
+    border: 1px solid CanvasText;
+  }
+}

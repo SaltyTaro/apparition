@@ -1,0 +1,201 @@
+/*
+ * Apparition design tokens: the night palette, type, space, shape, light and motion.
+ *
+ * Source of truth for colour values is apps/web/lib/palette.ts. Every hex colour below is written
+ * as lowercase #rrggbb and must equal PALETTE_HEX there; the contrast-floor test parses this file
+ * and fails if they drift. Text tokens are checked at >= 4.5:1 against the card plate
+ * (--plate: --night-ink at 0.82) composited over ANY art colour. Worst case is white art:
+ *   --title-text 9.98:1 · --ectoplasm 10.73:1 · --slate-text 7.06:1
+ *   --candle-amber 6.58:1 · --mist-text 5.32:1
+ *
+ * Rules that keep those numbers true:
+ *   - Only .ghost-art gets opacity, filter or transform. Never text, never .ghost-plate.
+ *   - Glows and fog sit behind text (box-shadow, background, pseudo-elements), not on it.
+ *   - Text colours come only from the five text tokens.
+ */
+
+:root {
+  color-scheme: dark;
+
+  /* ── Colour: text (each >= 4.5:1 on the worst-case plate) ─────────────────────────────── */
+  --title-text: #f3ede2;
+  --slate-text: #c3cad6;
+  --mist-text: #a7b0be;
+  --candle-amber: #f4b860;
+  --ectoplasm: #d7ffe9;
+
+  /* ── Colour: surfaces and decoration (never used as text colours) ──────────────────────── */
+  --night-ink: #0b0d12;
+  --night-ink-deep: #06070a;
+  --night-ink-raised: #141822;
+  --night-ink-line: #252b38;
+  --moonlight: #9fb4d8;
+  --candle-ember: #c9772e;
+
+  /* ── The card's Text_Plate ─────────────────────────────────────────────────────────────── */
+  --plate-alpha: 0.82;
+  --plate: rgba(11, 13, 18, 0.82);
+  --plate-edge: rgba(215, 255, 233, 0.08); /* a breath of ectoplasm on the rim */
+
+  /* ── Semantic aliases ──────────────────────────────────────────────────────────────────── */
+  --color-bg: var(--night-ink);
+  --color-surface: var(--night-ink-raised);
+  --color-border: var(--night-ink-line);
+  --color-text: var(--slate-text);
+  --color-text-muted: var(--mist-text);
+  --color-heading: var(--title-text);
+  --color-link: var(--candle-amber);
+  --color-accent: var(--candle-amber);
+  --color-highlight: var(--ectoplasm);
+  --color-on-accent: var(--night-ink); /* text on an amber button: 10.99:1 */
+
+  /* ── Type families (next/font sets the --font-* variables) ─────────────────────────────── */
+  --font-display: var(--font-fraunces), "Fraunces", ui-serif, Georgia, "Times New Roman", serif;
+  --font-body: var(--font-inter), "Inter", ui-sans-serif, system-ui, -apple-system, "Segoe UI",
+    Roboto, sans-serif;
+  --font-mono: var(--font-jetbrains-mono), "JetBrains Mono", ui-monospace, SFMono-Regular, Menlo,
+    Consolas, monospace;
+
+  /* ── Type scale: fluid, ratio ~1.25 (major third), 16px body ───────────────────────────── */
+  --text-xs: 0.75rem; /* 12px: legal footnotes only, never evidence */
+  --text-sm: 0.875rem; /* 14px: meta, source links, timestamps */
+  --text-base: 1rem; /* 16px: body */
+  --text-md: 1.125rem; /* 18px: whispers, lead text */
+  --text-lg: clamp(1.25rem, 1.15rem + 0.5vw, 1.5rem); /* card titles */
+  --text-xl: clamp(1.5rem, 1.3rem + 1vw, 2rem); /* section headings */
+  --text-2xl: clamp(2rem, 1.6rem + 2vw, 3rem); /* page headings */
+  --text-3xl: clamp(2.75rem, 2rem + 3.75vw, 4.75rem); /* hero title */
+  --text-score: clamp(3.5rem, 2.5rem + 5vw, 6.5rem); /* the big Fraunces score on /check */
+
+  --leading-tight: 1.1;
+  --leading-snug: 1.3;
+  --leading-normal: 1.55;
+  --leading-relaxed: 1.7;
+
+  --tracking-display: -0.015em;
+  --tracking-normal: 0;
+  --tracking-caps: 0.08em; /* small-caps band labels */
+  --tracking-mono: -0.01em;
+
+  --weight-regular: 400;
+  --weight-medium: 500;
+  --weight-semibold: 600;
+  --weight-display: 560; /* Fraunces variable weight for headings */
+
+  /* Fraunces optical axes: a little softness and wonk for the costume, never for body text */
+  --fraunces-soft: "SOFT" 50, "WONK" 1;
+  --fraunces-crisp: "SOFT" 0, "WONK" 0;
+
+  --measure: 68ch; /* comfortable line length for prose */
+
+  /* ── Space: 4px base ───────────────────────────────────────────────────────────────────── */
+  --space-0: 0;
+  --space-1: 0.25rem; /* 4 */
+  --space-2: 0.5rem; /* 8 */
+  --space-3: 0.75rem; /* 12 */
+  --space-4: 1rem; /* 16 */
+  --space-5: 1.5rem; /* 24 */
+  --space-6: 2rem; /* 32 */
+  --space-7: 3rem; /* 48 */
+  --space-8: 4rem; /* 64 */
+  --space-9: 6rem; /* 96 */
+  --space-gutter: clamp(1rem, 0.5rem + 2.5vw, 2.5rem);
+  --content-max: 76rem;
+
+  /* ── Shape ─────────────────────────────────────────────────────────────────────────────── */
+  --radius-xs: 2px;
+  --radius-sm: 6px;
+  --radius-md: 10px;
+  --radius-lg: 16px;
+  --radius-xl: 24px;
+  --radius-arch: 999px 999px var(--radius-lg) var(--radius-lg); /* tombstone-window card tops */
+  --radius-pill: 999px;
+  --border-hairline: 1px solid var(--night-ink-line);
+
+  /* ── Light: soft shadows, candle glows and fog (decoration only, behind text) ──────────── */
+  --shadow-sm: 0 1px 2px rgba(0, 0, 0, 0.5);
+  --shadow-md: 0 6px 18px -6px rgba(0, 0, 0, 0.65), 0 2px 4px rgba(0, 0, 0, 0.4);
+  --shadow-lg: 0 24px 60px -20px rgba(0, 0, 0, 0.8), 0 8px 16px -8px rgba(0, 0, 0, 0.5);
+
+  --glow-candle: 0 0 24px -4px rgba(244, 184, 96, 0.45), 0 0 64px -16px rgba(201, 119, 46, 0.35);
+  --glow-candle-strong: 0 0 32px -2px rgba(244, 184, 96, 0.6), 0 0 96px -12px rgba(201, 119, 46, 0.45);
+  --glow-ectoplasm: 0 0 28px -6px rgba(215, 255, 233, 0.35), 0 0 80px -20px rgba(215, 255, 233, 0.2);
+  --glow-moon: 0 0 120px -30px rgba(159, 180, 216, 0.35);
+
+  --lantern-light: radial-gradient(
+    circle at center,
+    rgba(244, 184, 96, 0.3) 0%,
+    rgba(244, 184, 96, 0.14) 35%,
+    rgba(201, 119, 46, 0.06) 60%,
+    transparent 72%
+  );
+  --fog-low: linear-gradient(
+    to top,
+    rgba(159, 180, 216, 0.14) 0%,
+    rgba(159, 180, 216, 0.05) 40%,
+    transparent 75%
+  );
+  --fog-veil: radial-gradient(
+    ellipse 80% 50% at 50% 100%,
+    rgba(215, 255, 233, 0.08) 0%,
+    transparent 70%
+  );
+  --moon-wash: radial-gradient(
+    ellipse 60% 40% at 80% 0%,
+    rgba(159, 180, 216, 0.12) 0%,
+    transparent 70%
+  );
+  --vignette: radial-gradient(ellipse at center, transparent 55%, rgba(6, 7, 10, 0.85) 100%);
+
+  /* ── Focus ring: candle amber, with a dark halo so it shows on amber buttons too ───────── */
+  --focus-ring-width: 3px;
+  --focus-ring-offset: 3px;
+  --focus-ring-color: var(--candle-amber);
+  --focus-halo: 0 0 0 calc(var(--focus-ring-offset) + var(--focus-ring-width) + 2px)
+    rgba(11, 13, 18, 0.9);
+
+  /* ── Motion ────────────────────────────────────────────────────────────────────────────── */
+  --ease-out: cubic-bezier(0.22, 1, 0.36, 1); /* settle, like candle smoke */
+  --ease-in-out: cubic-bezier(0.65, 0, 0.35, 1);
+  --ease-drift: cubic-bezier(0.37, 0, 0.63, 1); /* sine-like float for drifting art */
+  --ease-flicker: steps(1, end);
+
+  --duration-instant: 80ms;
+  --duration-fast: 160ms;
+  --duration-base: 260ms;
+  --duration-slow: 480ms;
+  --duration-reveal: 640ms; /* whisper clip-path reveal under the lantern */
+  --duration-drift: 9s; /* one drift cycle of .ghost-art */
+  --duration-flicker: 4s; /* one flicker cycle; at most 2 dips per cycle (< 3 flashes/s) */
+
+  --z-art: 0;
+  --z-lantern: 1; /* the lantern light lights the art, below every plate (Requirement 13.7) */
+  --z-plate: 2;
+  --z-sticky: 10;
+  --z-overlay: 100;
+}
+
+/* Reduced motion: drift and flicker stop; short UI transitions collapse to near-instant. */
+@media (prefers-reduced-motion: reduce) {
+  :root {
+    --duration-fast: 1ms;
+    --duration-base: 1ms;
+    --duration-slow: 1ms;
+    --duration-reveal: 1ms;
+    --duration-drift: 0s;
+    --duration-flicker: 0s;
+  }
+}
+
+/* A visible candle-amber focus ring on every focusable element (Requirements 14.5, 28.3). */
+:focus-visible {
+  outline: var(--focus-ring-width) solid var(--focus-ring-color);
+  outline-offset: var(--focus-ring-offset);
+}
+
+/* Forced-colors mode: let the system pick the ring colour, but keep it visible. */
+@media (forced-colors: active) {
+  :focus-visible {
+    outline-color: Highlight;
+  }
+}

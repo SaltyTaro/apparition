@@ -9,12 +9,13 @@
     "node": ">=24"
   },
   "scripts": {
-    "dev": "next dev",
-    "build": "next build",
+    "dev": "next dev --webpack",
+    "build": "next build --webpack",
     "start": "next start",
     "test": "vitest --run",
     "test:props": "vitest --run --passWithNoTests .props.test.ts",
-    "typecheck": "tsc --noEmit"
+    "e2e": "playwright test",
+    "typecheck": "tsc -p tsconfig.core.json && tsc --noEmit"
   },
   "dependencies": {
     "@apparition/core": "*",

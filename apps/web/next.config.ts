@@ -20,6 +20,18 @@ const nextConfig: NextConfig = {
   },
   // @apparition/core ships TypeScript sources (its "exports" point at src/index.ts).
   transpilePackages: ["@apparition/core"],
+  // Core's sources use NodeNext-style relative imports ("./weights.js" for weights.ts). Turbopack
+  // (Next 16.5) does not map a ".js" specifier to a ".ts" file and has no extensionAlias option,
+  // so `dev` and `build` run with `--webpack`, and webpack tries .ts/.tsx before .js here.
+  webpack: (config: { resolve?: { extensionAlias?: Record<string, string[]> } }) => {
+    config.resolve ??= {};
+    config.resolve.extensionAlias = {
+      ...config.resolve.extensionAlias,
+      ".js": [".ts", ".tsx", ".js"],
+      ".mjs": [".mts", ".mjs"],
+    };
+    return config;
+  },
 };
 
 export default nextConfig;

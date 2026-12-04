@@ -44,8 +44,8 @@ smallest possible edit and touch nothing else in those files.
 
 ## Tasks
 
-- [ ] 1. Set up the `apps/web` workspace
-  - [ ] 1.1 Create the `apps/web` package skeleton
+- [x] 1. Set up the `apps/web` workspace
+  - [x] 1.1 Create the `apps/web` package skeleton
     - `apps/web/package.json`: `name` `@apparition/web`, `private`, `"type": "module"`; dependencies `@apparition/core` (workspace, `"*"`), `next`, `react`, `react-dom`; devDependencies `fast-check`, `vitest`, `@vitejs/plugin-react`, `jsdom`, `@testing-library/react`, `@testing-library/dom`, `@types/react`, `@types/react-dom`, `@playwright/test`, `@axe-core/playwright`
     - Scripts: `dev`, `build`, `start` (Next.js), `test` (`vitest --run`), `test:props` (`vitest --run --passWithNoTests .props.test.ts`), `typecheck` (`tsc --noEmit`). The root `typecheck` runs each workspace's `typecheck` script, so this one is required
     - `apps/web/tsconfig.json` extending `../../tsconfig.base.json` with `strict: true`, `jsx: "preserve"`, the Next.js plugin, and `lib`, `server`, `app`, `components`, `test`, `e2e` included
@@ -57,365 +57,374 @@ smallest possible edit and touch nothing else in those files.
     - **ROOT FILE:** `npm install` from the repo root updates `package-lock.json`. Use npm only (no pnpm or yarn lockfile), and commit only the lockfile changes that come from this package
     - _Requirements: 30.5, 31.1, 32.4_
 
-  - [ ] 1.2 Apply the purity lint rule to `apps/web/lib/**` (**ROOT FILE**: `eslint.config.js`)
+  - [x] 1.2 Apply the purity lint rule to `apps/web/lib/**` (**ROOT FILE**: `eslint.config.js`)
     - Add `apps/web/lib/**/*.ts` to the file list that gets the Pure_Module bans (no `fs`/`http`/`https`/`net` imports, no global `fetch`, no `process.env`, no `Date.now`, argument-less `new Date()`, `performance.now` or `Math.random`). The rule definitions stay as they are
     - Make sure `.tsx` files under `apps/web` are linted by the `typescript-eslint` strict config
     - Do not change any rule that applies to `packages/core`
     - _Requirements: 23.4 (design.md "Layering inside apps/web": `lib/` has no I/O and no clock)_
 
-  - [ ] 1.3 Check that the root `npm run test:props` runs the Web_App property tests (**ROOT FILE**: `package.json`, only if needed)
+  - [x] 1.3 Check that the root `npm run test:props` runs the Web_App property tests (**ROOT FILE**: `package.json`, only if needed)
     - The root script is `vitest --run --passWithNoTests .props.test.ts`, and the root `vitest.config.ts` already lists `apps/*` as projects, so `apps/web/test/*.props.test.ts` should be picked up with no root change
     - Check this with a throwaway `apps/web/test/_probe.props.test.ts`, then delete it. Edit the root `package.json` `test:props` script only if the probe is not run, with the smallest edit that makes it run (design Q11, requirements Assumption A11), and record the change in a note on this task
     - _Requirements: 32.4_
+    - Note: checked; the probe ran as `|web| test/_probe.props.test.ts` under root `npm run test:props` (12 files, 27 tests passed). No root `package.json` change was needed. The probe has been deleted.
 
-- [ ] 2. Pure modules that need nothing from core
-  - [ ] 2.1 Implement the LRU cache in `apps/web/lib/lru.ts`
+- [x] 2. Pure modules that need nothing from core
+  - [x] 2.1 Implement the LRU cache in `apps/web/lib/lru.ts`
     - `createLru<V>({ max, ttlMs, now })` with `get`, `set` and `size`. Back it with a `Map` (insertion order = recency, a hit deletes and re-inserts), store entries as `{ value, expiresAt }`, delete expired entries on access, and evict least recent while `size > max`
     - _Requirements: 22.6, 22.7_
 
-  - [ ]* 2.2 Write property test for LRU bounds and freshness
+  - [x]* 2.2 Write property test for LRU bounds and freshness
     - `apps/web/test/lru.props.test.ts`, title `Property 9: LRU bounds and freshness`
     - Model-based test with `fc.commands` (`SetCmd`, `GetCmd`, `AdvanceClockCmd`) against an ordered-list reference model with TTL; `max` in [1, 8] and a small key space so evictions happen
     - **Property 9: LRU bounds and freshness**
     - **Validates: Requirements 22.6, 22.7**
 
-  - [ ] 2.3 Implement the lantern falloff in `apps/web/lib/lantern.ts`
+  - [x] 2.3 Implement the lantern falloff in `apps/web/lib/lantern.ts`
     - `LANTERN_RADIUS_PX = 220`, `LIT_THRESHOLD = 0.5`, `Rect`/`Point` types, `lanternIntensity(rect, point, radius)`: distance to the nearest point of the rect, then smoothstep of `1 − d/radius`. Return 0 for no point, a radius that is not > 0, or a non-finite distance
     - _Requirements: 14.1, 14.2, 14.3, 14.4_
 
-  - [ ]* 2.4 Write property test for lantern falloff
+  - [x]* 2.4 Write property test for lantern falloff
     - `apps/web/test/lantern.props.test.ts`, title `Property 8: Lantern falloff`
     - Rects from four finite doubles normalised so `left ≤ right` and `top ≤ bottom`; points inside and far outside; radius `fc.double({ min: 1, max: 2000 })`. Assert the range [0, 1], 1 inside, 0 at or beyond the radius, and non-increasing in distance
     - **Property 8: Lantern falloff**
     - **Validates: Requirements 14.1, 14.2, 14.3, 14.4**
 
-  - [ ] 2.5 Implement the ghost intensity mapping in `apps/web/lib/ghost-style.ts`
+  - [x] 2.5 Implement the ghost intensity mapping in `apps/web/lib/ghost-style.ts`
     - `GHOST_ANCHORS` (the design.md table at 0, 24, 25, 49, 50, 74, 75, 100), `FLICKER_MAX_HZ = 2`, `GhostStyle`, `GhostStyleOptions`, `ghostStyle(score, { reducedMotion })`. Treat a non-finite score as 0 and clamp to [0, 100], then interpolate linearly between the bracketing anchors. Reduced motion zeroes `driftPx` and `flickerPerMin` and changes nothing else
     - `artStyleVars(style)` returns `--art-opacity`, `--art-blur`, `--drift`, `--drift-period` and `--flicker-delay` (`none` when `flickerPerMin` is 0), for the Art_Layer only
     - _Requirements: 12.1, 12.2, 12.3, 12.4, 12.5, 12.6, 15.1, 15.3_
 
-  - [ ]* 2.6 Write unit tests for the ghost anchors
+  - [x]* 2.6 Write unit tests for the ghost anchors
     - `apps/web/test/ghost-style.test.ts`: exact `artOpacity`, `blurPx`, `driftPx`, `driftPeriodS` and `flickerPerMin` at scores 0, 24, 25, 49, 50, 74, 75 and 100; `artStyleVars` output; `NaN` handled as 0
     - _Requirements: 31.2, 12.1, 12.5_
 
-  - [ ]* 2.7 Write property test for intensity monotonicity
+  - [x]* 2.7 Write property test for intensity monotonicity
     - `apps/web/test/intensity-monotonicity.props.test.ts`, title `Property 1: Intensity monotonicity`
     - Sorted pairs of doubles in [0, 100] plus integer pairs that hit 24/25, 49/50 and 74/75, and `fc.boolean()` for reduced motion. Check every axis's direction, the opacity and blur bounds, and the fully solid style for 0–24
     - **Property 1: Intensity monotonicity**
     - **Validates: Requirements 12.2, 12.3, 12.4**
 
-  - [ ]* 2.8 Write property test for motion safety
+  - [x]* 2.8 Write property test for motion safety
     - `apps/web/test/motion-safety.props.test.ts`, title `Property 5: Motion safety`
     - Doubles in [0, 100] plus `NaN`, `±Infinity`, −5 and 140. With reduced motion, `driftPx` and `flickerPerMin` are 0 and `artOpacity`/`blurPx` are unchanged; `flickerMaxHz < 3` always; a non-finite score gives the style of 0; out-of-range scores give the style of the clamped score
     - **Property 5: Motion safety**
     - **Validates: Requirements 15.1, 15.3, 12.5**
 
-  - [ ] 2.9 Implement the palette, the contrast helpers and the design tokens
+  - [x] 2.9 Implement the palette, the contrast helpers and the design tokens
     - `apps/web/lib/palette.ts`: the colour tokens as RGB constants (`--night-ink`, `--slate-text`, `--candle-amber`, `--ectoplasm`, the title colour) and the plate (`--night-ink` at alpha 0.82), from `haunted-design.md`
     - `apps/web/lib/contrast.ts`: `relativeLuminance(rgb)`, `contrastRatio(a, b)`, `composite(top, alpha, bottom)` (WCAG 2.x formulas)
     - `apps/web/styles/tokens.css`: the same tokens as CSS custom properties, plus the type scale and motion tokens, and a visible `--candle-amber` focus ring for `:focus-visible`
     - _Requirements: 13.6, 28.3_
 
-  - [ ]* 2.10 Write property test for the contrast floor
+  - [x]* 2.10 Write property test for the contrast floor
     - `apps/web/test/contrast-floor.props.test.ts`, title `Property 4: Contrast floor`
     - Any sRGB art colour, any score and any lantern intensity. Each plate text token against `composite(plate, 0.82, art)` has a contrast ratio ≥ 4.5. Also assert, as an example, that every token value in `styles/tokens.css` equals the `palette.ts` constant, so CSS and the test cannot drift apart
     - **Property 4: Contrast floor**
     - **Validates: Requirements 13.6, 13.7**
 
-  - [ ] 2.11 Implement the voice check in `apps/web/lib/voice.ts`
+  - [x] 2.11 Implement the voice check in `apps/web/lib/voice.ts`
     - `BANNED_TERMS` (the core-engine Property 7 list: words starting with `fake`, `scam`, `fraud`, `illegal`, `unlawful`, `violat`, `non-compliant`, `trick`; whole words `liar`, `lying`, `lie`, `lies`; the phrase `too good to be true`) and `containsBannedTerm(s)` (case-insensitive, letter/digit word boundaries)
     - _Requirements: 26.1_
 
-  - [ ]* 2.12 Write unit tests for the voice check
+  - [x]* 2.12 Write unit tests for the voice check
     - `apps/web/test/voice.test.ts`: each banned prefix and whole word, "too good to be true" across whitespace runs, near misses that must not match ("belief", "client", "violin", "lied" inside "applied"), and prefix matches that must match ("fakes", "violation", "trickle", since `trick` is a prefix rule)
     - _Requirements: 26.1_
 
-- [ ] 3. Checkpoint: core-engine public API is available (external dependency)
+- [x] 3. Checkpoint: core-engine public API is available (external dependency)
   - Check, without editing `packages/`, that `@apparition/core` (`packages/core/src/index.ts`) exports every name `design.md` uses: the types `Provider`, `PostingRef`, `Posting`, `PayRange`, `Board`, `EvidenceItem`, `SignalResult`, `ExternalData`, `HistorySummary`, `HistoryCapture`, `LayoffNotice`, `Band`, `Verdict`, `BoardReport`, `CloneGroup`, `AdapterErrorKind`, `WeightsConfig`, `PoliteFetchDeps`, `ResponseCache`, `ResponseCacheEntry`, `AdapterDeps`, and the values `AdapterError`, `WEIGHTS`, `parsePostingUrl`, `formatPostingUrl`, `candidateBoardTokens`, `createPoliteFetch`, `fetchBoard`, `score`, `boardReport`, `describeVerdict` (core-engine task 14.1).
   - Run `npm test`, `npm run test:props`, `npm run typecheck` and `npm run lint` from the repo root; all must exit 0.
   - If any export is missing, stop and ask the user. Do not add it to core, and do not stub it in `apps/web`.
   - Ensure all tests pass, ask the user if questions arise.
 
-- [ ] 4. Pure UI logic built on core
-  - [ ] 4.1 Define the shared UI types and band labels
+- [x] 4. Pure UI logic built on core
+  - [x] 4.1 Define the shared UI types and band labels
     - `apps/web/lib/types.ts`: `CardModel`, `Whisper`, `UiErrorKind`, `UiError`, `Result<T, E>`, `BoardQuery`, `BoardPage<T>`, `SortKey`, `Timeline`, `TimelineEvent`, `TimelineKind`, as in design.md "Data Models"
     - `apps/web/lib/bands.ts`: `BAND_LABEL`, `bandLabel(band)`, `scoreLabel(band, score)` (`"<Band_Label> · <score>"`), `LIVING_BANDS = {alive, restless}` (Assumption A4), `bandForScore(score)` as a UI oracle (Q3), and `checkBand(verdict, log)` that returns `verdict.band` and logs a mismatch with `bandForScore`
     - _Requirements: 13.2, 13.3, 11.7, 26.4_
 
-  - [ ] 4.2 Implement the citation helpers in `apps/web/lib/citations.ts`
+  - [x] 4.2 Implement the citation helpers in `apps/web/lib/citations.ts`
     - `toUtcIso(ms)` (ISO 8601 ending in `Z`), `formatUtc(ms)` (date-time followed by "UTC"), `isCitable({ sourceUrl, retrievedAt })` (`https:` URL that parses, finite Epoch_Ms), `keepCitable(items, log)` (drops uncited items and logs the count; the items are still dropped if `log` throws), `unknownOr(value, format)` ("unknown" for an absent or non-finite value, never 0)
     - _Requirements: 25.2, 25.3, 25.5, 5.5_
 
-  - [ ] 4.3 Implement intake classification in `apps/web/lib/intake.ts`
+  - [x] 4.3 Implement intake classification in `apps/web/lib/intake.ts`
     - `Intake` type, `classifyIntake(input)`: `parsePostingUrl` with a board → `posting`; a Greenhouse ref without a board → `posting-needs-board`; an input that parses as a URL but not a posting → `unsupported-url` with the host (also for `javascript:`, `file:`, `data:` and other schemes); a non-URL string of 1–100 characters after trimming → `company-name`; anything else → `empty`. Never throws
     - `parseCheckQuery(params)` (`url` ≤ 2,048 characters, `mask`), `parseCompanyParams(params)` (`provider` must be a core `Provider`; the board is checked with `formatPostingUrl({ provider, board, id: <valid dummy id> }) !== null`, Assumption A8), `parseBoardQuery(params)` (`sort`, `q` trimmed and capped at 100 characters, `living`, `page`)
     - _Requirements: 3.1, 3.2, 3.3, 3.4, 3.5, 3.6, 3.7, 10.7, 11.9, 18.2, 19.2_
 
-  - [ ]* 4.4 Write unit tests for intake classification
+  - [x]* 4.4 Write unit tests for intake classification
     - `apps/web/test/intake.test.ts`: the three fixture posting URLs (built with `formatPostingUrl` from the Greenhouse, Lever and Ashby fixtures), a board URL without a job id, a `gh_jid` link on a company site, `javascript:` and `file:` inputs, a company name, a 101-character name, non-string input; `parseBoardQuery` trimming and capping
     - _Requirements: 31.5, 3.1–3.7, 11.9_
 
-  - [ ] 4.5 Implement the recruiter email in `apps/web/lib/recruiter-email.ts`
+  - [x] 4.5 Implement the recruiter email in `apps/web/lib/recruiter-email.ts`
     - `buildRecruiterEmail(verdict, posting, { canonicalUrl })` per design.md "Recruiter email": subject and body contain `canonicalUrl` and ask about an existing vacancy and the hiring-decision timing. Add the Ontario paragraph (ESA existing-vacancy rule, in force since 1 January 2026, employers with 25 or more employees, with the ontario.ca URL) only when the `ontario` signal has points > 0. Never include the posting title. `mailto` has no recipient and encodes subject and body with `encodeURIComponent`
     - Wording follows `legal-signals.md` (describe a missing statement; never "illegal", "unlawful", "violates" or "non-compliant")
     - _Requirements: 7.2, 7.3, 7.4, 7.5, 7.6_
 
-  - [ ]* 4.6 Write unit tests for the recruiter email
+  - [x]* 4.6 Write unit tests for the recruiter email
     - `apps/web/test/recruiter-email.test.ts`: Ontario paragraph present for `ontario` points > 0 and absent for 0; canonical URL in subject and body; a title seeded with banned words is absent; `mailto:` encoding of spaces, `&`, `?` and newlines
     - _Requirements: 31.6, 7.3, 7.4, 7.5, 7.6_
 
-  - [ ] 4.7 Implement masking in `apps/web/lib/mask.ts`
+  - [x] 4.7 Implement masking in `apps/web/lib/mask.ts`
     - `collectMaskEntities({ boards })` (one entity per `<provider>:<board lower-cased>`, with names from `companyName`, the board token and the `candidateBoardTokens(companyName)` variants), `buildMask(entities, registryOrder)` (registry keys first in registry order, then the rest sorted by key; labels "Company A" … "Company Z", "Company AA", …), `maskText(mask, s)` (one pass, one case-insensitive Unicode alternation, longest name first, `(?<![\p{L}\p{N}])…(?![\p{L}\p{N}])`, inserted labels not re-scanned), `maskDeep(mask, value, hrefKeys)` (structural copy; values under `href`/link keys stay unmasked; `displayUrl` is masked)
     - Leave out names shorter than 2 characters after trimming and warn with the entity key. Warn, but still mask, names that are the word "company" or a 1–2 letter word
     - `withMask(href, masked)`: adds `mask=1` to internal links and keeps any existing query
     - _Requirements: 24.1, 24.3, 24.4, 24.6, 24.7, 24.10, 24.11_
 
-  - [ ]* 4.8 Write unit tests for masking
+  - [x]* 4.8 Write unit tests for masking
     - `apps/web/test/mask.test.ts`: "Acme Labs" replaced before "Acme"; the same key gets the same label across two `buildMask` calls with a shared registry order; `href` kept and `displayUrl` masked; the short-name and collision warnings; `withMask` on links with and without a query
     - _Requirements: 24.3, 24.4, 24.5, 24.6, 24.7, 24.10, 24.11_
 
-  - [ ] 4.9 Implement layoff notices and matching in `apps/web/lib/warn.ts`
+  - [x] 4.9 Implement layoff notices and matching in `apps/web/lib/warn.ts`
     - `toLayoffNotices(warnJson)` (from `census/data/warn_notices.json`: `YYYY-MM-DD` dates → UTC midnight Epoch_Ms; drop records without an `https:` `sourceUrl` or a finite date). `normalizeEmployer(name, suffixes)` (lower-case, punctuation removed, trailing `WEIGHTS.companySuffixes` words removed). `matchLayoffs(board, notices, config, now)`: exact normalized-name match only, notices within `WEIGHTS.layoffs.windowDays`, none when `companyName` is absent
     - _Requirements: 10.3, 10.4, 10.5_
 
-  - [ ]* 4.10 Write unit tests for layoff matching
+  - [x]* 4.10 Write unit tests for layoff matching
     - `apps/web/test/warn.test.ts`: date conversion; "Acme Corp, Inc." matches "ACME"; "Acme Labs" does not match "Acme"; no `companyName` gives no matches; window edges
     - _Requirements: 31.6, 10.4, 10.5_
 
-  - [ ] 4.11 Implement the stats and census schemas
+  - [x] 4.11 Implement the stats and census schemas
     - `apps/web/lib/stats-schema.ts`: `parseStats(json, log)` → `StatsFile | undefined`. Requires a parseable `checkedAt`; drops entries whose `url` is not `https:` and logs the dropped count (Assumption A6)
     - `apps/web/lib/census-schema.ts`: `parseCensusSummary(json, log)` → `CensusSummary | undefined`, with hand-written guards for the design.md shape; drops company rows with a non-`https:` `boardSourceUrl` or a non-finite `retrievedAt` and logs the count; accepts `csvFile` only as a plain basename (no `/`, `\` or `..`)
     - _Requirements: 2.3, 2.4, 2.5, 16.5, 16.6, 21.5_
 
-  - [ ]* 4.12 Write unit tests for the schemas
+  - [x]* 4.12 Write unit tests for the schemas
     - `apps/web/test/schemas.test.ts`: the current `content/stats.json` (no `checkedAt`) gives `undefined`; the same file with a `checkedAt` passes; an `http:` entry is dropped; a valid and an invalid census summary; a bad census row is dropped; `csvFile` path segments are rejected
+    - Note: `content/stats.json` now has a top-level `checkedAt` and per-stat `retrievedAt`, so the tests check instead that the real file parses with every entry kept, that a copy with `checkedAt` deleted gives `undefined`, that an `http:` entry is dropped and logged with the count, and that `statRetrievedAt` falls back to `checkedAt`. `census/data/census-summary.json` does not exist yet, so a valid summary in the design.md shape is built in memory by `validCensusSummary()` in `apps/web/test/census-fixture.ts` (for reuse in 7.6 and 9.7)
     - _Requirements: 2.4, 2.5, 16.5, 16.6, 21.5_
 
-  - [ ] 4.13 Implement the signal catalogue in `apps/web/lib/signal-catalogue.ts`
+  - [x] 4.13 Implement the signal catalogue in `apps/web/lib/signal-catalogue.ts`
     - `signalCatalogue(config, log)`: run core `score()` on a fixed synthetic posting and board with a fixed `now`, then return one row per signal id in Signal_Order with its label and its point values from `config[id]`. If an id has no `WEIGHTS` section, return "unknown" point values and log the id (Assumption A10)
     - _Requirements: 17.1, 17.4_
 
-  - [ ]* 4.14 Write unit tests for the signal catalogue
+  - [x]* 4.14 Write unit tests for the signal catalogue
     - `apps/web/test/signal-catalogue.test.ts`: every id returned by `score()` has a matching `WEIGHTS` key (guards Q10); a config with one section removed gives "unknown" for that row and logs the id
     - _Requirements: 31.6, 17.1, 17.4_
 
-  - [ ] 4.15 Implement the whisper in `apps/web/lib/whisper.ts`
+  - [x] 4.15 Implement the whisper in `apps/web/lib/whisper.ts`
     - `strongestEvidence(verdict)`: the highest-points signal with points > 0 and a citable evidence item (ties by Signal_Order); else the most negative signal with citable evidence; else "No ghost signals found in this posting's record." Use only `EvidenceItem.text`, never `quote`, the title or a company name
     - _Requirements: 14.9, 14.10, 14.11, 26.2_
 
-  - [ ] 4.16 Implement the timeline in `apps/web/lib/timeline.ts`
+  - [x] 4.16 Implement the timeline in `apps/web/lib/timeline.ts`
     - `buildTimeline(posting, verdict, external)` per design.md "Timeline": first-published, refreshed (only when it differs from first-published), archive sightings (finite `capturedAt`, `https:` `archiveUrl`, finite `retrievedAt`), and now at `verdict.computedAt`. Sort by time, ties in kind order. Unknown kinds go to `unknown`; `historyChecked` is false when `external.history` is absent
     - _Requirements: 6.1, 6.2, 6.3, 6.4, 6.5, 6.6, 6.7_
 
-  - [ ] 4.17 Implement the board view in `apps/web/lib/board-view.ts`
+  - [x] 4.17 Implement the board view in `apps/web/lib/board-view.ts`
     - `PAGE_SIZE = 60`, `boardView(cards, query)` (living filter with `LIVING_BANDS`, case-insensitive search over title and locations, stable sort by score desc or age desc with unknown age last, ties by key asc), `paginate(items, page, size)` (`pageCount = max(1, ceil(n/size))`, page floored and clamped, non-finite → 1)
     - _Requirements: 11.2, 11.3, 11.4, 11.5, 11.6, 11.7, 11.8_
 
-  - [ ]* 4.18 Write property test for board view partition
+  - [x]* 4.18 Write property test for board view partition
     - `apps/web/test/board-view.props.test.ts`, title `Property 7: Board view partition`
     - 0–1,000 cards with unique keys, random scores, bands and ages (including unknown), titles from a small vocabulary; lengths biased around 59/60/61/120/121; pages including < 1, > pageCount and non-integers
     - **Property 7: Board view partition**
     - **Validates: Requirements 11.2, 11.3, 11.4, 11.5, 11.6, 11.7, 11.8**
 
-  - [ ] 4.19 Write the short UI messages in `apps/web/lib/messages.ts`
+  - [x] 4.19 Write the short UI messages in `apps/web/lib/messages.ts`
     - One-line, label-sized strings only: the UiError messages per kind (including "We couldn't find a public board with that name on <Provider>", "This posting is no longer listed on the board", "The job board asked us to slow down; try again in a minute", the upstream-error message), "We can't read this board yet", "Paste a posting link", "Paste a posting link or type a company name", "No supported board found", "Summoning the record…", "No evidence found for this signal", "No archive sightings checked yet", "No postings match these filters", "This board has no open postings right now", "The Ghost Census is still being counted", "Email copied", the announcer templates (`Verdict: <Score_Label>. <sentence>`, "Showing X of Y postings, page P of N"), and the header stat line templates
     - Longer copy goes to `content/ui/*.md` (task 8.9)
     - _Requirements: 1.7, 1.10, 4.6, 4.7, 5.4, 6.7, 7.7, 9.1–9.7, 10.3, 11.11, 11.12, 11.13, 16.5, 26.1, 26.5_
 
-  - [ ] 4.20 Create shared fast-check generators in `apps/web/test/arbitraries.ts`
+  - [x] 4.20 Create shared fast-check generators in `apps/web/test/arbitraries.ts`
     - Scores, bands, `CardModel`s, rects and points, sRGB colours, board segments, company names (mixed case, spaces, hyphens, Unicode letters) and Verdicts/Postings/Boards shaped like core's (re-implemented here, because core's test files are not part of its public API). Include present and absent optionals, non-finite numbers, invalid sources, and titles, quotes, labels and company names seeded with Banned_Terms, while evidence `text` stays banned-term-free
     - _Requirements: 32.1, 32.2_
 
-  - [ ] 4.21 Implement the view-model builders in `apps/web/lib/view-models.ts`
+  - [x] 4.21 Implement the view-model builders in `apps/web/lib/view-models.ts`
     - `buildCardModel(posting, verdict, now)` (no description), `buildCheckViewModel(result, opts)` (Score_Label, prose, evidence rows in Signal_Order filtered by `keepCitable`, Source_Quotes, timeline, recruiter email, employer reply link from `contactEmail` or the issues URL, announcer text, coverage, page title and `og:*` fields), `buildCompanyViewModel(result, opts)` (header stats with "unknown" for absent values and the board source, the layoff line, cards), `buildHomeViewModel` and `buildCensusViewModel`
     - When `masked`, run `maskDeep` on the finished view model before returning it, with entities from `collectMaskEntities` and the registry order passed in
     - _Requirements: 4.2, 4.3, 4.6, 5.1, 5.2, 5.3, 5.5, 8.1, 8.2, 10.1, 10.2, 10.3, 14.12, 24.2, 25.1, 25.3, 25.5, 27.1, 29.5_
 
-  - [ ]* 4.22 Write property test for every rendered claim being cited
+  - [x]* 4.22 Write property test for every rendered claim being cited
     - `apps/web/test/citations.props.test.ts`, title `Property 10: Every rendered claim is cited`
     - Build `CheckResult`s and `CompanyResult`s from generated core inputs through core's public `score` and `boardReport`, then the view models. Every evidence row, timeline event, header statistic and whisper has an `https:` source and a finite `retrievedAt` shown as a UTC string; uncited items are omitted; timeline events are sorted (ties in kind order); unknown kinds are in `unknown` and never at time 0; unknown statistics read "unknown"
     - **Property 10: Every rendered claim is cited**
     - **Validates: Requirements 2.3, 5.2, 5.5, 6.1, 6.2, 6.3, 6.4, 6.5, 6.6, 10.1, 10.2, 14.12, 25.1, 25.2, 25.3, 25.5**
 
-  - [ ]* 4.23 Write property test for voice in UI-authored text
+  - [x]* 4.23 Write property test for voice in UI-authored text
     - `apps/web/test/voice.props.test.ts`, title `Property 11: Voice in UI-authored text`
     - Verdicts and Postings with banned words in quotes, labels, titles and company names. `strongestEvidence(verdict).text`, the recruiter email, header stat lines, every `messages.ts` string and the announcer text contain no Banned_Terms; the whisper text is one of the verdict's evidence texts or the fallback
     - **Property 11: Voice in UI-authored text**
     - **Validates: Requirements 7.6, 14.9, 14.10, 14.11, 26.1, 26.2, 26.3**
 
-- [ ] 5. Server I/O services
-  - [ ] 5.1 Implement the fetch stack in `apps/web/server/fetch-stack.ts`
+- [x] 5. Server I/O services
+  - [x] 5.1 Implement the fetch stack in `apps/web/server/fetch-stack.ts`
     - `API_HOSTS`; `allowlistedFetch(hosts, inner)` rejects with `TypeError("host not allowed")` before any I/O unless the URL is `https:`, on the default port, with a host in `API_HOSTS`; `RetrievalLog` and `recordRetrieval(baseFetch, log, now)`; `fileResponseCache(dir, { ttlMs: 1 h, now, retrievals })` implementing core's `ResponseCache` over `.cache/<sha256(url)>.json` storing `{ entry, storedAt, retrievedAt }`. It returns no entry when older than 1 h or without a finite `retrievedAt`, and falls back to an in-memory map when `.cache/` is not writable
     - `createFetchStack(opts)` = `allowlistedFetch(API_HOSTS, createPoliteFetch({ fetch: recordRetrieval(baseFetch), now, sleep, cache }))`. Rate limiting, User-Agent and backoff come from core only
     - `apps/web/server/types.ts`: `ServerDeps { fetch, now, retrievals, log }`
     - _Requirements: 23.1, 23.2, 23.5, 23.6, 23.7, 23.9_
 
-  - [ ]* 5.2 Write unit tests for the fetch stack
+  - [x]* 5.2 Write unit tests for the fetch stack
     - `apps/web/test/fetch-stack.test.ts` with a fake base fetch and clock, using a temp directory: allowlist rejections (`http:`, other host, port 8443, userinfo, IP literal) make no base call; a cache entry expires after 1 h; an entry without a retrieval time is a miss; a read-only directory falls back to memory; the retrieval time logged on the first fetch is kept on a cache hit
     - _Requirements: 23.2, 23.6, 23.7, 23.9_
 
-  - [ ] 5.3 Implement server deps and fixture mode
+  - [x] 5.3 Implement server deps and fixture mode
     - `apps/web/server/fixture-fetch.ts`: `fixtureFetch` serves `packages/core/test/fixtures/<provider>/*.json` (read-only) for the matching provider API URLs and returns 404 for every other URL
     - `apps/web/server/deps.ts`: `serverDeps()` reads `APPARITION_FIXTURES` once. Fixture mode uses `fixtureFetch`, an in-memory cache and a fixed `now` (the latest fixture sidecar `retrievedAt`); otherwise it uses `globalThis.fetch`, `Date.now` and `.cache/`. One process-wide fetch stack
     - _Requirements: 23.1, 30.5, 33.1_
 
-  - [ ] 5.4 Implement the route caches and registries in `apps/web/server/caches.ts`
+  - [x] 5.4 Implement the route caches and registries in `apps/web/server/caches.ts`
     - `checkLru` (500), `companyLru` (100), `resolveLru` (200), `censusLru` (2), each with a 1 h TTL; the process-wide append-only Mask_Registry; the resolve per-IP limiter (more than 10 requests in 60 s → limited), keyed by client IP from the request headers
     - _Requirements: 22.5, 22.6, 22.7, 24.5, 20.5_
 
-  - [ ] 5.5 Implement the data loaders in `apps/web/server/data.ts`
+  - [x] 5.5 Implement the data loaders in `apps/web/server/data.ts`
     - `loadStats()`, `loadCensusSummary()` (through `censusLru`), `loadCensusCsv(basename)` (reads only from `census/data/` with the validated basename), `loadWarnNotices()` (parsed once per process, `[]` if absent), `loadContent(name)` (reads `content/ui/<name>.md` from a fixed list of names). Paths are resolved from the repo root, so they work in the standalone build
     - _Requirements: 2.1, 2.3, 2.4, 7.1, 7.8, 10.3, 16.1, 16.3, 16.5, 21.1, 21.2, 21.3, 21.5_
 
-  - [ ] 5.6 Map adapter errors to UI errors in `apps/web/server/errors.ts`
+  - [x] 5.6 Map adapter errors to UI errors in `apps/web/server/errors.ts`
     - `mapAdapterError(err, provider)`: `unsupported-provider`/`invalid-board` → 400 bad-request; `not-found` → 404 board-not-found; `rate-limited` → 503 upstream-busy; `server-error`, `http-error`, `malformed`, `network` and any other error (including `TypeError("host not allowed")`, which is logged as a bug) → 502 upstream-error. Messages come from `lib/messages.ts` and never include an upstream body
     - _Requirements: 9.4, 9.6, 9.7, 18.4, 18.5, 18.6, 19.3, 19.4, 19.5_
 
-  - [ ] 5.7 Implement the check service in `apps/web/server/check-service.ts`
+  - [x] 5.7 Implement the check service in `apps/web/server/check-service.ts`
     - `checkPosting(url, deps)` per design.md "Check service": classify; check `checkLru`; `fetchBoard(provider, board, { fetch: deps.fetch, now: deps.now })`; `withTrueRetrievalTime(board, deps.retrievals)` before scoring (Assumption A2); find the posting (absent or `isListed === false` → 404 posting-not-listed with the board source); `external = { layoffs: matchLayoffs(...) }`; `score`, `describeVerdict`; cache only ok, 404 and 422 results
     - _Requirements: 4.1, 9.1, 9.2, 9.3, 9.5, 18.1, 18.2, 18.3, 18.4, 22.5, 22.8, 23.4, 23.8_
 
-  - [ ] 5.8 Implement the company service in `apps/web/server/company-service.ts`
+  - [x] 5.8 Implement the company service in `apps/web/server/company-service.ts`
     - `companyReport(provider, board, deps)`: validate with `parseCompanyParams`; check `companyLru`; `fetchBoard`; `withTrueRetrievalTime`; `matchLayoffs`; `boardReport(board, external, now)`; return `CompanyResult` with no posting descriptions sent to the client
     - _Requirements: 10.1, 10.3, 10.7, 10.8, 10.9, 19.1, 19.2, 19.3, 22.5, 22.8, 23.8, 29.5_
 
-  - [ ] 5.9 Implement the resolve service in `apps/web/server/resolve-service.ts`
+  - [x] 5.9 Implement the resolve service in `apps/web/server/resolve-service.ts`
     - `resolveCompany(q, deps)` per design.md "Resolve service": validate `q`; check `resolveLru`; `candidateBoardTokens(q)`; for each provider and each token (at most 12 `fetchBoard` calls, providers in parallel and tokens in series); skip `not-found`/`invalid-board`; 503 upstream-busy only when nothing is found and some other error occurred
     - _Requirements: 20.1, 20.2, 20.3, 20.4, 22.5, 22.8_
 
-  - [ ]* 5.10 Write unit tests for the services
+  - [x]* 5.10 Write unit tests for the services
     - `apps/web/test/services.test.ts` with an injected fake base fetch serving the fixtures: a check result for a fixture posting; posting-not-listed; board-not-found; rate-limited → 503; a second call is an LRU hit with no `fetchBoard` call; a cache hit cites the original retrieval time (Assumption A2); the resolve fan-out stays at 12 calls or fewer; resolve 503 vs an empty 200
     - _Requirements: 9.5, 18.4, 18.5, 20.2, 20.4, 22.5, 22.8, 23.8_
 
-- [ ] 6. Checkpoint: pure logic and services
+- [x] 6. Checkpoint: pure logic and services
   - Run `npm test`, `npm run test:props`, `npm run typecheck` and `npm run lint` from the repo root; all must exit 0.
   - Ensure all tests pass, ask the user if questions arise.
+  - Note (typecheck of core under the DOM lib): apps/web needs `lib: DOM`, and under DOM the global `URL` constructor takes only `string | URL` (Node's also takes any object with `toString`). That made core's `packages/core/src/polite-fetch.ts:120` fail with TS2345 when apps/web's `tsc` checked core's source. `packages/` is unchanged. Instead, `apps/web/tsconfig.core.json` (composite, `emitDeclarationOnly`, extends `packages/core/tsconfig.json`, so it uses core's Node-only settings) emits core's declarations into `apps/web/node_modules/.cache/core-types/`, which git and eslint already ignore. `apps/web/tsconfig.json` lists it under `references`, so `tsc` resolves `@apparition/core` to those `.d.ts` files and stops re-checking core's source under DOM. Core's own `typecheck` still checks its source. The workspace `typecheck` script is now `tsc -p tsconfig.core.json && tsc --noEmit`. Running `tsc --noEmit -p apps/web` by itself needs the declarations built first, otherwise it fails with TS6305. Next.js and vitest ignore `references` and keep compiling core from source (`transpilePackages`). `skipLibCheck` was not changed: it applies only to `.d.ts` files, and every apps/web `.ts` file is still checked.
+  - Note (other fixes): `test/voice.props.test.ts` (Property 11, Check_Page case) failed on a rare seed. A board token such as `iT` masks the word "it" inside an evidence text, so under `mask=1` the whisper is the masked copy of an evidence text, not an exact match. The membership check now runs only on unmasked views, as the Company_Page case already did; the banned-term check still runs on every view. Lint: `!` assertions in `citations.props`, `intake` and `recruiter-email` tests were replaced with the `at`/`defined` helpers in the new `test/defined.ts`; `signal-catalogue.test.ts` builds the config with `Object.fromEntries(...filter)` instead of a dynamic `delete`; an unused `no-control-regex` disable directive was removed from `lib/census-schema.ts`.
 
-- [ ] 7. API routes
-  - [ ] 7.1 Implement the response helpers in `apps/web/server/http.ts`
+- [x] 7. API routes
+  - [x] 7.1 Implement the response helpers in `apps/web/server/http.ts`
     - `respond(result, { masked })`: status from the UiError; `Cache-Control` by status (200/400/404/422 → Standard_Cache_Header, 502/503 → Short_Cache_Header, 429 → `no-store`); `X-Content-Type-Options: nosniff` on every response; `coverage: WEIGHTS.coverageStatement` in every 200 body; `maskDeep` on the JSON body except link-valued fields when `mask=1`. Catch everything, so a handler never throws
     - _Requirements: 22.1, 22.2, 22.3, 22.4, 24.8, 27.2, 23.3_
 
-  - [ ] 7.2 Implement `GET /api/check` in `apps/web/app/api/check/route.ts`
+  - [x] 7.2 Implement `GET /api/check` in `apps/web/app/api/check/route.ts`
     - `runtime = "nodejs"`; read `url` and `mask` from the query string; `checkPosting`; respond `{ verdict, posting, description, board, coverage }`. Export an injectable `handleCheck(request, deps)` for tests
     - _Requirements: 18.1, 18.2, 18.3, 18.4, 18.5, 18.6_
 
-  - [ ] 7.3 Implement `GET /api/company` in `apps/web/app/api/company/route.ts`
+  - [x] 7.3 Implement `GET /api/company` in `apps/web/app/api/company/route.ts`
     - `companyReport`; respond `{ board, report, layoffs, coverage }` with cards and no descriptions; injectable `handleCompany(request, deps)`
     - _Requirements: 19.1, 19.2, 19.3, 19.4, 19.5, 29.5_
 
-  - [ ] 7.4 Implement `GET /api/resolve` in `apps/web/app/api/resolve/route.ts`
+  - [x] 7.4 Implement `GET /api/resolve` in `apps/web/app/api/resolve/route.ts`
     - Per-IP limiter first (429 rate-limited, `no-store`), then `resolveCompany`; respond `{ boards, coverage }`; injectable `handleResolve(request, deps)`
     - _Requirements: 20.1, 20.3, 20.4, 20.5_
 
-  - [ ] 7.5 Implement `GET /api/census` in `apps/web/app/api/census/route.ts`
+  - [x] 7.5 Implement `GET /api/census` in `apps/web/app/api/census/route.ts`
     - `format` absent or `json` → the Census_Summary; `csv` → `text/csv` from `loadCensusCsv(summary.csvFile)`; no summary or a missing CSV → 404 `{ available: false }`; any other `format` → 400 bad-request. No path comes from the query string
     - _Requirements: 21.1, 21.2, 21.3, 21.4, 21.5_
 
-  - [ ]* 7.6 Write route-handler tests
+  - [x]* 7.6 Write route-handler tests
     - `apps/web/test/routes.test.ts`: call each handler with a `Request` and injected deps; assert status, `Cache-Control`, `X-Content-Type-Options`, body shape, `coverage`, an LRU hit on the second call, a masked body with links kept for `mask=1`, the resolve 429 after 10 requests, and census 404/400/CSV
     - _Requirements: 31.7, 18.1–18.6, 19.1–19.5, 20.1–20.5, 21.1–21.5, 22.1–22.4, 24.8, 27.2_
 
-  - [ ]* 7.7 Write property test for the host allowlist at the API boundary
+  - [x]* 7.7 Write property test for the host allowlist at the API boundary
     - `apps/web/test/host-allowlist.props.test.ts`, title `Property 6: Host allowlist at the API boundary`
     - `fc.oneof(fc.string(), fc.webUrl(), validPostingUrlArb, hostileUrlArb)` (unsupported hosts with supported paths, `gh_jid` links, IP literals, `file:`/`data:`, userinfo, ports, percent-encoding, very long strings) into `handleCheck`, `handleCompany` and `handleResolve`, with a recording fake base fetch. Every recorded URL is `https:`, default port, on an `API_HOSTS` host; every status is in {200, 400, 404, 422, 429, 502, 503}; nothing throws
     - **Property 6: Host allowlist at the API boundary**
     - **Validates: Requirements 23.2, 23.3, 23.4, 3.6, 3.7**
 
-- [ ] 8. Shared components and the app shell
-  - [ ] 8.1 Write the art-layer styles in `apps/web/styles/ghost.css`
+- [x] 8. Shared components and the app shell
+  - [x] 8.1 Write the art-layer styles in `apps/web/styles/ghost.css`
     - Keyframes on `.ghost-art` only: drift animates `transform`, flicker animates `opacity`, and `filter: blur(var(--art-blur))` stays static; the 1.2 s entrance transition from opacity 1 and blur 0; `[data-visible="false"] .ghost-art { animation-play-state: paused }`; `@media (prefers-reduced-motion: reduce)` sets `animation: none` and removes the entrance transition; the lantern overlay is stacked below `.ghost-plate`
     - _Requirements: 4.4, 4.5, 12.6, 13.4, 13.7, 15.2, 15.4, 29.4_
 
-  - [ ] 8.2 Implement `components/SourceLink.tsx`
+  - [x] 8.2 Implement `components/SourceLink.tsx`
     - The only way a citation is rendered: `<a href={url} rel="noopener noreferrer">` plus `<time dateTime={toUtcIso(at)}>` showing `formatUtc(at)`; renders nothing for a non-citable input. Optional visible `displayUrl` text, which is masked separately
     - _Requirements: 25.1, 25.2, 25.4_
 
-  - [ ] 8.3 Implement `components/GhostCard.tsx`
+  - [x] 8.3 Implement `components/GhostCard.tsx`
     - The DOM contract in design.md: `article.ghost-card` with `aria-labelledby` and `aria-describedby` (the whisper); `.ghost-art` `aria-hidden="true"` with `artStyleVars(ghostStyle(score, { reducedMotion }))` as its only style; a solid `.ghost-plate` with the title link, `.band-label` = `scoreLabel(band, score)`, and the whisper with its `SourceLink`. `data-lit` is set when `lit ≥ LIT_THRESHOLD` (reveal by glow and `clip-path`, never by text opacity); `data-visible` for pausing; `grid` and `hero` sizes; hero mounts at full opacity and transitions (skipped with reduced motion)
     - _Requirements: 4.1, 4.4, 4.5, 12.6, 13.1, 13.4, 13.5, 14.6, 14.7, 14.12, 29.4_
 
-  - [ ]* 8.4 Write component tests for GhostCard
+  - [x]* 8.4 Write component tests for GhostCard
     - `apps/web/test/GhostCard.test.tsx` (jsdom): Art_Layer `aria-hidden`; every text node inside `.ghost-plate`; no inline `opacity`, `filter` or `transform` on any element that contains text; whisper referenced by `aria-describedby` at lit 0 and 1; `data-lit` at 0.49/0.5; hero and grid sizes; reduced-motion path
     - _Requirements: 31.3, 13.4, 13.5, 14.6, 14.7_
 
-  - [ ] 8.5 Implement `components/VerdictAnnouncer.tsx`
+  - [x] 8.5 Implement `components/VerdictAnnouncer.tsx`
     - `role="status"` `aria-live="polite"` visually hidden region; an announce context so the check page, the copy button and the board grid all write to the same single region
     - _Requirements: 28.6, 4.6, 7.7, 11.11_
 
-  - [ ] 8.6 Implement the root layout in `apps/web/app/layout.tsx`
+  - [x] 8.6 Implement the root layout in `apps/web/app/layout.tsx`
     - `next/font/google` Fraunces, Inter and JetBrains Mono with `display: swap` (self-hosted at build); `header`, `nav`, `main`, `footer` landmarks; a skip link to `main`; `tokens.css` and `ghost.css`; one `VerdictAnnouncer`; the footer shows the Coverage_Statement; a `MaskProvider` (`components/MaskProvider.tsx`) giving `masked` to client components so internal links and fetches use `withMask`
     - _Requirements: 27.1, 28.2, 28.3, 28.6, 30.1, 24.7_
 
-  - [ ] 8.7 Implement security headers in `apps/web/middleware.ts`
+  - [x] 8.7 Implement security headers in `apps/web/middleware.ts`
     - Per-request nonce; `Content-Security-Policy` allowing scripts, styles, fonts and images from `'self'` only (scripts also with the nonce); `Referrer-Policy: strict-origin-when-cross-origin`; pass the nonce to the layout through a request header
+    - Implemented as `apps/web/proxy.ts` (Next.js 16 renamed the `middleware.ts` convention to `proxy.ts`); the pure policy builder is `buildCsp(nonce, { dev })` in `apps/web/server/csp.ts`
     - _Requirements: 30.2, 30.3, 30.4_
 
-  - [ ] 8.8 Implement `apps/web/app/error.tsx` and `apps/web/app/not-found.tsx`
+  - [x] 8.8 Implement `apps/web/app/error.tsx` and `apps/web/app/not-found.tsx`
     - A calm message from `lib/messages.ts`, a link to the Home_Page (keeping `mask=1`), and no stack trace or error message from the thrown error
     - _Requirements: 9.8, 9.9_
 
-  - [ ] 8.9 Write the long UI copy in `content/ui/*.md`
+  - [x] 8.9 Write the long UI copy in `content/ui/*.md`
     - `what-a-ghost-job-is.md`, `methodology.md`, `caveats.md`, `voice-rule.md`, `apply-with-eyes-open.md`, `ghost-watch.md` (explanation only, no repository link yet, Assumption A5), `employer-reply.md`, `data-sources.md`, `limitations.md`
     - Follow the "evidence, not accusations" voice and the spooky-but-kind tone; the voice-guard hook checks these files. The `ghostwriter` agent may draft them
     - _Requirements: 2.4, 7.1, 7.8, 16.3, 17.2, 26.5_
 
-  - [ ]* 8.10 Write property test for labels
+  - [x]* 8.10 Write property test for labels
     - `apps/web/test/labels.props.test.ts`, title `Property 3: Labels`
     - Cards from `fc.integer({ min: 0, max: 100 })` with `band = bandForScore(score)`, and a second run with the band from core's public `score()` on generated inputs. Render every `GhostCard` in grid and hero size, any lantern intensity and either motion setting; each `.band-label` equals `bandLabel(band) + " · " + score`, which equals the label of `bandForScore(score)`
     - **Property 3: Labels**
     - **Validates: Requirements 13.1, 13.2, 26.4**
 
-- [ ] 9. Pages
-  - [ ] 9.1 Implement the Home_Page in `apps/web/app/page.tsx`
+- [x] 9. Pages
+  - [x] 9.1 Implement the Home_Page in `apps/web/app/page.tsx`
     - Heading "Is this job posting a ghost?"; `components/IntakeForm.tsx` (client) with one labelled input. On submit, use `classifyIntake`: `posting` → `/check?url=…`; `company-name` → `GET /api/resolve` (one board → navigate, several → list links with provider and posting count, none → "No supported board found" + coverage); `unsupported-url` → Unsupported_Message, no score; `posting-needs-board` → instructions; `empty` → message through `aria-describedby`; non-200 → the UiError message (or the upstream-error message) and a retry button. Keep `mask=1` throughout
     - Three example chips built with `formatPostingUrl` from the Greenhouse, Lever and Ashby fixture boards, labelled "Company A/B/C posting" in Mask_Mode
     - `CensusHeadline` (the three headline numbers and a link to `/census`, or the empty state); `StatPanel` (entries with `SourceLink` at `checkedAt`, or the explanatory copy only); hero `public/art/hero.webp` (a self-made placeholder, no third-party art) with descriptive `alt`. Masked `<title>` and `og:*` through `generateMetadata`
     - _Requirements: 1.1, 1.2, 1.3, 1.4, 1.5, 1.6, 1.7, 1.8, 1.9, 1.10, 1.11, 2.1, 2.2, 2.3, 2.4, 2.6, 24.9, 27.3_
 
-  - [ ] 9.2 Implement the Check_Page in `apps/web/app/check/page.tsx`
+  - [x] 9.2 Implement the Check_Page in `apps/web/app/check/page.tsx`
     - `loading.tsx` with "Summoning the record…"; `checkPosting` then `buildCheckViewModel` (masked on the server when `mask=1`); errors through `components/CheckError.tsx` (Requirement 9 messages, the board `SourceLink` and the company link for not-listed)
     - Sections: hero `GhostCard`, title, locations, Score_Label, coverage; prose; `components/EvidenceList.tsx` (one row per signal, signed points, item text with `SourceLink`, quotes in `<q>` in JetBrains Mono, "No evidence found for this signal"); `components/Timeline.tsx` ("unknown" entries, "No archive sightings checked yet"); `components/WhatYouCanDo.tsx` (apply-with-eyes-open copy, read-only textarea, copy button that announces "Email copied", recipient-less `mailto:`, Ghost Watch copy); `components/EmployerReply.tsx`; "See the whole board" link; the announcer message; masked metadata
     - _Requirements: 4.1, 4.2, 4.3, 4.4, 4.5, 4.6, 4.7, 4.9, 5.1, 5.2, 5.3, 5.4, 5.5, 6.6, 6.7, 7.1, 7.2, 7.7, 7.8, 8.1, 8.2, 9.1, 9.2, 9.3, 9.4, 9.5, 9.6, 9.7, 26.3, 27.1, 27.3_
 
-  - [ ] 9.3 Implement the Company_Page in `apps/web/app/company/[provider]/[board]/page.tsx`
+  - [x] 9.3 Implement the Company_Page in `apps/web/app/company/[provider]/[board]/page.tsx`
     - Server shell: `companyReport`, then `buildCompanyViewModel` (masked on the server); errors (bad-request, not-found shows only the message and coverage, upstream messages); header stats with `SourceLink`s and "unknown"; the layoff line; coverage; the zero-postings message with the board `SourceLink`
     - `components/BoardGrid.tsx` (client): sort `<select>`, search input, `components/LivingSwitch.tsx` (`role="switch"`, `aria-checked`, Space and Enter), pagination `nav` labelled "Pages" with `aria-current="page"`, URL query sync (`sort`, `q`, `living`, `page`, keeping `mask=1`), the announcer message on sort/search/switch changes, the empty-filter message with a clear control, at most 60 cards in the DOM
     - `components/Lantern.tsx` (client): one overlay moved by `transform` and updated at most once per animation frame; intensity computed only for current-page cards that intersect the viewport (IntersectionObserver); focus lights a card at 1 with the `--candle-amber` ring; pointer leave clears the point and keeps focus; `data-visible` for off-screen cards
     - _Requirements: 10.1, 10.2, 10.3, 10.6, 10.7, 10.8, 10.9, 11.1, 11.10, 11.11, 11.12, 11.13, 11.14, 14.5, 14.8, 28.4, 28.5, 29.1, 29.2, 29.3, 29.4, 27.1_
 
-  - [ ]* 9.4 Write component tests for BoardGrid
+  - [x]* 9.4 Write component tests for BoardGrid
     - `apps/web/test/BoardGrid.test.tsx` (jsdom, with a stub router and a stub IntersectionObserver): the Living_Switch toggles `aria-checked` and updates the URL with Space and Enter; keyboard focus lights a card and reveals its whisper with no extra key press; pagination `aria-current`; the announcer text; the empty-filter clear control; ≤ 60 cards rendered for a 900-card board; `mask=1` kept in the URL
     - _Requirements: 31.4, 11.10, 11.11, 11.12, 11.14, 14.5, 14.8, 28.4, 28.5, 29.1_
 
-  - [ ] 9.5 Implement the Census_Page in `apps/web/app/census/page.tsx`
+  - [x] 9.5 Implement the Census_Page in `apps/web/app/census/page.tsx`
     - With a valid summary: `CensusHeadline`, `AgeHistogram`, `ProviderBreakdown`, `EvergreenPhrases`, `OntarioCoverage`, `CompanyTable` (client sorting by company, provider, postings, median age and % over 90 days; a `SourceLink` per row; "unknown" cells), the CSV link to `/api/census?format=csv` labelled "CC BY 4.0", and `generatedAt` as UTC. Without one: the empty state and the methodology, with no CSV link. Methodology and caveats always come from `content/ui/`. Coverage and masked metadata
     - _Requirements: 16.1, 16.2, 16.3, 16.4, 16.5, 16.7, 27.1_
 
-  - [ ] 9.6 Implement the About_Page in `apps/web/app/about/page.tsx`
+  - [x] 9.6 Implement the About_Page in `apps/web/app/about/page.tsx`
     - The `signalCatalogue(WEIGHTS)` table; Band ranges Alive 0–24, Restless 25–49, Haunted 50–74, Likely ghost 75–100; data sources, the voice rule, the Greenhouse/Lever/Ashby limitation and how employers can reply (from `content/ui/`)
     - _Requirements: 17.1, 17.2, 17.3, 17.4_
 
-  - [ ]* 9.7 Write component tests for the home, check and census pages
+  - [x]* 9.7 Write component tests for the home, check and census pages
     - `apps/web/test/pages.test.tsx` (jsdom, injected services): intake outcomes and the retry button; chips and mask labels; stats omitted without `checkedAt`; evidence rows, the "No evidence found" row and quotes in `<q>`; timeline "unknown" and the archive message; the copy button announces "Email copied"; the employer link with and without `CONTACT_EMAIL`; census empty state with no CSV link
     - _Requirements: 1.3–1.11, 2.2, 2.4, 5.3, 5.4, 6.6, 6.7, 7.7, 8.1, 8.2, 16.5, 24.9_
 
-  - [ ]* 9.8 Write property test for masking
+  - [x]* 9.8 Write property test for masking
     - `apps/web/test/masking.props.test.ts`, title `Property 2: Masking`
     - Generated boards and view models embedding the real names in any case (titles, locations, whispers, header stats, display URLs, page title, alt and aria text). Build the masked view models, render them with `renderToStaticMarkup` (GhostCard, the check sections, the company header), and assert that no text node or non-`href` attribute contains a bounded case-insensitive real name, that one entity key always shows one label, and that distinct keys show distinct labels. Preconditions as in design.md (names ≥ 2 characters, outside the label vocabulary)
     - **Property 2: Masking**
     - **Validates: Requirements 24.1, 24.2, 24.3, 24.4**
 
-- [ ] 10. Checkpoint: pages and components
+- [x] 10. Checkpoint: pages and components
   - Run `npm test`, `npm run test:props`, `npm run typecheck` and `npm run lint` from the repo root, and `npm run build -w apps/web`; all must exit 0.
   - Ensure all tests pass, ask the user if questions arise.
+  - Note (deviation, bundler): Next 16.5 builds with Turbopack by default, and Turbopack does not map a `.js` import specifier to a `.ts` file. It has no `extensionAlias` option either. Core's sources use NodeNext-style imports (`./weights.js` for `weights.ts`), so every core import failed with "Module not found". `packages/` is unchanged. Instead, `apps/web/package.json` now runs `next dev --webpack` and `next build --webpack`, and `apps/web/next.config.ts` adds a `webpack` hook that sets `resolve.extensionAlias` (`.js` → `.ts`, `.tsx`, `.js`; `.mjs` → `.mts`, `.mjs`). If Turbopack later supports this mapping, the flag and the hook can be removed.
+  - Note (fonts): the build machine could reach the network, so `app/fonts.ts` still uses `next/font/google`. The woff2 files are self-hosted under `.next/static/media`.
+  - Note (other fixes): `styles/pages.css` had a header comment containing `app/**/page.tsx`, and its `*/` ended the comment early, so the CSS would not parse. The comment is reworded. `test/BoardGrid.test.tsx` imported `Band` from `lib/types`, which does not export it, so it now imports it from `@apparition/core`. `components/VerdictAnnouncer.tsx` no longer imports the unused `useMemo`. `components/Markdown.tsx` no longer has an unused `no-control-regex` disable directive. The quotes case in `test/pages.test.tsx` now renders one `EvidenceList` per posting instead of one list of every posting's rows, which removes React's duplicate-key warnings. The assertion is unchanged.
+  - Note (standalone output): `outputFileTracingRoot` is the repo root. `.next/standalone` contains `content/**` (12 files, including the 9 `content/ui/*.md`), `census/data/**` (2 files) and `packages/core/test/fixtures/**` (7 files), and nothing from `census/raw`, `.cache` or `docs` (52 MB in total). Running `node apps/web/server.js` from the standalone output with `APPARITION_FIXTURES=1` gave 200 for `/`, `/about`, `/census`, `/check` and `/company/greenhouse/airbnb`, 404 for `/api/census` (there is no census summary yet, Q1) and 422 for an unsupported `/api/check` URL. The build did not run out of memory, so no `NODE_OPTIONS` or `experimental.cpus` change was needed.
 
-- [ ] 11. End-to-end smoke test
-  - [ ] 11.1 Configure Playwright in `apps/web/playwright.config.ts`
+- [x] 11. End-to-end smoke test
+  - [x] 11.1 Configure Playwright in `apps/web/playwright.config.ts`
     - `webServer` runs the built standalone server with `APPARITION_FIXTURES=1` on a local port; Chromium only; `testDir: "e2e"`; add an `e2e` script to `apps/web/package.json` (`playwright test`). Root `npm test` does not run it
     - _Requirements: 33.1_
 
-  - [ ]* 11.2 Write the Playwright smoke test in `apps/web/e2e/smoke.spec.ts`
+  - [x]* 11.2 Write the Playwright smoke test in `apps/web/e2e/smoke.spec.ts`
     - Block every request not to the Web_App origin and fail on any attempt (fixture mode needs no network)
     - Home → paste the fixture Greenhouse posting URL → `/check` shows a Ghost_Card with a Score_Label and at least one evidence row with a Source_Link → "See the whole board" → `/company/greenhouse/<board>` shows a grid → turn on "Show only the living" → no "Haunted" or "Likely ghost" Score_Label remains
     - Repeat with `?mask=1` and assert the fixture company name and board token are absent from visible text
@@ -423,10 +432,13 @@ smallest possible edit and touch nothing else in those files.
     - Run `@axe-core/playwright` on each visited page (home, check, company, census, about) and assert no serious or critical violations
     - Warm the caches by loading the check URL once, load it again, and assert the Ghost_Card is visible within 3 s of the second navigation's start
     - _Requirements: 33.1, 33.2, 33.3, 33.4, 33.5, 33.6, 33.7, 4.8, 28.1, 30.2_
+    - Note (fixture posting): the test pastes `https://job-boards.greenhouse.io/airbnb/jobs/6757302` (Haunted · 50; the age and refreshed signals cite the board feed). The home example chip's posting, `8357059`, scores 0 and core returns no evidence items for any signal, so its evidence rows all read "No evidence found for this signal" and it cannot show an evidence row with a Source_Link (33.2).
+    - Note (run): after `npm run build -w apps/web`, `npm run e2e -w apps/web` passed 4 of 4 tests in Chromium (about 7 s). No off-origin request was attempted, axe found no serious or critical violation on home, check, company, census or about, no mask leak in visible text or `<title>` on the check or company pages, no running `.ghost-art` animation under reduced motion, and the warm check page showed its Ghost_Card in under 0.3 s. No `apps/web` fix was needed.
 
-- [ ] 12. Final checkpoint
+- [x] 12. Final checkpoint
   - Run `npm test`, `npm run test:props`, `npm run typecheck`, `npm run lint` and `npm run e2e -w apps/web`; all must exit 0, and each of the 11 `*.props.test.ts` files runs at least 100 cases per property.
   - Ensure all tests pass, ask the user if questions arise.
+  - Note (run): `npm test` passed 64 files and 1,146 tests. `npm run test:props` passed 22 files (11 core, 11 web) and 52 tests. `typecheck` and `lint` exited 0. After `npm run build -w apps/web`, `npm run e2e -w apps/web` passed 4 of 4 tests in Chromium (7.1 s). Every `fc.assert` in the 11 web property files sets an explicit `numRuns` between 100 and 500. No `.only` or `.skip` remains, and nothing under `packages/` changed. No fix was needed.
 
 ## Notes
 

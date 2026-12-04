@@ -1,0 +1,828 @@
+/*
+ * census.css: the Census_Page (app/census/page.tsx, components/census/*). An editorial report:
+ * Fraunces headline figures, JetBrains Mono data, the age histogram as candles, and a sortable
+ * table on a solid plate. Import after pages.css (root layout).
+ *
+ * Contrast: every text element sits on --night-ink (#0b0d12) or the solid --night-ink-raised
+ * (#141822) plate and uses only the text tokens (--title-text ≈ 15:1, --slate-text ≈ 11:1,
+ * --mist-text ≈ 8:1, --candle-amber ≈ 10:1, --ectoplasm ≈ 16:1 on #141822). Text on the amber
+ * download button is --night-ink (10.99:1). Opacity, filter and transform are used only on
+ * aria-hidden, text-free decoration (candles, bars, the scene SVG).
+ * Motion: the scene's glow and float stop under prefers-reduced-motion.
+ */
+
+.census-page {
+  display: grid;
+  gap: var(--space-7);
+  padding-block: var(--space-6) var(--space-9);
+}
+
+/* ── Shared ──────────────────────────────────────────────────────────────────────────────── */
+
+.census-section-title {
+  margin: 0 0 var(--space-3);
+  font-family: var(--font-display);
+  font-size: var(--text-xl);
+  font-weight: var(--weight-display);
+  font-variation-settings: var(--fraunces-soft);
+  letter-spacing: var(--tracking-display);
+  line-height: var(--leading-snug);
+  color: var(--title-text);
+}
+
+.census-panel {
+  display: flex;
+  flex-direction: column;
+  gap: var(--space-4);
+  padding: var(--space-5) var(--space-5) var(--space-4);
+  background-color: var(--night-ink-raised);
+  border: var(--border-hairline);
+  border-radius: var(--radius-lg);
+  box-shadow: var(--shadow-md);
+}
+
+.census-panel .census-section-title {
+  margin: 0;
+}
+
+.census-panel__note {
+  margin: 0;
+  max-width: var(--measure);
+  font-size: var(--text-sm);
+  line-height: var(--leading-normal);
+  color: var(--mist-text);
+}
+
+.census-panel__none {
+  margin: 0;
+  font-family: var(--font-display);
+  font-style: italic;
+  color: var(--slate-text);
+}
+
+.census-panel__source {
+  margin: auto 0 0;
+  padding-top: var(--space-3);
+  border-top: var(--border-hairline);
+  font-size: var(--text-sm);
+  color: var(--mist-text);
+}
+
+.census-num {
+  text-align: end;
+  font-family: var(--font-mono);
+  font-variant-numeric: tabular-nums;
+  letter-spacing: var(--tracking-mono);
+}
+
+.census-coverage {
+  margin: 0;
+  max-width: var(--measure);
+  font-family: var(--font-display);
+  font-style: italic;
+  font-variation-settings: var(--fraunces-soft);
+  color: var(--slate-text);
+}
+
+/* ── Hero ────────────────────────────────────────────────────────────────────────────────── */
+
+.census-hero {
+  display: grid;
+  gap: var(--space-4);
+  max-width: 56rem;
+  padding-bottom: var(--space-5);
+  border-bottom: var(--border-hairline);
+}
+
+.census-hero--empty {
+  border-bottom: 0;
+  padding-bottom: 0;
+}
+
+.census-eyebrow {
+  margin: 0;
+  font-size: var(--text-sm);
+  font-weight: var(--weight-semibold);
+  letter-spacing: var(--tracking-caps);
+  text-transform: uppercase;
+  color: var(--candle-amber);
+}
+
+.census-title {
+  margin: 0;
+  font-family: var(--font-display);
+  font-size: var(--text-3xl);
+  font-weight: var(--weight-display);
+  font-variation-settings: var(--fraunces-soft);
+  letter-spacing: var(--tracking-display);
+  line-height: var(--leading-tight);
+  color: var(--title-text);
+}
+
+.census-lead {
+  margin: 0;
+  font-family: var(--font-display);
+  font-size: var(--text-lg);
+  font-variation-settings: var(--fraunces-soft);
+  color: var(--slate-text);
+}
+
+.census-meta {
+  display: flex;
+  flex-wrap: wrap;
+  gap: var(--space-3) var(--space-6);
+  margin: 0;
+}
+
+.census-meta__item {
+  display: grid;
+  gap: var(--space-1);
+}
+
+.census-meta dt {
+  font-size: var(--text-xs);
+  font-weight: var(--weight-semibold);
+  letter-spacing: var(--tracking-caps);
+  text-transform: uppercase;
+  color: var(--mist-text);
+}
+
+.census-meta dd {
+  margin: 0;
+  max-width: 48ch;
+  font-size: var(--text-sm);
+  color: var(--slate-text);
+}
+
+.census-meta__time {
+  font-family: var(--font-mono);
+  letter-spacing: var(--tracking-mono);
+  color: var(--ectoplasm);
+}
+
+.census-download {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: var(--space-3) var(--space-4);
+  margin: var(--space-2) 0 0;
+}
+
+.census-download__link {
+  display: inline-flex;
+  align-items: center;
+  min-height: 44px;
+  padding: var(--space-2) var(--space-5);
+  border-radius: var(--radius-pill);
+  background-color: var(--candle-amber);
+  color: var(--color-on-accent);
+  font-weight: var(--weight-semibold);
+  text-decoration: none;
+  box-shadow: var(--glow-candle);
+  transition: box-shadow var(--duration-fast) var(--ease-out);
+}
+
+.census-download__link:hover {
+  box-shadow: var(--glow-candle-strong);
+}
+
+.census-download__link:focus-visible {
+  box-shadow: var(--focus-halo);
+}
+
+.census-download__license {
+  font-size: var(--text-sm);
+  color: var(--mist-text);
+}
+
+.census-download__license a {
+  color: var(--candle-amber);
+}
+
+/* ── Headline figures ────────────────────────────────────────────────────────────────────── */
+
+.census-figures__counts {
+  margin: 0 0 var(--space-5);
+  font-size: var(--text-sm);
+  color: var(--mist-text);
+}
+
+.census-figures__list {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(14rem, 1fr));
+  gap: var(--space-4);
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+
+.census-figure {
+  display: flex;
+  flex-direction: column;
+  gap: var(--space-3);
+  padding: var(--space-5);
+  background-color: var(--night-ink-raised);
+  border: var(--border-hairline);
+  border-top: 3px solid var(--candle-ember);
+  border-radius: var(--radius-md);
+  box-shadow: var(--shadow-md);
+}
+
+.census-figure__text {
+  margin: 0;
+  display: grid;
+  gap: var(--space-2);
+}
+
+.census-figure__number {
+  font-family: var(--font-display);
+  font-size: var(--text-score);
+  font-weight: var(--weight-display);
+  font-variation-settings: var(--fraunces-soft);
+  letter-spacing: var(--tracking-display);
+  line-height: 1;
+  font-variant-numeric: lining-nums;
+  color: var(--title-text);
+  text-shadow: var(--glow-candle);
+}
+
+.census-figure__rest {
+  font-size: var(--text-md);
+  line-height: var(--leading-snug);
+  color: var(--slate-text);
+}
+
+.census-figure__source {
+  margin-top: auto;
+  font-size: var(--text-sm);
+}
+
+/* ── Grid of panels ──────────────────────────────────────────────────────────────────────── */
+
+.census-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(min(100%, 26rem), 1fr));
+  gap: var(--space-5);
+}
+
+/* ── Age histogram: candles ──────────────────────────────────────────────────────────────── */
+
+.census-histogram__list {
+  display: grid;
+  grid-auto-flow: column;
+  grid-auto-columns: minmax(4.25rem, 1fr);
+  align-items: end;
+  gap: var(--space-3);
+  margin: 0;
+  padding: var(--space-3) 0 0;
+  list-style: none;
+  overflow-x: auto;
+}
+
+.census-histogram__bucket {
+  display: grid;
+  grid-template-rows: auto 12rem auto;
+  justify-items: center;
+  gap: var(--space-2);
+  text-align: center;
+}
+
+.census-histogram__values {
+  display: grid;
+  gap: 2px;
+}
+
+.census-histogram__count {
+  font-family: var(--font-mono);
+  font-size: var(--text-base);
+  font-variant-numeric: tabular-nums;
+  color: var(--title-text);
+}
+
+.census-histogram__share {
+  font-family: var(--font-mono);
+  font-size: var(--text-sm);
+  color: var(--mist-text);
+}
+
+.census-histogram__label {
+  font-family: var(--font-mono);
+  font-size: var(--text-sm);
+  letter-spacing: var(--tracking-mono);
+  color: var(--slate-text);
+}
+
+/* The stand holds one candle; the wax height is --candle (0–1) of the stand. */
+.census-histogram__stand {
+  position: relative;
+  display: flex;
+  align-items: flex-end;
+  justify-content: center;
+  width: 100%;
+  height: 100%;
+  border-bottom: 2px solid var(--night-ink-line);
+}
+
+.census-candle {
+  --wax: #e9e1d1;
+  position: relative;
+  display: block;
+  width: 1.6rem;
+  height: max(0.5rem, calc(var(--candle, 0) * (100% - 1.75rem)));
+  border-radius: 4px 4px 2px 2px;
+  background: linear-gradient(90deg, #cfc6b4 0%, var(--wax) 40%, #f7f1e6 55%, #c9bfac 100%);
+  box-shadow: var(--shadow-sm);
+}
+
+.census-histogram__bucket[data-old="true"] .census-candle {
+  --wax: #b9c7dd;
+  background: linear-gradient(90deg, #8d9cb6 0%, var(--wax) 40%, #dbe4f2 55%, #8a98b0 100%);
+}
+
+/* The flame and its halo sit above the wax. */
+.census-candle::before {
+  content: "";
+  position: absolute;
+  left: 50%;
+  bottom: 100%;
+  width: 0.7rem;
+  height: 1.2rem;
+  margin-left: -0.35rem;
+  margin-bottom: 0.25rem;
+  border-radius: 50% 50% 50% 50% / 65% 65% 35% 35%;
+  background: radial-gradient(circle at 50% 70%, #fff5d6 0%, var(--candle-amber) 45%, var(--candle-ember) 100%);
+  box-shadow: var(--glow-candle);
+}
+
+.census-candle::after {
+  content: "";
+  position: absolute;
+  left: 50%;
+  bottom: 100%;
+  width: 2px;
+  height: 0.35rem;
+  margin-left: -1px;
+  background: #3a3a3a;
+}
+
+/* ── Provider breakdown ──────────────────────────────────────────────────────────────────── */
+
+.census-providers__table {
+  width: 100%;
+  border-collapse: collapse;
+  font-size: var(--text-base);
+}
+
+.census-providers__table th,
+.census-providers__table td {
+  padding: var(--space-3) var(--space-2);
+  border-bottom: var(--border-hairline);
+  color: var(--slate-text);
+}
+
+.census-providers__table thead th {
+  font-size: var(--text-xs);
+  font-weight: var(--weight-semibold);
+  letter-spacing: var(--tracking-caps);
+  text-transform: uppercase;
+  text-align: start;
+  color: var(--mist-text);
+}
+
+.census-providers__table thead th.census-num {
+  text-align: end;
+  font-family: var(--font-body);
+}
+
+.census-providers__name {
+  font-family: var(--font-display);
+  font-size: var(--text-md);
+  font-weight: var(--weight-medium);
+  text-align: start;
+  color: var(--title-text);
+}
+
+/* ── Evergreen phrases ───────────────────────────────────────────────────────────────────── */
+
+.census-phrases__list {
+  display: grid;
+  gap: var(--space-2);
+  margin: 0;
+  padding: 0;
+  list-style: none;
+  counter-reset: phrase;
+}
+
+.census-phrase {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: baseline;
+  justify-content: space-between;
+  gap: var(--space-2) var(--space-4);
+  padding: var(--space-3) 0;
+  border-bottom: 1px dashed var(--night-ink-line);
+  counter-increment: phrase;
+}
+
+.census-phrase::before {
+  content: counter(phrase, decimal-leading-zero);
+  font-family: var(--font-mono);
+  font-size: var(--text-sm);
+  color: var(--candle-amber);
+}
+
+.census-phrase__text {
+  flex: 1 1 14rem;
+  font-family: var(--font-mono);
+  font-size: var(--text-base);
+  letter-spacing: var(--tracking-mono);
+  color: var(--ectoplasm);
+}
+
+.census-phrase__count {
+  font-family: var(--font-mono);
+  font-size: var(--text-sm);
+  font-variant-numeric: tabular-nums;
+  color: var(--slate-text);
+}
+
+/* ── Ontario ─────────────────────────────────────────────────────────────────────────────── */
+
+.census-ontario__counts {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(9rem, 1fr));
+  gap: var(--space-4);
+  margin: 0;
+}
+
+.census-ontario__count {
+  display: flex;
+  flex-direction: column-reverse;
+  justify-content: flex-end;
+  gap: var(--space-1);
+}
+
+.census-ontario__count dt {
+  font-size: var(--text-sm);
+  line-height: var(--leading-snug);
+  color: var(--mist-text);
+}
+
+.census-ontario__count dd {
+  margin: 0;
+  font-family: var(--font-display);
+  font-size: var(--text-2xl);
+  font-weight: var(--weight-display);
+  font-variation-settings: var(--fraunces-soft);
+  line-height: 1;
+  color: var(--title-text);
+}
+
+.census-ontario__count[data-part="with"] dd {
+  color: var(--ectoplasm);
+}
+
+.census-ontario__count[data-part="without"] dd {
+  color: var(--candle-amber);
+}
+
+.census-ontario__bar {
+  display: flex;
+  height: 0.6rem;
+  overflow: hidden;
+  border-radius: var(--radius-pill);
+  background-color: var(--night-ink);
+}
+
+.census-ontario__with {
+  flex: 0 0 calc(var(--share, 0) * 100%);
+  background-color: var(--ectoplasm);
+}
+
+.census-ontario__without {
+  flex: 1 1 auto;
+  background-color: var(--candle-ember);
+}
+
+/* ── Company table ───────────────────────────────────────────────────────────────────────── */
+
+.census-companies {
+  display: grid;
+  gap: var(--space-4);
+}
+
+.census-companies .census-section-title {
+  margin: 0;
+}
+
+.census-table-wrap {
+  overflow-x: auto;
+  background-color: var(--night-ink-raised);
+  border: var(--border-hairline);
+  border-radius: var(--radius-lg);
+  box-shadow: var(--shadow-lg);
+}
+
+.census-table {
+  width: 100%;
+  min-width: 52rem;
+  border-collapse: collapse;
+}
+
+.census-table__caption {
+  padding: var(--space-4) var(--space-5) var(--space-2);
+  text-align: start;
+  font-family: var(--font-display);
+  font-size: var(--text-lg);
+  font-variation-settings: var(--fraunces-soft);
+  color: var(--title-text);
+}
+
+.census-table__sorted {
+  display: block;
+  margin-top: var(--space-1);
+  font-family: var(--font-body);
+  font-size: var(--text-sm);
+  color: var(--mist-text);
+}
+
+.census-table__th {
+  padding: 0 var(--space-3);
+  border-bottom: 1px solid var(--night-ink-line);
+  text-align: start;
+  white-space: nowrap;
+}
+
+.census-table__th--num {
+  text-align: end;
+}
+
+.census-table__th--source {
+  padding-block: var(--space-3);
+  font-size: var(--text-xs);
+  font-weight: var(--weight-semibold);
+  letter-spacing: var(--tracking-caps);
+  text-transform: uppercase;
+  color: var(--mist-text);
+}
+
+.census-sort {
+  display: inline-flex;
+  align-items: center;
+  gap: var(--space-2);
+  min-height: 44px;
+  padding: 0 var(--space-1);
+  border: 0;
+  background: none;
+  font: inherit;
+  font-size: var(--text-xs);
+  font-weight: var(--weight-semibold);
+  letter-spacing: var(--tracking-caps);
+  text-transform: uppercase;
+  color: var(--mist-text);
+  cursor: pointer;
+}
+
+.census-sort:hover,
+.census-sort[data-active="true"] {
+  color: var(--candle-amber);
+}
+
+.census-sort__mark {
+  width: 0;
+  height: 0;
+  border-inline: 4px solid transparent;
+  border-top: 5px solid var(--night-ink-line);
+}
+
+.census-sort__mark[data-direction="ascending"] {
+  border-top: 0;
+  border-bottom: 5px solid var(--candle-amber);
+}
+
+.census-sort__mark[data-direction="descending"] {
+  border-top: 5px solid var(--candle-amber);
+}
+
+.census-table__row > th,
+.census-table__row > td {
+  padding: var(--space-3);
+  border-bottom: 1px solid var(--night-ink-line);
+  vertical-align: baseline;
+  color: var(--slate-text);
+}
+
+.census-table__row:last-child > th,
+.census-table__row:last-child > td {
+  border-bottom: 0;
+}
+
+.census-table__row:hover > th,
+.census-table__row:hover > td {
+  background-color: var(--night-ink);
+}
+
+.census-table__company {
+  text-align: start;
+  font-weight: var(--weight-regular);
+}
+
+.census-table__link {
+  font-family: var(--font-display);
+  font-size: var(--text-md);
+  font-variation-settings: var(--fraunces-crisp);
+  color: var(--title-text);
+  text-decoration-color: var(--candle-ember);
+  text-underline-offset: 3px;
+}
+
+.census-table__link:hover {
+  color: var(--candle-amber);
+}
+
+.census-table__provider {
+  font-size: var(--text-sm);
+}
+
+.census-table__num {
+  text-align: end;
+  font-family: var(--font-mono);
+  font-variant-numeric: tabular-nums;
+  letter-spacing: var(--tracking-mono);
+  white-space: nowrap;
+}
+
+.census-table__num[data-known="false"] {
+  font-style: italic;
+  color: var(--mist-text);
+}
+
+.census-table__source {
+  font-size: var(--text-sm);
+  max-width: 22rem;
+}
+
+.census-table__none {
+  margin: 0;
+  font-family: var(--font-display);
+  font-style: italic;
+  color: var(--slate-text);
+}
+
+/* ── Empty state: still being counted ────────────────────────────────────────────────────── */
+
+.census-empty {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(min(100%, 22rem), 1fr));
+  align-items: center;
+  gap: var(--space-6);
+  padding: var(--space-6);
+  background-color: var(--night-ink-raised);
+  border: var(--border-hairline);
+  border-radius: var(--radius-xl);
+  box-shadow: var(--shadow-lg), var(--glow-moon);
+}
+
+.census-empty__art {
+  border-radius: var(--radius-lg);
+  background-color: var(--night-ink);
+  overflow: hidden;
+}
+
+.census-scene {
+  display: block;
+  width: 100%;
+  height: auto;
+}
+
+.census-scene__glow {
+  transform-origin: 118px 168px;
+  animation: census-glow 5s var(--ease-in-out) infinite alternate;
+}
+
+.census-scene__flame {
+  transform-origin: 118px 194px;
+  animation: census-flame 3.2s var(--ease-in-out) infinite alternate;
+}
+
+.census-scene__spectre {
+  animation: census-float var(--duration-drift) var(--ease-drift) infinite alternate;
+}
+
+@keyframes census-glow {
+  from {
+    opacity: 0.75;
+    transform: scale(0.96);
+  }
+  to {
+    opacity: 1;
+    transform: scale(1.04);
+  }
+}
+
+@keyframes census-flame {
+  from {
+    transform: scaleY(0.94) skewX(-2deg);
+  }
+  to {
+    transform: scaleY(1.04) skewX(2deg);
+  }
+}
+
+@keyframes census-float {
+  from {
+    transform: translateY(0);
+  }
+  to {
+    transform: translateY(-6px);
+  }
+}
+
+.census-empty__plate {
+  display: grid;
+  gap: var(--space-4);
+}
+
+.census-empty__title {
+  margin: 0;
+  font-family: var(--font-display);
+  font-size: var(--text-2xl);
+  font-weight: var(--weight-display);
+  font-variation-settings: var(--fraunces-soft);
+  letter-spacing: var(--tracking-display);
+  line-height: var(--leading-tight);
+  color: var(--title-text);
+}
+
+.census-empty__text {
+  margin: 0;
+  max-width: 54ch;
+  font-size: var(--text-md);
+  line-height: var(--leading-relaxed);
+  color: var(--slate-text);
+}
+
+.census-empty__actions {
+  margin: 0;
+}
+
+.census-empty__link {
+  color: var(--candle-amber);
+  font-weight: var(--weight-semibold);
+  text-underline-offset: 3px;
+}
+
+/* ── Methodology and caveats ─────────────────────────────────────────────────────────────── */
+
+.census-copy {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(min(100%, 30rem), 1fr));
+  gap: var(--space-5);
+  align-items: start;
+  scroll-margin-top: var(--space-6);
+}
+
+.census-copy__section {
+  padding: var(--space-6);
+  background-color: var(--night-ink-raised);
+  border: var(--border-hairline);
+  border-radius: var(--radius-lg);
+}
+
+.census-copy__section .prose h2:first-child {
+  margin-top: 0;
+}
+
+.census-copy__section--caveats {
+  border-inline-start: 3px solid var(--candle-ember);
+}
+
+/* ── Preferences ─────────────────────────────────────────────────────────────────────────── */
+
+@media (prefers-reduced-motion: reduce) {
+  .census-scene__glow,
+  .census-scene__flame,
+  .census-scene__spectre {
+    animation: none;
+  }
+  .census-download__link {
+    transition: none;
+  }
+}
+
+@media (forced-colors: active) {
+  .census-panel,
+  .census-figure,
+  .census-table-wrap,
+  .census-empty,
+  .census-copy__section {
+    border: 1px solid CanvasText;
+  }
+  .census-download__link {
+    border: 1px solid ButtonText;
+  }
+  .census-histogram__stand,
+  .census-ontario__bar {
+    forced-color-adjust: none;
+  }
+}

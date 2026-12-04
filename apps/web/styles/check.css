@@ -1,0 +1,638 @@
+/*
+ * check.css: the Check_Page (app/check/page.tsx, app/check/loading.tsx) and its sections
+ * (CheckError, EvidenceList, Timeline, WhatYouCanDo, CopyEmailButton, EmployerReply).
+ *
+ * Rules kept here (styles/tokens.css):
+ *   - Text sits on solid plates (--night-ink-raised or --night-ink) and uses only the five text
+ *     tokens, so every text colour is >= 4.5:1. Glows are box-shadows and pseudo-elements behind
+ *     text; no element holding text gets opacity, filter or transform.
+ *   - Motion: only the decorative candle flames flicker, slowly (< 3 flashes per second), and
+ *     `prefers-reduced-motion: reduce` stops them.
+ */
+
+/* ── Page frame ───────────────────────────────────────────────────────────────────────────── */
+
+.check-page {
+  display: grid;
+  gap: var(--space-7);
+  padding-block: var(--space-6) var(--space-8);
+}
+
+/* ── Hero: the ghost front and centre, then the verdict plate ─────────────────────────────── */
+
+.check-hero {
+  display: grid;
+  gap: var(--space-5);
+}
+
+.check-hero > * {
+  margin: 0;
+}
+
+.check-hero__kicker {
+  font-family: var(--font-mono);
+  font-size: var(--text-sm);
+  letter-spacing: var(--tracking-caps);
+  text-transform: uppercase;
+  color: var(--mist-text);
+}
+
+.check-hero__provider {
+  color: var(--candle-amber);
+}
+
+.check-hero__title {
+  font-family: var(--font-display);
+  font-size: var(--text-2xl);
+  font-weight: var(--weight-display);
+  font-variation-settings: var(--fraunces-soft);
+  letter-spacing: var(--tracking-display);
+  line-height: var(--leading-tight);
+  color: var(--title-text);
+}
+
+.check-verdict {
+  position: relative;
+  display: grid;
+  gap: var(--space-4);
+  padding: var(--space-6);
+  background-color: var(--night-ink-raised);
+  border: var(--border-hairline);
+  border-top: 2px solid rgba(244, 184, 96, 0.55);
+  border-radius: var(--radius-lg);
+  box-shadow: var(--shadow-lg), var(--glow-candle);
+}
+
+/* A low candle wash in the top corner: decoration behind the text. */
+.check-verdict::before {
+  content: "";
+  position: absolute;
+  inset: 0;
+  z-index: 0;
+  pointer-events: none;
+  border-radius: inherit;
+  background: radial-gradient(ellipse 55% 45% at 12% 0%, rgba(244, 184, 96, 0.1), transparent 70%);
+}
+
+.check-verdict > * {
+  position: relative;
+  z-index: 1;
+  margin: 0;
+}
+
+/* The Score_Label, large: "Haunted · 62". Text content equals scoreLabel(band, score). */
+.check-score {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: baseline;
+  gap: 0 var(--space-3);
+  font-family: var(--font-display);
+  font-weight: var(--weight-display);
+  font-variation-settings: var(--fraunces-soft);
+  letter-spacing: var(--tracking-display);
+  line-height: var(--leading-tight);
+  color: var(--title-text);
+}
+
+.check-score__band {
+  font-size: var(--text-2xl);
+}
+
+.check-score__sep {
+  font-size: var(--text-xl);
+  color: var(--mist-text);
+}
+
+.check-score__num {
+  font-size: var(--text-score);
+  font-variant-numeric: lining-nums tabular-nums;
+  color: var(--candle-amber);
+}
+
+.check-score[data-band="alive"] .check-score__num {
+  color: var(--ectoplasm);
+}
+
+.check-verdict__url {
+  font-family: var(--font-mono);
+  font-size: var(--text-sm);
+  letter-spacing: var(--tracking-mono);
+  color: var(--mist-text);
+  overflow-wrap: anywhere;
+}
+
+/* The prose: a calm verdict paragraph. */
+.check-prose {
+  display: grid;
+  gap: var(--space-3);
+  max-width: var(--measure);
+}
+
+.check-prose p {
+  margin: 0;
+}
+
+.check-prose__lead {
+  font-family: var(--font-display);
+  font-size: var(--text-lg);
+  font-variation-settings: var(--fraunces-crisp);
+  line-height: var(--leading-snug);
+  color: var(--title-text);
+}
+
+.check-prose__rest {
+  font-size: var(--text-md);
+  line-height: var(--leading-relaxed);
+  color: var(--slate-text);
+}
+
+.check-verdict__actions {
+  display: flex;
+  flex-wrap: wrap;
+  gap: var(--space-3);
+}
+
+.check-coverage {
+  max-width: var(--measure);
+  font-size: var(--text-sm);
+  line-height: var(--leading-normal);
+  color: var(--mist-text);
+}
+
+/* ── Buttons and button-like links ────────────────────────────────────────────────────────── */
+
+.check-button {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  min-height: 2.75rem;
+  padding: var(--space-2) var(--space-5);
+  font: inherit;
+  font-size: var(--text-base);
+  font-weight: var(--weight-semibold);
+  text-decoration: none;
+  border-radius: var(--radius-pill);
+  cursor: pointer;
+  transition:
+    box-shadow var(--duration-base) var(--ease-out),
+    border-color var(--duration-base) var(--ease-out);
+}
+
+.check-button--primary {
+  color: var(--color-on-accent);
+  background-color: var(--candle-amber);
+  border: 1px solid var(--candle-amber);
+  box-shadow: var(--glow-candle);
+}
+
+.check-button--primary:hover {
+  box-shadow: var(--glow-candle-strong);
+}
+
+.check-button--quiet {
+  color: var(--candle-amber);
+  background-color: var(--night-ink);
+  border: 1px solid var(--night-ink-line);
+}
+
+.check-button--quiet:hover {
+  border-color: var(--candle-amber);
+}
+
+.check-button:focus-visible {
+  outline: var(--focus-ring-width) solid var(--focus-ring-color);
+  outline-offset: var(--focus-ring-offset);
+  box-shadow: var(--focus-halo), var(--glow-candle-strong);
+}
+
+/* ── Sections ─────────────────────────────────────────────────────────────────────────────── */
+
+.check-section {
+  display: grid;
+  gap: var(--space-5);
+}
+
+.check-section > * {
+  margin: 0;
+}
+
+.check-section__title,
+.employer-reply__copy > h2:first-child {
+  margin: 0;
+  font-family: var(--font-display);
+  font-size: var(--text-xl);
+  font-weight: var(--weight-display);
+  font-variation-settings: var(--fraunces-soft);
+  letter-spacing: var(--tracking-display);
+  color: var(--title-text);
+}
+
+/* ── Evidence: a ledger of candlelit rows ─────────────────────────────────────────────────── */
+
+.evidence-list {
+  display: grid;
+  gap: var(--space-3);
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+
+.evidence-row {
+  position: relative;
+  display: grid;
+  gap: var(--space-3);
+  padding: var(--space-4) var(--space-5) var(--space-4) calc(var(--space-5) + var(--space-3));
+  background-color: var(--night-ink-raised);
+  border: var(--border-hairline);
+  border-radius: var(--radius-md);
+}
+
+/* The candle stripe on the left edge: lit for rows that add points, cold for zero. */
+.evidence-row::before {
+  content: "";
+  position: absolute;
+  top: var(--space-3);
+  bottom: var(--space-3);
+  left: var(--space-3);
+  width: 3px;
+  border-radius: var(--radius-pill);
+  background-color: var(--night-ink-line);
+}
+
+.evidence-row[data-sign="positive"] {
+  border-color: rgba(244, 184, 96, 0.28);
+  box-shadow: 0 0 32px -18px rgba(244, 184, 96, 0.55);
+}
+
+.evidence-row[data-sign="positive"]::before {
+  background-color: var(--candle-amber);
+  box-shadow: 0 0 10px rgba(244, 184, 96, 0.6);
+}
+
+.evidence-row[data-sign="negative"]::before {
+  background-color: var(--ectoplasm);
+  box-shadow: 0 0 10px rgba(215, 255, 233, 0.4);
+}
+
+.evidence-row__head {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: baseline;
+  justify-content: space-between;
+  gap: var(--space-2) var(--space-4);
+}
+
+.evidence-row__label {
+  margin: 0;
+  font-family: var(--font-body);
+  font-size: var(--text-md);
+  font-weight: var(--weight-semibold);
+  color: var(--title-text);
+}
+
+.evidence-row__points {
+  font-family: var(--font-mono);
+  font-size: var(--text-md);
+  font-weight: var(--weight-semibold);
+  font-variant-numeric: tabular-nums;
+  letter-spacing: var(--tracking-mono);
+  color: var(--mist-text);
+  white-space: nowrap;
+}
+
+.evidence-row[data-sign="positive"] .evidence-row__points {
+  color: var(--candle-amber);
+}
+
+.evidence-row[data-sign="negative"] .evidence-row__points {
+  color: var(--ectoplasm);
+}
+
+.evidence-row__items {
+  display: grid;
+  gap: var(--space-3);
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+
+.evidence-item {
+  display: grid;
+  gap: var(--space-1);
+}
+
+.evidence-item > p {
+  margin: 0;
+}
+
+.evidence-item__text {
+  line-height: var(--leading-normal);
+  color: var(--slate-text);
+}
+
+.evidence-item__quote {
+  padding-left: var(--space-3);
+  border-left: 2px solid var(--night-ink-line);
+}
+
+/* Source_Quote: the employer's own words, in JetBrains Mono, inside <q> (Requirement 5.3). */
+.source-quote {
+  font-family: var(--font-mono);
+  font-size: var(--text-sm);
+  letter-spacing: var(--tracking-mono);
+  line-height: var(--leading-normal);
+  color: var(--ectoplasm);
+  quotes: "\201C" "\201D" "\2018" "\2019";
+}
+
+.evidence-row__empty {
+  font-size: var(--text-sm);
+  font-style: italic;
+  color: var(--mist-text);
+}
+
+/* ── Timeline: a vertical candle-lit path ─────────────────────────────────────────────────── */
+
+.timeline-path {
+  position: relative;
+  display: grid;
+  gap: var(--space-4);
+  margin: 0;
+  padding: 0 0 0 var(--space-7);
+  list-style: none;
+}
+
+/* The path itself: a faint moonlit trail behind the stops. */
+.timeline-path::before {
+  content: "";
+  position: absolute;
+  top: var(--space-3);
+  bottom: var(--space-3);
+  left: calc(var(--space-5) - 1px);
+  width: 2px;
+  border-radius: var(--radius-pill);
+  background: linear-gradient(to bottom, rgba(159, 180, 216, 0.15), rgba(244, 184, 96, 0.55));
+}
+
+.timeline-stop {
+  position: relative;
+}
+
+.timeline-stop__marker {
+  position: absolute;
+  top: 1.1rem;
+  left: calc(-1 * var(--space-7) + var(--space-5) - 0.45rem);
+  width: 0.9rem;
+  height: 0.9rem;
+  border-radius: 50%;
+  background-color: var(--candle-amber);
+  box-shadow: var(--glow-candle);
+}
+
+/* An unknown entry is a cold stone, not a candle: nothing is plotted for it. */
+.timeline-stop[data-state="unknown"] .timeline-stop__marker {
+  border-radius: 40% 40% 30% 30%;
+  background-color: var(--night-ink-line);
+  box-shadow: none;
+  border: 1px solid var(--mist-text);
+}
+
+.timeline-stop[data-kind="now"] .timeline-stop__marker {
+  background-color: var(--ectoplasm);
+  box-shadow: var(--glow-ectoplasm);
+}
+
+.timeline-stop__plate {
+  display: grid;
+  gap: var(--space-1);
+  padding: var(--space-3) var(--space-4);
+  background-color: var(--night-ink-raised);
+  border: var(--border-hairline);
+  border-radius: var(--radius-md);
+}
+
+.timeline-stop__plate > p {
+  margin: 0;
+}
+
+.timeline-stop__label {
+  font-weight: var(--weight-semibold);
+  color: var(--title-text);
+}
+
+.timeline-stop__time {
+  font-family: var(--font-mono);
+  font-size: var(--text-sm);
+  letter-spacing: var(--tracking-mono);
+  color: var(--slate-text);
+}
+
+.timeline-stop__time--unknown {
+  font-style: italic;
+  color: var(--mist-text);
+}
+
+.timeline-note {
+  padding-left: var(--space-7);
+  font-size: var(--text-sm);
+  font-style: italic;
+  color: var(--mist-text);
+}
+
+/* ── What you can do: warm and practical ──────────────────────────────────────────────────── */
+
+.next-steps {
+  padding: var(--space-6);
+  background-color: var(--night-ink-raised);
+  border: 1px solid rgba(244, 184, 96, 0.3);
+  border-radius: var(--radius-xl);
+  box-shadow: var(--shadow-md), var(--glow-candle);
+}
+
+.next-steps__apply,
+.next-steps__watch {
+  max-width: var(--measure);
+}
+
+.next-steps__apply h3,
+.next-steps__watch h3 {
+  margin: 0 0 var(--space-3);
+  font-family: var(--font-display);
+  font-size: var(--text-lg);
+  font-variation-settings: var(--fraunces-soft);
+  color: var(--candle-amber);
+}
+
+.recruiter-email {
+  display: grid;
+  gap: var(--space-3);
+  padding: var(--space-5);
+  background-color: var(--night-ink);
+  border: var(--border-hairline);
+  border-radius: var(--radius-lg);
+}
+
+.recruiter-email__label {
+  font-weight: var(--weight-semibold);
+  color: var(--title-text);
+}
+
+.recruiter-email__text {
+  width: 100%;
+  min-height: 12rem;
+  padding: var(--space-3) var(--space-4);
+  font-family: var(--font-mono);
+  font-size: var(--text-sm);
+  letter-spacing: var(--tracking-mono);
+  line-height: var(--leading-normal);
+  color: var(--slate-text);
+  background-color: var(--night-ink-raised);
+  border: 1px solid var(--night-ink-line);
+  border-radius: var(--radius-sm);
+  resize: vertical;
+}
+
+.recruiter-email__text:focus-visible {
+  outline: var(--focus-ring-width) solid var(--focus-ring-color);
+  outline-offset: 1px;
+}
+
+.recruiter-email__actions {
+  display: flex;
+  flex-wrap: wrap;
+  gap: var(--space-3);
+}
+
+/* ── Employer reply ───────────────────────────────────────────────────────────────────────── */
+
+.employer-reply {
+  padding: var(--space-6);
+  background-color: var(--night-ink-raised);
+  border: var(--border-hairline);
+  border-radius: var(--radius-lg);
+}
+
+.employer-reply__copy {
+  max-width: var(--measure);
+}
+
+/* ── Error and loading plates ─────────────────────────────────────────────────────────────── */
+
+.check-error,
+.check-loading {
+  position: relative;
+  display: grid;
+  justify-items: start;
+  gap: var(--space-4);
+  max-width: 44rem;
+  margin-inline: auto;
+  padding: var(--space-7) var(--space-6) var(--space-6);
+  background-color: var(--night-ink-raised);
+  border: var(--border-hairline);
+  border-top: 2px solid rgba(244, 184, 96, 0.55);
+  border-radius: var(--radius-xl);
+  box-shadow: var(--shadow-lg), var(--glow-moon);
+}
+
+.check-error > *,
+.check-loading > * {
+  margin: 0;
+}
+
+.check-error__title,
+.check-loading__text {
+  font-family: var(--font-display);
+  font-size: var(--text-xl);
+  font-weight: var(--weight-display);
+  font-variation-settings: var(--fraunces-soft);
+  line-height: var(--leading-snug);
+  color: var(--title-text);
+}
+
+.check-error__hint {
+  line-height: var(--leading-normal);
+  color: var(--slate-text);
+}
+
+.check-error__source {
+  font-size: var(--text-sm);
+  color: var(--mist-text);
+}
+
+/* A small candle (decorative): a wax stick and a flame. */
+.check-error__candle,
+.check-loading__candle {
+  position: relative;
+  display: block;
+  width: 0.75rem;
+  height: 1.75rem;
+  margin-top: var(--space-3);
+  border-radius: var(--radius-xs) var(--radius-xs) var(--radius-xs) var(--radius-xs);
+  background: linear-gradient(to bottom, #f3ede2, #c3cad6);
+}
+
+.check-error__candle::after,
+.check-loading__flame {
+  content: "";
+  position: absolute;
+  left: 50%;
+  bottom: 100%;
+  width: 0.7rem;
+  height: 1.1rem;
+  margin-left: -0.35rem;
+  margin-bottom: 0.15rem;
+  border-radius: 50% 50% 50% 50% / 65% 65% 35% 35%;
+  background: radial-gradient(circle at 50% 70%, #f3ede2 0%, var(--candle-amber) 45%, var(--candle-ember) 100%);
+  box-shadow: var(--glow-candle-strong);
+  transform-origin: 50% 100%;
+}
+
+.check-loading__flame {
+  display: block;
+  animation: check-flame var(--duration-flicker) var(--ease-in-out) infinite;
+}
+
+/* Two slow sways per 4 s cycle: well under 3 flashes per second. */
+@keyframes check-flame {
+  0%,
+  100% {
+    transform: scaleY(1) rotate(0deg);
+  }
+  30% {
+    transform: scaleY(1.08) rotate(-3deg);
+  }
+  60% {
+    transform: scaleY(0.94) rotate(2deg);
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .check-loading__flame {
+    animation: none;
+  }
+}
+
+/* ── Wide screens: the verdict plate sits under the hero at a readable width ─────────────── */
+
+@media (min-width: 52rem) {
+  .check-verdict {
+    padding: var(--space-6) var(--space-7);
+  }
+
+  .evidence-row {
+    grid-template-columns: minmax(12rem, 16rem) minmax(0, 1fr);
+    align-items: start;
+    column-gap: var(--space-5);
+  }
+
+  .evidence-row__head {
+    flex-direction: column;
+    align-items: flex-start;
+  }
+
+  .evidence-row__items,
+  .evidence-row__empty {
+    grid-column: 2;
+    grid-row: 1;
+  }
+}

@@ -1,0 +1,263 @@
+
+/* Visually hidden but read by screen readers (VerdictAnnouncer live region, task 8.5).
+   `.sr-only` is an alias used in design.md. */
+.visually-hidden,
+.sr-only {
+  position: absolute !important;
+  width: 1px !important;
+  height: 1px !important;
+  padding: 0 !important;
+  margin: -1px !important;
+  overflow: hidden !important;
+  clip: rect(0, 0, 0, 0) !important;
+  clip-path: inset(50%) !important;
+  white-space: nowrap !important;
+  border: 0 !important;
+}
+
+/* SourceLink (task 8.2, Requirements 25.1, 25.2, 25.4): a small mono citation in mist text with a
+   candle-amber underline on hover and focus. Text colours come only from the text tokens
+   (--mist-text 5.32:1, --slate-text 7.06:1, --candle-amber 6.58:1 on the worst-case plate). */
+.source-link {
+  display: inline;
+  font-family: var(--font-mono);
+  font-size: var(--text-sm);
+  letter-spacing: var(--tracking-mono);
+  line-height: var(--leading-snug);
+  color: var(--mist-text);
+  text-decoration-line: underline;
+  text-decoration-color: var(--night-ink-line);
+  text-decoration-thickness: 1px;
+  text-underline-offset: 0.2em;
+  overflow-wrap: anywhere;
+  border-radius: var(--radius-xs);
+  transition:
+    color var(--duration-fast) var(--ease-out),
+    text-decoration-color var(--duration-fast) var(--ease-out);
+}
+
+.source-link:hover,
+.source-link:focus-visible {
+  color: var(--slate-text);
+  text-decoration-color: var(--candle-amber);
+  text-decoration-thickness: 2px;
+}
+
+.source-link__url {
+  color: inherit;
+}
+
+.source-link__sep,
+.source-link__time {
+  color: var(--mist-text);
+  white-space: nowrap;
+}
+
+.source-link:hover .source-link__time,
+.source-link:focus-visible .source-link__time {
+  color: var(--candle-amber);
+}
+
+@media (forced-colors: active) {
+  .source-link,
+  .source-link__sep,
+  .source-link__time {
+    color: LinkText;
+  }
+}
+
+/* ── LostPage: app/error.tsx and app/not-found.tsx (task 8.8, Requirements 9.8, 9.9) ──────────
+   A moonlit arch window with a small friendly spectre (.ghost-art from ghost.css, aria-hidden)
+   above a SOLID plate that holds every word. Only .ghost-art gets opacity, filter or transform.
+   Contrast on the plate (--night-ink-raised #141822): --title-text, --slate-text and
+   --candle-amber are all well above 4.5:1; button text --night-ink on --candle-amber is 10.99:1. */
+
+.lost-page {
+  position: relative;
+  display: grid;
+  place-items: center;
+  min-height: min(80vh, 44rem);
+  padding: var(--space-7) var(--space-gutter);
+}
+
+/* Low fog rolling along the floor of the page, behind the card (no text inside). */
+.lost-page::before {
+  content: "";
+  position: absolute;
+  inset: auto 0 0 0;
+  height: 45%;
+  pointer-events: none;
+  background: var(--fog-veil), var(--fog-low);
+}
+
+.lost-window,
+.lost-plate {
+  position: relative; /* above the page fog */
+  width: min(100%, 32rem);
+}
+
+/* The arch window. Sets the custom properties .ghost-art reads (as .ghost-card does). */
+.lost-window {
+  --spectre-size: clamp(5.5rem, 4.5rem + 4vw, 7.5rem);
+  --spectre-left: 50%;
+  --spectre-top: 1.75rem;
+  --spectre-tilt: -3deg;
+  --halo: rgba(215, 255, 233, 0.2);
+
+  height: clamp(10rem, 8rem + 8vw, 13rem);
+  overflow: hidden; /* clips the drifting art to the arch */
+  background-color: var(--night-ink-deep);
+  border: var(--border-hairline);
+  border-bottom: 0;
+  border-radius: 16rem 16rem 0 0 / 10rem 10rem 0 0;
+  box-shadow: var(--shadow-lg), var(--glow-moon);
+}
+
+/* A gentle, slow float: a calm page, not a haunted one. */
+.lost-art {
+  --drift: 8px;
+  --drift-period: 11s;
+}
+
+.lost-plate {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: var(--space-4);
+  padding: var(--space-6) var(--space-5) var(--space-6);
+  text-align: center;
+  color: var(--slate-text);
+  background-color: var(--night-ink-raised); /* solid: text never sits on art */
+  border: var(--border-hairline);
+  border-top: 1px solid var(--plate-edge);
+  border-radius: 0 0 var(--radius-xl) var(--radius-xl);
+  box-shadow: var(--shadow-lg);
+  /* a candle-lit sill along the top rim, painted behind the text */
+  background-image: linear-gradient(90deg, transparent 0%, rgba(244, 184, 96, 0.22) 50%, transparent 100%);
+  background-size: 100% 1px;
+  background-repeat: no-repeat;
+}
+
+.lost-title {
+  margin: 0;
+  font-family: var(--font-display);
+  font-size: var(--text-2xl);
+  font-weight: var(--weight-display);
+  font-variation-settings: var(--fraunces-soft);
+  line-height: var(--leading-tight);
+  letter-spacing: var(--tracking-display);
+  color: var(--title-text);
+  text-wrap: balance;
+}
+
+.lost-message {
+  margin: 0;
+  max-width: 34ch;
+  font-family: var(--font-body);
+  font-size: var(--text-md);
+  line-height: var(--leading-normal);
+  color: var(--slate-text);
+  text-wrap: pretty;
+}
+
+.lost-actions {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: center;
+  gap: var(--space-3);
+  margin-top: var(--space-2);
+}
+
+.lost-action {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  min-height: 2.75rem; /* 44px touch target */
+  padding: var(--space-2) var(--space-5);
+  font-family: var(--font-body);
+  font-size: var(--text-base);
+  font-weight: var(--weight-semibold);
+  line-height: var(--leading-snug);
+  text-decoration: none;
+  border-radius: var(--radius-pill);
+  cursor: pointer;
+  transition:
+    box-shadow var(--duration-base) var(--ease-out),
+    background-color var(--duration-base) var(--ease-out),
+    border-color var(--duration-base) var(--ease-out);
+}
+
+/* The primary action holds the candle: amber, with a warm glow that breathes slowly. */
+.lost-action--primary {
+  color: var(--color-on-accent);
+  background-color: var(--candle-amber);
+  border: 1px solid var(--candle-amber);
+  box-shadow: var(--glow-candle);
+  animation: lost-candle 5s var(--ease-in-out) infinite;
+}
+
+.lost-action--primary:hover,
+.lost-action--primary:focus-visible {
+  box-shadow: var(--glow-candle-strong);
+  animation-play-state: paused;
+}
+
+.lost-action--primary:focus-visible {
+  box-shadow: var(--focus-halo), var(--glow-candle-strong);
+}
+
+.lost-action--secondary {
+  color: var(--candle-amber);
+  background-color: transparent;
+  border: 1px solid rgba(244, 184, 96, 0.45);
+}
+
+.lost-action--secondary:hover,
+.lost-action--secondary:focus-visible {
+  border-color: var(--candle-amber);
+  box-shadow: var(--glow-candle);
+}
+
+/* Glow only (box-shadow); the button and its text never change opacity. One slow breath per
+   5 s, far below 3 flashes per second. */
+@keyframes lost-candle {
+  0%,
+  100% {
+    box-shadow: var(--glow-candle);
+  }
+  50% {
+    box-shadow: var(--glow-candle-strong);
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .lost-action,
+  .lost-action--primary {
+    animation: none;
+    transition: none;
+  }
+}
+
+@media (forced-colors: active) {
+  .lost-page::before {
+    display: none;
+  }
+  .lost-window,
+  .lost-plate {
+    border: 1px solid CanvasText;
+  }
+  .lost-action {
+    border: 1px solid ButtonText;
+  }
+}
+
+@media print {
+  .lost-page::before,
+  .lost-window {
+    display: none;
+  }
+  .lost-action {
+    animation: none;
+    box-shadow: none;
+  }
+}

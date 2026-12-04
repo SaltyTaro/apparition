@@ -65,6 +65,9 @@ const PURE_MODULE_FILES = [
   "src/describe.ts",
 ].map((file) => `packages/core/${file}`);
 
+/** Web_App lib/ is pure too: no I/O and no clock (haunted-ui design.md, Req 23.4). */
+const WEB_PURE_FILES = ["apps/web/lib/**/*.ts"];
+
 const BANNED_MODULES = ["node:fs", "fs", "node:http", "node:https", "node:net"];
 const PURITY = "Pure_Module (Req 22): no I/O, environment, clock or randomness here.";
 
@@ -108,7 +111,7 @@ export default tseslint.config(
     rules: { "no-undef": "error" },
   },
   {
-    files: PURE_MODULE_FILES,
+    files: [...PURE_MODULE_FILES, ...WEB_PURE_FILES],
     rules: {
       "no-restricted-imports": [
         "error",

@@ -1,0 +1,15 @@
+{
+  "$schema": "https://json.schemastore.org/tsconfig",
+  "//": "Declarations for @apparition/core, built under core's own settings (Node lib, no DOM). apps/web/tsconfig.json references this project, so tsc type-checks apps/web against these .d.ts files instead of re-checking core's source under the DOM lib. Core's own `npm run typecheck` checks its source. Output goes to apps/web/node_modules/.cache/core-types/ (ignored by git and eslint).",
+  "extends": "../../packages/core/tsconfig.json",
+  "compilerOptions": {
+    "noEmit": false,
+    "composite": true,
+    "declaration": true,
+    "emitDeclarationOnly": true,
+    "rootDir": "../../packages/core/src",
+    "outDir": "./node_modules/.cache/core-types",
+    "tsBuildInfoFile": "./node_modules/.cache/core-types/.tsbuildinfo"
+  },
+  "include": ["../../packages/core/src/**/*.ts"]
+}
