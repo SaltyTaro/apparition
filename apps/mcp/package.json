@@ -1,0 +1,31 @@
+{
+  "name": "apparition-mcp",
+  "version": "0.1.0",
+  "private": true,
+  "type": "module",
+  "description": "Apparition's MCP server (stdio): check a posting, read a company report, look up the Ghost Census and layoff notices.",
+  "license": "MIT",
+  "bin": {
+    "apparition-mcp": "dist/server.mjs"
+  },
+  "engines": {
+    "node": ">=24"
+  },
+  "scripts": {
+    "build": "esbuild src/server.ts --bundle --platform=node --target=node24 --format=esm --outfile=dist/server.mjs \"--banner:js=import { createRequire } from 'node:module'; const require = createRequire(import.meta.url);\"",
+    "start": "node dist/server.mjs",
+    "test": "vitest --run --passWithNoTests",
+    "test:props": "vitest --run --passWithNoTests .props.test.ts",
+    "typecheck": "tsc --noEmit"
+  },
+  "dependencies": {
+    "@apparition/census": "*",
+    "@apparition/core": "*",
+    "@modelcontextprotocol/sdk": "^1.32.0"
+  },
+  "devDependencies": {
+    "ajv": "^8.17.1",
+    "fast-check": "^4.3.0",
+    "vitest": "^3.2.0"
+  }
+}

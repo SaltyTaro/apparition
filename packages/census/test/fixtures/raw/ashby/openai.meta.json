@@ -1,0 +1,33 @@
+{
+  "sourceUrl": "https://api.ashbyhq.com/posting-api/job-board/openai?includeCompensation=true",
+  "retrievedAt": "2026-12-03T19:03:30.141Z",
+  "method": "GET",
+  "userAgent": "Apparition/0.1 (+https://github.com/SaltyTaro/apparition)",
+  "httpStatus": 200,
+  "originalPostingCount": 885,
+  "keptPostingCount": 15,
+  "trimming": "Kept 15 of 885 postings with every field path and value type of the original response; strings longer than 2000 chars cut to at most 2000.",
+  "oldPostingsInOriginal": 50,
+  "oldPostingsKept": 3,
+  "unlistedPostingsInOriginal": 0,
+  "compensationFieldNames": {
+    "container": "compensation.summaryComponents",
+    "componentKeys": [
+      "compensationType",
+      "interval",
+      "currencyCode",
+      "minValue",
+      "maxValue"
+    ],
+    "compensationTypes": [
+      "Salary",
+      "EquityCashValue",
+      "Commission"
+    ]
+  },
+  "notes": [
+    "Compensation field names match Requirement 8.5 (summaryComponents, compensationType, minValue, maxValue, currencyCode).",
+    "publishedAt uses a +00:00 offset (e.g. 2026-11-05T02:20:02.702+00:00), not a trailing Z.",
+    "No posting in the recorded response has isListed: false."
+  ]
+}

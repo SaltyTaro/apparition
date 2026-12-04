@@ -1,0 +1,29 @@
+{
+  "_note": "Apparition-authored sentences for the apparition-mcp tools (apps/mcp/src/messages.ts). Placeholders are {name}. Values copied from a source or from the caller (company names, URLs) are filled in already wrapped in a ⟦ ⟧ Source_Span; times are ISO 8601 UTC. Errors never include a stack, file path or internal error name. Voice rule: evidence, not accusations (.kiro/steering/product.md).",
+  "errors": {
+    "invalid-arguments": "These arguments are not in the form this tool expects. Expected: {expected}.",
+    "unknown-tool": "Apparition has no tool by that name. Its tools are check_posting, company_report, census_lookup and layoff_notices.",
+    "unsupported-board": "We can't read this board yet. Apparition reads Greenhouse, Lever and Ashby job boards.",
+    "need-board-link": "This link opens a Greenhouse posting on the company's own site, and Apparition needs the job board link to read it. Paste the boards.greenhouse.io or job-boards.greenhouse.io link for the same posting.",
+    "posting-not-listed": "This posting is no longer listed on its job board. You can see the board's other postings with company_report. Source: {sourceUrl}, retrieved {retrievedAt}.",
+    "no-board-found": "No Greenhouse, Lever or Ashby job board was found under {company}. The company may use another job board, which Apparition can't read yet. If you know the board, try company_report with { \"provider\": \"lever\", \"board\": \"acme\" }.",
+    "census-unavailable": "The Ghost Census data is not available. Generate it with `npm run census`, then try again.",
+    "board-not-found": "The job board was not found. It may have moved or closed. Check the link, or try company_report with the company name.",
+    "board-busy": "The job board is busy right now. Try again in a few minutes.",
+    "board-unreachable": "The job board could not be reached. Check your connection and try again.",
+    "offline-miss": "This board is not available offline. Run once with network access to cache it.",
+    "board-unreadable": "The job board sent a response Apparition cannot read. Try again later.",
+    "internal": "Something went wrong while checking this. Try again; if it keeps happening, please open an issue."
+  },
+  "explanations": {
+    "notListed": "The job board marks this posting as not publicly listed.",
+    "historyUnavailable": "The Internet Archive history for this posting could not be read, so the score uses the job board's own record only.",
+    "resolutionCensusSeed": "This board was found through the Ghost Census seed list.",
+    "resolutionTokenGuess": "This board was found by trying likely board names for {company}. Check that it belongs to the company you mean.",
+    "resolutionGiven": "This board was given directly.",
+    "censusNotFound": "{company} is not in the 2026 Ghost Census. That does not show anything about the company's postings: the census covers only the boards on its seed list.",
+    "layoffsNotMatchable": "The name {company} is too short or too common to match layoff notices reliably. Try the company's full legal name.",
+    "layoffsNoneFound": "No layoff notice was found for {company} in {states}. Notices from other states, or filed under another legal name, are not covered.",
+    "layoffsUnavailable": "The layoff notice data is not available, so no notices were checked. Generate it with `npm run census`, then try again."
+  }
+}

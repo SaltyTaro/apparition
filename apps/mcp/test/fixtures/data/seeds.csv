@@ -1,0 +1,3 @@
+company,source,provider,token,open_postings,probed_at,api_url
+ACLU,yc,greenhouse,aclu,17,2026-12-03T18:13:12+00:00,https://boards-api.greenhouse.io/v1/boards/aclu/jobs?content=true
+airbnb,curated,greenhouse,airbnb,190,2026-12-03T18:23:17+00:00,https://boards-api.greenhouse.io/v1/boards/airbnb/jobs?content=true

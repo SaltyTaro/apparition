@@ -1,0 +1,16 @@
+{
+  "name": "apparition",
+  "version": "0.1.0",
+  "description": "Check whether a job posting is likely a ghost job, with a source link and UTC retrieval time for every fact. Reads public Greenhouse, Lever and Ashby job boards, the Ghost Census and state layoff notices.",
+  "author": "SaltyTaro",
+  "keywords": [
+    "ghost job",
+    "job posting",
+    "is this job real",
+    "hiring",
+    "job search",
+    "greenhouse",
+    "lever",
+    "ashby"
+  ]
+}

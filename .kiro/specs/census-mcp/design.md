@@ -42,7 +42,7 @@ The design follows three fixed constraints from the requirements:
 | D4 | Both `apps/mcp` and the census CLI are bundled with esbuild into one `.mjs` file each. | `tsx` at runtime; Node type stripping | Core's sources use `./x.js` specifiers for `.ts` files. Node's type stripping does not remap those, and esbuild does. A single bundled file is also what the Power and `.kiro/settings/mcp.json` launch. |
 | D5 | The disk Response_Cache uses the same file format as the web app's `.cache/` (`<sha256(url)>.json` holding `{ entry, storedAt, retrievedAt }`) and is re-implemented in `packages/census/src/io/response-cache.ts`. | Import from `apps/web/server` | `apps/mcp` must not import `apps/web`. Using the same format lets web and MCP share `.cache/`, with each applying its own TTL. |
 | D6 | Long generated text (methodology, `sourceNote`, the DATA_LICENSE template, MCP message sentences) lives in JSON templates under `content/census/` and `content/mcp/`, imported statically. | Inline strings in TypeScript | `structure.md` puts copy longer than a label in `content/`, where the voice-guard hook checks it. A static JSON import is module loading, so the pure renderers stay pure. |
-| D7 | Layoff matching re-implements the `apps/web/lib/warn.ts` approach in `packages/census/src/pure/warn.ts`, with the differences listed under "Layoff matching: differences from `apps/web/lib/warn.ts`". | Import `warn.ts` | Not allowed across apps. The brief also asks for a wider suffix list and a minimum name length. |
+| D7 | Layoff matching re-implements the `apps/web/lib/warn.ts` approach in `packages/census/src/pure/warn.ts`, with the differences listed under "Layoff matching: differences from `apps/web/lib/warn.ts`". | Import `warn.ts` | Not allowed across apps. The census adds a minimum name length (Matchable_Name). The suffix list is `WEIGHTS.companySuffixes`, identical to the web app's on purpose, so the census, the MCP server and the web company page normalize names the same way. |
 | D8 | Board ages are measured from **one** Census_Now (the latest valid `probed_at`) for every board. | Per-board `probed_at` | Requirement 5.2. All probes ran within minutes of each other (18:15 to 18:26 UTC on 2026-12-03), so the difference is under 0.01 days. |
 
 ### Research findings that shape the design
@@ -377,7 +377,7 @@ read for counts (1.11).
 #### `names.ts`
 
 ```ts
-export const CENSUS_SUFFIXES: readonly string[]; // WEIGHTS.companySuffixes ∪ technology, technologies, lab, labs
+export const CENSUS_SUFFIXES: readonly string[]; // = WEIGHTS.companySuffixes (exactly the web app's list)
 export const GENERIC_NAMES: ReadonlySet<string>; // labs, lab, technologies, technology, group, solutions, services,
                                                  // systems, health, software, data, digital, global, partners,
                                                  // holdings, ai, company, corporation, consulting, capital,
@@ -391,10 +391,13 @@ export function isMatchableName(normalized: string): boolean; // ≥ 4 non-space
 trailing words in `CENSUS_SUFFIXES` while more than one word remains, and join with one space.
 Non-string input or no words gives `""`. The output contains only letters, digits and single
 spaces, and its last word may be a suffix only when it is the only word. Running the function
-again therefore changes nothing (Requirement 3.3).
+again therefore changes nothing (Requirement 3.3). Because the pipeline and the suffix list are
+the same as `warn.ts`, `normalizeCompanyName(s) === normalizeEmployer(s, WEIGHTS.companySuffixes)`
+for every string `s` (Requirement 3.7).
 
 Check against Requirement 3.6: "Acme Corp, Inc." → words `acme corp inc` → `acme`. "ACME
-Technologies LLC" → `acme`. "AT&T" → `att`. "Company" → `company`.
+Technologies LLC" → words `acme technologies llc` → `acme technologies` (`technologies` is not a
+suffix). "Acme Labs" → `acme labs`. "AT&T" → `att`. "Company" → `company`.
 
 One edge case needs care for case invariance (3.4). Lower-casing `İ` (U+0130) gives two code
 points. Requirement 3.4 is stated only over ASCII, and the ASCII path has no such cases.
@@ -427,21 +430,23 @@ non-negative safe integer, and `state` must match `^[A-Z]{2}$`; a field that fai
 
 | # | `apps/web/lib/warn.ts` | `packages/census/src/pure/warn.ts` | Why |
 |---|---|---|---|
-| 1 | Strips trailing `WEIGHTS.companySuffixes` only | Strips `CENSUS_SUFFIXES` = `WEIGHTS.companySuffixes` ∪ {`technology`, `technologies`, `lab`, `labs`} | The brief lists `technologies?` and `labs?` as legal suffixes, and Requirement 3.6 expects "ACME Technologies LLC" → `acme`. WARN filings often use the full legal name ("X Technologies, Inc.") while the seed list uses the brand ("X"). As a result, the census treats "Acme Labs" and "Acme" as the same name, which `warn.ts` deliberately does not. Differences 2 and 5 limit the risk. |
-| 2 | Any non-empty normalized name can match | Both names must be Matchable_Names (≥ 4 non-space characters, not in `GENERIC_NAMES`) | Brief: "Never fuzzy-match short names (under 4 characters) or generic words." This prevents "AI", "Data" or "Labs" from attaching notices to an unrelated employer (4.5, 4.7). |
-| 3 | `matchLayoffs` filters to the 180-day window | `matchCompany` returns every match. The window is applied by core's `layoffs` Signal, by `layoffsStillPosting` (10.1) and by the `inWindow` flag of `layoff_notices` (19.3). | `layoff_notices` must list older notices too, with a flag. Core already windows for scoring. |
-| 4 | Returns bare `LayoffNotice[]` | Returns `MatchedNotice` with `employerName` (original) and `normalizedName` | Requirement 4.8: the evidence shows exactly what matched. |
-| 5 | Matches on `board.companyName` (absent for Lever and Ashby) | Census: the Seed_Row `company`. MCP: the Seed_Row `company` when the board is in the seed list, else `board.companyName` (16.4). | Lever and Ashby feeds carry no company name. |
-| 6 | Retrieval time parsed with `Date.parse` | Strict `parseIsoTimestamp` (Z or numeric offset required) | `Date.parse` accepts strings with no zone and reads them as local time, which would make retrieval times depend on the machine. Requirement 1.6 uses the same strict rule for `probed_at`. |
-| 7 | Dropped records are silent | Dropped records are counted (`warnNoticesDropped`), and `meta.states` is read (`warnStates`) | Requirements 4.2, 10.3 and 19.6. |
-| 8 | Memoized index in a module-level `WeakMap` | Explicit `buildNoticeIndex` value passed to `matchCompany` | No hidden module state in pure code. The pipeline builds the index once per run, and the MCP builds it once per file version. |
+| 1 | Any non-empty normalized name can match | Both names must be Matchable_Names (≥ 4 non-space characters, not in `GENERIC_NAMES`) | Brief: "Never fuzzy-match short names (under 4 characters) or generic words." This prevents "AI", "Data" or "Labs" from attaching notices to an unrelated employer (4.5, 4.7). |
+| 2 | `matchLayoffs` filters to the 180-day window | `matchCompany` returns every match. The window is applied by core's `layoffs` Signal, by `layoffsStillPosting` (10.1) and by the `inWindow` flag of `layoff_notices` (19.3). | `layoff_notices` must list older notices too, with a flag. Core already windows for scoring. |
+| 3 | Returns bare `LayoffNotice[]` | Returns `MatchedNotice` with `employerName` (original) and `normalizedName` | Requirement 4.8: the evidence shows exactly what matched. |
+| 4 | Matches on `board.companyName` (absent for Lever and Ashby) | Census: the Seed_Row `company`. MCP: the Seed_Row `company` when the board is in the seed list, else `board.companyName` (16.4). | Lever and Ashby feeds carry no company name. |
+| 5 | Retrieval time parsed with `Date.parse` | Strict `parseIsoTimestamp` (Z or numeric offset required) | `Date.parse` accepts strings with no zone and reads them as local time, which would make retrieval times depend on the machine. Requirement 1.6 uses the same strict rule for `probed_at`. |
+| 6 | Dropped records are silent | Dropped records are counted (`warnNoticesDropped`), and `meta.states` is read (`warnStates`) | Requirements 4.2, 10.3 and 19.6. |
+| 7 | Memoized index in a module-level `WeakMap` | Explicit `buildNoticeIndex` value passed to `matchCompany` | No hidden module state in pure code. The pipeline builds the index once per run, and the MCP builds it once per file version. |
 
-The rest is the same as `warn.ts`: the NFKD, punctuation and splitting steps; never removing the
-last word; exact equality with no prefix or fuzzy matching; real-calendar-date checks; the
-`https:` source requirement; field guards; and the order by `noticeDate`, then `sourceUrl`.
-Because of difference 1, the web company page and the MCP or census can disagree for names that
-end in Labs or Technologies. The web app is out of scope for this spec. `layoff_notices` text
-shows the normalized name it matched on, so readers can see why the two differ.
+The rest is the same as `warn.ts`: the NFKD, punctuation and splitting steps; the suffix list
+(`WEIGHTS.companySuffixes`, with no additions); never removing the last word; exact equality
+with no prefix or fuzzy matching; real-calendar-date checks; the `https:` source requirement;
+field guards; and the order by `noticeDate`, then `sourceUrl`. Normalization is identical to the
+web app's, so for any name that is a Matchable_Name the census, the MCP server and the web company
+page produce the same normalized key ("Acme Labs" stays `acme labs` and never matches `acme`). The
+surfaces can still differ in what they return because of differences 1 (the Matchable_Name
+minimum), 2 (windowing) and 4 (which company name is used). `layoff_notices` text
+shows the normalized name it matched on, so readers can see exactly which names were compared.
 
 #### `probes.ts`: deriving census counts from core's public API
 
@@ -1260,7 +1265,7 @@ File: `packages/census/test/names.props.test.ts`
 ### Property 2: Name normalization ignores ASCII case
 
 *For any* string `s` built from ASCII letters, digits, spaces, hyphens and `CENSUS_SUFFIXES`
-words, `normalizeCompanyName(s) === normalizeCompanyName(s.toUpperCase()) === normalizeCompanyName(s.toLowerCase())`.
+words (that is, `WEIGHTS.companySuffixes` words only), `normalizeCompanyName(s) === normalizeCompanyName(s.toUpperCase()) === normalizeCompanyName(s.toLowerCase())`.
 
 **Validates: Requirements 3.4**
 
@@ -1268,9 +1273,10 @@ File: `packages/census/test/names.props.test.ts`
 
 ### Property 3: Name normalization ignores punctuation
 
-*For any* string `s` and any insertion of characters from outside `[\p{L}\p{N}\s-]` (for
-example `& . , ' " ( ) ! ® ™`) at any positions of `s`, the normalized result equals
-`normalizeCompanyName(s)`.
+*For any* string `s` and any insertion of punctuation characters (characters whose NFKD form
+has no letter, digit, whitespace or hyphen, for example `& . , ' " ( ) ! ®`) at any positions
+of `s`, the normalized result equals `normalizeCompanyName(s)`. Characters such as `™` (NFKD
+"TM") are not punctuation in this sense.
 
 **Validates: Requirements 3.5**
 
@@ -1287,8 +1293,9 @@ buildNoticeIndex(notices))` returns the same list as this model:
   then `sourceUrl` in code-unit order.
 
 In particular, no returned pair has differing normalized names. The generators mix in names that
-differ only by suffix, case or punctuation, short names, names from `GENERIC_NAMES`, and
-near-miss names such as "Acme" and "Acme Labs Group".
+differ only by a `WEIGHTS.companySuffixes` suffix, case or punctuation, short names, names from
+`GENERIC_NAMES`, and near-miss names such as "Acme" against "Acme Labs", "Acme Technologies" and
+"Acme Labs Group" (none of which may match, because `labs` and `technologies` are not suffixes).
 
 **Validates: Requirements 4.5, 4.6, 4.7, 4.8, 4.9**
 
@@ -1779,15 +1786,21 @@ stderr lines never include response bodies, headers or environment values (14.3)
 - **`arbCensusInput`** builds a seeds file, raw bodies in each provider's real field shape
   (following the fixtures), optional meta files and WARN JSON.
 - **`arbNoticeSet`** builds notices whose employer names are derived from board company names
-  through suffix, case and punctuation changes, plus unrelated names.
+  through suffix changes (words from `WEIGHTS.companySuffixes` only), case and punctuation
+  changes, plus unrelated names and near-misses that add `labs`, `lab`, `technology` or
+  `technologies` (which must not match).
 - **`arbUntrustedText`** builds strings with banned terms in mixed case, span delimiters,
   newlines and RTL marks.
 
 ### Unit and example tests (selected)
 
 - **packages/census**
-  - **`names.test.ts`**: the Requirement 3.6 examples, non-string input, and a name that is only
-    suffixes.
+  - **`names.test.ts`**: the Requirement 3.6 examples ("Acme Corp, Inc." → `acme`, "ACME
+    Technologies LLC" → `acme technologies`, "Acme Labs" → `acme labs`, "AT&T" → `att`,
+    "Company" → `company`), non-string input, a name that is only suffixes, and agreement with
+    `normalizeEmployer(name, WEIGHTS.companySuffixes)` imported read-only by relative path from
+    `apps/web/lib/warn.ts` (as the contract test does with `census-schema.ts`) on a set of sample
+    names, including the 3.6 examples and the seed-list `company` values (Requirement 3.7).
   - **`seeds.test.ts`**:
     - the fixture seeds give the expected boards and skips;
     - a bad header and a missing file are reported;

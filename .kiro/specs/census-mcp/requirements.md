@@ -35,7 +35,8 @@ Placement decisions:
   `createPoliteFetch`, `parsePostingUrl`, `formatPostingUrl`, `candidateBoardTokens`,
   `groupClones`, `SIGNALS`, `WEIGHTS` and the exported types.
 - Layoff matching follows the approach of `apps/web/lib/warn.ts` (hand-written guards, exact
-  equality of normalized names, trailing-suffix removal that never removes the last word,
+  equality of normalized names, trailing-suffix removal with the same suffix list
+  (`WEIGHTS.companySuffixes`) that never removes the last word,
   inclusive date window) and re-implements it in `packages/census`, because `apps/mcp` must not
   import from `apps/web`.
 
@@ -102,8 +103,10 @@ change to core's weights.
 - **Postings_File**: `census/data/postings.csv`, one row per Counted_Posting.
 - **Data_License_File**: `census/data/DATA_LICENSE.md`.
 - **Name_Normalizer**: the pure function `normalizeCompanyName` in `packages/census`.
-- **Census_Suffixes**: the union of `WEIGHTS.companySuffixes` and the words `technology`,
-  `technologies`, `lab` and `labs`.
+- **Census_Suffixes**: exactly the list `WEIGHTS.companySuffixes` from `@apparition/core`, the
+  same list `apps/web/lib/warn.ts` passes to `normalizeEmployer`, with no additions. The words
+  `technology`, `technologies`, `lab` and `labs` are not suffixes, so "Acme Labs" and "Acme" are
+  different names.
 - **Generic_Name_List**: a fixed list in `packages/census` of normalized names too common to
   attribute (for example `labs`, `technologies`, `group`, `solutions`, `services`, `systems`,
   `health`, `software`, `data`, `digital`, `global`, `partners`, `holdings`, `ai`).
@@ -243,8 +246,11 @@ that a layoff notice is linked to a company only when the names really agree.
 5. FOR ALL strings `s` and every insertion of characters that are not letters, digits, whitespace
    or hyphens at any positions in `s`, THE Name_Normalizer SHALL return the same result as for `s`
    (punctuation invariance).
-6. THE Name_Normalizer SHALL return `acme` for "Acme Corp, Inc.", `acme` for "ACME Technologies
-   LLC", `att` for "AT&T" and `company` for "Company".
+6. THE Name_Normalizer SHALL return `acme` for "Acme Corp, Inc.", `acme technologies` for "ACME
+   Technologies LLC", `acme labs` for "Acme Labs", `att` for "AT&T" and `company` for "Company".
+7. FOR ALL strings `s`, THE Name_Normalizer SHALL return the same result as
+   `normalizeEmployer(s, WEIGHTS.companySuffixes)` in `apps/web/lib/warn.ts` (agreement with the
+   web company page).
 
 ### Requirement 4: Match companies to WARN layoff notices
 

@@ -1,0 +1,28 @@
+{
+  "name": "@apparition/census",
+  "version": "0.1.0",
+  "private": true,
+  "type": "module",
+  "description": "The Ghost Census pipeline for Apparition: pure census functions plus a thin I/O shell.",
+  "license": "MIT",
+  "exports": {
+    ".": "./src/index.ts",
+    "./io": "./src/io/index.ts"
+  },
+  "engines": {
+    "node": ">=24"
+  },
+  "scripts": {
+    "build": "esbuild src/io/cli.ts --bundle --platform=node --target=node24 --format=esm --outfile=dist/cli.mjs",
+    "test": "vitest --run --passWithNoTests",
+    "test:props": "vitest --run --passWithNoTests .props.test.ts",
+    "typecheck": "tsc --noEmit"
+  },
+  "dependencies": {
+    "@apparition/core": "*"
+  },
+  "devDependencies": {
+    "fast-check": "^4.3.0",
+    "vitest": "^3.2.0"
+  }
+}

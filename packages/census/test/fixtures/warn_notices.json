@@ -1,0 +1,319 @@
+{
+  "meta": {
+    "states": [
+      "CA",
+      "CO",
+      "IL",
+      "NJ",
+      "NY",
+      "WA"
+    ],
+    "count": 6004,
+    "from": "2024-01-01",
+    "retrievedAt": "2026-12-03T18:18:08+00:00",
+    "tool": "warn-scraper (Big Local News, https://github.com/biglocalnews/warn-scraper)",
+    "note": "State WARN notices. Coverage: only the listed states; other states not scraped."
+  },
+  "notices": [
+    {
+      "company": "(1045) San Diego LGBT Community Center",
+      "state": "CA",
+      "noticeDate": "2025-07-03",
+      "effectiveDate": "2025-09-06",
+      "employees": 6,
+      "city": null,
+      "sourceUrl": "https://edd.ca.gov/en/jobs_and_training/Layoff_Services_WARN",
+      "retrievedAt": "2026-12-03T18:18:08+00:00"
+    },
+    {
+      "company": "10 Roads Express, LLC",
+      "state": "IL",
+      "noticeDate": "2025-01-22",
+      "effectiveDate": null,
+      "employees": 61,
+      "city": "Peoria",
+      "sourceUrl": "https://dceo.illinois.gov/workforcedevelopment/warn.html",
+      "retrievedAt": "2026-12-03T18:18:08+00:00"
+    },
+    {
+      "company": "10 Roads Express, LLC",
+      "state": "IL",
+      "noticeDate": "2025-12-01",
+      "effectiveDate": null,
+      "employees": 55,
+      "city": "Homewood",
+      "sourceUrl": "https://dceo.illinois.gov/workforcedevelopment/warn.html",
+      "retrievedAt": "2026-12-03T18:18:08+00:00"
+    },
+    {
+      "company": "2EZY LLC",
+      "state": "WA",
+      "noticeDate": "2026-09-21",
+      "effectiveDate": "2026-09-30",
+      "employees": 120,
+      "city": "Airway Heights",
+      "sourceUrl": "https://esd.wa.gov/about-employees/WARN",
+      "retrievedAt": "2026-12-03T18:18:08+00:00"
+    },
+    {
+      "company": "420 Park FB LLC",
+      "state": "NY",
+      "noticeDate": "2026-04-06",
+      "effectiveDate": "2026-07-06",
+      "employees": null,
+      "city": "420 Park Ave S  New York, NY, 10016",
+      "sourceUrl": "https://dol.ny.gov/warn-notices",
+      "retrievedAt": "2026-12-03T18:18:08+00:00"
+    },
+    {
+      "company": "80 Acres Urban Agriculture dba 80 Acres Farms",
+      "state": "CO",
+      "noticeDate": "2026-08-03",
+      "effectiveDate": "2026-08-03",
+      "employees": 60,
+      "city": null,
+      "sourceUrl": "https://cdle.colorado.gov/employers/layoff-separations/layoff-warn-list",
+      "retrievedAt": "2026-12-03T18:18:08+00:00"
+    },
+    {
+      "company": "Accenture",
+      "state": "NJ",
+      "noticeDate": "2025-08-29",
+      "effectiveDate": "2025-08-29",
+      "employees": 71,
+      "city": "Morristown",
+      "sourceUrl": "https://www.nj.gov/labor/employer-services/warn/",
+      "retrievedAt": "2026-12-03T18:18:08+00:00"
+    },
+    {
+      "company": "ACLU of Southern California",
+      "state": "CA",
+      "noticeDate": "2024-12-30",
+      "effectiveDate": "2025-01-10",
+      "employees": 8,
+      "city": null,
+      "sourceUrl": "https://edd.ca.gov/en/jobs_and_training/Layoff_Services_WARN",
+      "retrievedAt": "2026-12-03T18:18:08+00:00"
+    },
+    {
+      "company": "Acme Markets, Inc.",
+      "state": "NY",
+      "noticeDate": "2026-09-10",
+      "effectiveDate": "2026-12-10",
+      "employees": null,
+      "city": "144 S Ridge Street  Rye Brook, NY, 10573",
+      "sourceUrl": "https://dol.ny.gov/warn-notices",
+      "retrievedAt": "2026-12-03T18:18:08+00:00"
+    },
+    {
+      "company": "Activision Blizzard",
+      "state": "CA",
+      "noticeDate": "2024-01-25",
+      "effectiveDate": "2024-03-30",
+      "employees": 49,
+      "city": null,
+      "sourceUrl": "https://edd.ca.gov/en/jobs_and_training/Layoff_Services_WARN",
+      "retrievedAt": "2026-12-03T18:18:08+00:00"
+    },
+    {
+      "company": "Activision Blizzard",
+      "state": "CA",
+      "noticeDate": "2024-04-08",
+      "effectiveDate": "2024-06-07",
+      "employees": 1,
+      "city": null,
+      "sourceUrl": "https://edd.ca.gov/en/jobs_and_training/Layoff_Services_WARN",
+      "retrievedAt": "2026-12-03T18:18:08+00:00"
+    },
+    {
+      "company": "Activision Blizzard",
+      "state": "CA",
+      "noticeDate": "2024-09-12",
+      "effectiveDate": "2024-11-15",
+      "employees": 143,
+      "city": null,
+      "sourceUrl": "https://edd.ca.gov/en/jobs_and_training/Layoff_Services_WARN",
+      "retrievedAt": "2026-12-03T18:18:08+00:00"
+    },
+    {
+      "company": "Advance Stores Company, Incorporated and its subsidiary, Golden State Supply LLC",
+      "state": "CA",
+      "noticeDate": "2024-11-14",
+      "effectiveDate": "2025-03-07",
+      "employees": 11,
+      "city": null,
+      "sourceUrl": "https://edd.ca.gov/en/jobs_and_training/Layoff_Services_WARN",
+      "retrievedAt": "2026-12-03T18:18:08+00:00"
+    },
+    {
+      "company": "Alverno Laboratories (at Franciscan Health Olympia Fields)",
+      "state": "IL",
+      "noticeDate": "2026-02-02",
+      "effectiveDate": null,
+      "employees": 66,
+      "city": "Olympia Fields",
+      "sourceUrl": "https://dceo.illinois.gov/workforcedevelopment/warn.html",
+      "retrievedAt": "2026-12-03T18:18:08+00:00"
+    },
+    {
+      "company": "Amentum",
+      "state": "CO",
+      "noticeDate": "2025-06-05",
+      "effectiveDate": null,
+      "employees": 92,
+      "city": null,
+      "sourceUrl": "https://cdle.colorado.gov/employers/layoff-separations/layoff-warn-list",
+      "retrievedAt": "2026-12-03T18:18:08+00:00"
+    },
+    {
+      "company": "Amentum (Update)",
+      "state": "CO",
+      "noticeDate": "2025-12-04",
+      "effectiveDate": "2026-01-26",
+      "employees": null,
+      "city": null,
+      "sourceUrl": "https://cdle.colorado.gov/employers/layoff-separations/layoff-warn-list",
+      "retrievedAt": "2026-12-03T18:18:08+00:00"
+    },
+    {
+      "company": "Anaheim Transportation Network",
+      "state": "CA",
+      "noticeDate": "2026-02-26",
+      "effectiveDate": "2026-03-31",
+      "employees": 132,
+      "city": null,
+      "sourceUrl": "https://edd.ca.gov/en/jobs_and_training/Layoff_Services_WARN",
+      "retrievedAt": "2026-12-03T18:18:08+00:00"
+    },
+    {
+      "company": "Bayless Manufacturing, LLC",
+      "state": "CA",
+      "noticeDate": "2026-05-01",
+      "effectiveDate": "2026-07-15",
+      "employees": 16,
+      "city": null,
+      "sourceUrl": "https://edd.ca.gov/en/jobs_and_training/Layoff_Services_WARN",
+      "retrievedAt": "2026-12-03T18:18:08+00:00"
+    },
+    {
+      "company": "Boeing",
+      "state": "CA",
+      "noticeDate": "2024-11-15",
+      "effectiveDate": "2025-01-17",
+      "employees": 1,
+      "city": null,
+      "sourceUrl": "https://edd.ca.gov/en/jobs_and_training/Layoff_Services_WARN",
+      "retrievedAt": "2026-12-03T18:18:08+00:00"
+    },
+    {
+      "company": "Catholic Charities of Santa Clara County",
+      "state": "CA",
+      "noticeDate": "2024-04-30",
+      "effectiveDate": "2024-06-30",
+      "employees": 4,
+      "city": null,
+      "sourceUrl": "https://edd.ca.gov/en/jobs_and_training/Layoff_Services_WARN",
+      "retrievedAt": "2026-12-03T18:18:08+00:00"
+    },
+    {
+      "company": "CJ Logistics America, LLC",
+      "state": "CA",
+      "noticeDate": "2026-02-27",
+      "effectiveDate": "2026-04-30",
+      "employees": 71,
+      "city": null,
+      "sourceUrl": "https://edd.ca.gov/en/jobs_and_training/Layoff_Services_WARN",
+      "retrievedAt": "2026-12-03T18:18:08+00:00"
+    },
+    {
+      "company": "CRC ED Treatment LLC, Montecatini, Inc. (Remote)",
+      "state": "CA",
+      "noticeDate": "2025-09-09",
+      "effectiveDate": "2025-11-08",
+      "employees": 3,
+      "city": null,
+      "sourceUrl": "https://edd.ca.gov/en/jobs_and_training/Layoff_Services_WARN",
+      "retrievedAt": "2026-12-03T18:18:08+00:00"
+    },
+    {
+      "company": "Dignity Health (California Hospital Medical Center)",
+      "state": "CA",
+      "noticeDate": "2026-06-29",
+      "effectiveDate": "2026-08-03",
+      "employees": 82,
+      "city": null,
+      "sourceUrl": "https://edd.ca.gov/en/jobs_and_training/Layoff_Services_WARN",
+      "retrievedAt": "2026-12-03T18:18:08+00:00"
+    },
+    {
+      "company": "Eterna Management",
+      "state": "CA",
+      "noticeDate": "2026-10-23",
+      "effectiveDate": "2026-12-22",
+      "employees": 6,
+      "city": null,
+      "sourceUrl": "https://edd.ca.gov/en/jobs_and_training/Layoff_Services_WARN",
+      "retrievedAt": "2026-12-03T18:18:08+00:00"
+    },
+    {
+      "company": "Fox Sports En Espanol LLC",
+      "state": "CA",
+      "noticeDate": "2026-06-30",
+      "effectiveDate": "2026-09-01",
+      "employees": 133,
+      "city": null,
+      "sourceUrl": "https://edd.ca.gov/en/jobs_and_training/Layoff_Services_WARN",
+      "retrievedAt": "2026-12-03T18:18:08+00:00"
+    },
+    {
+      "company": "Good Sports Plus Ltd. dba Brawley Union High School",
+      "state": "CA",
+      "noticeDate": "2026-04-02",
+      "effectiveDate": "2026-06-04",
+      "employees": 6,
+      "city": null,
+      "sourceUrl": "https://edd.ca.gov/en/jobs_and_training/Layoff_Services_WARN",
+      "retrievedAt": "2026-12-03T18:18:08+00:00"
+    },
+    {
+      "company": "Highlands Community Charter and Technical Schools (800 Todhunter Ave)",
+      "state": "CA",
+      "noticeDate": "2026-06-03",
+      "effectiveDate": "2026-07-30",
+      "employees": 5,
+      "city": null,
+      "sourceUrl": "https://edd.ca.gov/en/jobs_and_training/Layoff_Services_WARN",
+      "retrievedAt": "2026-12-03T18:18:08+00:00"
+    },
+    {
+      "company": "Volta Charging Industries, LLC",
+      "state": "WA",
+      "noticeDate": "2024-04-01",
+      "effectiveDate": "2024-05-31",
+      "employees": 7,
+      "city": "Various locations in Washington",
+      "sourceUrl": "https://esd.wa.gov/about-employees/WARN",
+      "retrievedAt": "2026-12-03T18:18:08+00:00"
+    },
+    {
+      "company": "Volta Inc.",
+      "state": "CA",
+      "noticeDate": "2024-03-29",
+      "effectiveDate": "2024-05-31",
+      "employees": 68,
+      "city": null,
+      "sourceUrl": "https://edd.ca.gov/en/jobs_and_training/Layoff_Services_WARN",
+      "retrievedAt": "2026-12-03T18:18:08+00:00"
+    },
+    {
+      "company": "Volta/Volta Charging Industries",
+      "state": "CO",
+      "noticeDate": "2024-03-29",
+      "effectiveDate": "2024-05-31",
+      "employees": 1,
+      "city": null,
+      "sourceUrl": "https://cdle.colorado.gov/employers/layoff-separations/layoff-warn-list",
+      "retrievedAt": "2026-12-03T18:18:08+00:00"
+    }
+  ]
+}

@@ -1,0 +1,56 @@
+[
+  {
+    "provider": "greenhouse",
+    "board": "aclu",
+    "companyName": "ACLU",
+    "postings": 17,
+    "medianAgeDays": 70.1,
+    "pctOver90Days": 35.3,
+    "boardSourceUrl": "https://boards-api.greenhouse.io/v1/boards/aclu/jobs?content=true",
+    "retrievedAt": 1796321592000,
+    "datedPostings": 17,
+    "pctOver365Days": 5.9,
+    "bandCounts": {
+      "alive": 13,
+      "restless": 4,
+      "haunted": 0,
+      "likely-ghost": 0
+    },
+    "clonePostings": 0,
+    "matchedNotices": 0,
+    "inWindowNotices": 0,
+    "ontario": {
+      "postingsInOntario": 0,
+      "withStatement": 0,
+      "withoutStatement": 0
+    },
+    "skippedPostings": 0
+  },
+  {
+    "provider": "greenhouse",
+    "board": "airbnb",
+    "companyName": "airbnb",
+    "postings": 190,
+    "medianAgeDays": 41.9,
+    "pctOver90Days": 21.6,
+    "boardSourceUrl": "https://boards-api.greenhouse.io/v1/boards/airbnb/jobs?content=true",
+    "retrievedAt": 1796322197000,
+    "datedPostings": 190,
+    "pctOver365Days": 3.2,
+    "bandCounts": {
+      "alive": 152,
+      "restless": 33,
+      "haunted": 5,
+      "likely-ghost": 0
+    },
+    "clonePostings": 29,
+    "matchedNotices": 0,
+    "inWindowNotices": 0,
+    "ontario": {
+      "postingsInOntario": 4,
+      "withStatement": 2,
+      "withoutStatement": 2
+    },
+    "skippedPostings": 0
+  }
+]

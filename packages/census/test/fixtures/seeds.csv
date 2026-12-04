@@ -1,0 +1,13 @@
+company,source,provider,token,open_postings,probed_at,api_url
+1password,curated,ashby,1password,76,2026-12-03T18:20:03+00:00,https://api.ashbyhq.com/posting-api/job-board/1password?includeCompensation=true
+Abacum,yc,ashby,abacum,17,2026-12-03T18:15:09+00:00,https://api.ashbyhq.com/posting-api/job-board/abacum?includeCompensation=true
+ACLU,yc,greenhouse,aclu,17,2026-12-03T18:13:12+00:00,https://boards-api.greenhouse.io/v1/boards/aclu/jobs?content=true
+airbnb,curated,greenhouse,airbnb,190,2026-12-03T18:23:17+00:00,https://boards-api.greenhouse.io/v1/boards/airbnb/jobs?content=true
+airbnb,curated,greenhouse,AirBnb,190,2026-12-03T18:23:17+00:00,https://boards-api.greenhouse.io/v1/boards/airbnb/jobs?content=true
+Aleph,yc,workday,aleph,170,2026-12-03T18:43:01+00:00,https://api.lever.co/v0/postings/aleph?mode=json
+BackerKit,yc,lever,backer kit!,1,2026-12-03T18:11:34+00:00,https://api.lever.co/v0/postings/backerkit?mode=json
+Bolster,yc,lever,bolster,1,2026-12-03T18:43:44+00:00,http://api.lever.co/v0/postings/bolster?mode=json
+Algolia,yc,greenhouse,algolia,27,2026-13-03T18:11:12+00:00,https://boards-api.greenhouse.io/v1/boards/algolia/jobs?content=true
+openai,curated,ashby,openai,883,2026-12-03T18:19:45+00:00,https://api.ashbyhq.com/posting-api/job-board/openai?includeCompensation=true
+palantir,curated,lever,palantir,304,2026-12-03T18:56:20+00:00,https://api.lever.co/v0/postings/palantir?mode=json
+"Volta Labs, Inc.",yc,lever,voltalabs,3,2026-12-03T18:26:41+00:00,https://api.lever.co/v0/postings/voltalabs?mode=json

@@ -1,0 +1,8 @@
+{
+  "mcpServers": {
+    "apparition": {
+      "command": "node",
+      "args": ["apps/mcp/dist/server.mjs"]
+    }
+  }
+}

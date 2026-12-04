@@ -16,10 +16,12 @@
     "test": "vitest --run --passWithNoTests",
     "test:props": "vitest --run --passWithNoTests .props.test.ts",
     "typecheck": "npm run typecheck --workspaces --if-present",
-    "lint": "eslint ."
+    "lint": "eslint .",
+    "census": "npm run build --workspace @apparition/census && node --max-old-space-size=2048 packages/census/dist/cli.mjs"
   },
   "devDependencies": {
     "@types/node": "^24.0.0",
+    "esbuild": "^0.28.2",
     "eslint": "^9.0.0",
     "typescript": "^5.9.0",
     "typescript-eslint": "^8.0.0",

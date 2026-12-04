@@ -1,0 +1,9 @@
+{
+  "mcpServers": {
+    "apparition": {
+      "command": "apparition-mcp",
+      "args": [],
+      "env": {}
+    }
+  }
+}

@@ -150,3 +150,79 @@ Written by the `build-log` hook (`.kiro/hooks/build-log.json`) after each spec t
 | 2026-12-04T17:28:35.902Z | /home/madha/apparition/.kiro/specs/haunted-ui/tasks.md | 8. Shared components and the app shell | yes |
 | 2026-12-04T17:28:36.412Z | /home/madha/apparition/.kiro/specs/haunted-ui/tasks.md | 9. Pages | yes |
 | 2026-12-04T17:28:36.950Z | /home/madha/apparition/.kiro/specs/haunted-ui/tasks.md | 11. End-to-end smoke test | yes |
+| 2026-12-04T18:07:21.210Z | /home/madha/apparition/.kiro/specs/census-mcp/tasks.md | 1.1 Create the `@apparition/census` package skeleton | yes |
+| 2026-12-04T18:11:04.349Z | /home/madha/apparition/.kiro/specs/census-mcp/tasks.md | 1.2 Add trimmed real fixtures for the census tests | yes |
+| 2026-12-04T18:11:05.423Z | /home/madha/apparition/.kiro/specs/census-mcp/tasks.md | 2.1 Implement `packages/census/src/pure/csv.ts` | yes |
+| 2026-12-04T18:11:05.859Z | /home/madha/apparition/.kiro/specs/census-mcp/tasks.md | 2.2 Implement `src/pure/time.ts` and `src/pure/numbers.ts` | yes |
+| 2026-12-04T18:11:07.384Z | /home/madha/apparition/.kiro/specs/census-mcp/tasks.md | 2.3 Implement `src/pure/voice.ts` and `src/pure/retrieval.ts` | yes |
+| 2026-12-04T18:11:07.499Z | /home/madha/apparition/.kiro/specs/census-mcp/tasks.md | 3.2 Implement `src/pure/names.ts` | yes |
+| 2026-12-04T18:23:09.832Z | /home/madha/apparition/.kiro/specs/census-mcp/tasks.md | 1.3 Write shared generators in `packages/census/test/arbitraries.ts` | yes |
+| 2026-12-04T18:25:41.907Z | /home/madha/apparition/.kiro/specs/census-mcp/tasks.md | 2.4 Write property test: CSV round trip with the formula guard | yes |
+| 2026-12-04T18:25:42.928Z | /home/madha/apparition/.kiro/specs/census-mcp/tasks.md | 3.1 Implement `src/pure/seeds.ts` | yes |
+| 2026-12-04T18:25:43.523Z | /home/madha/apparition/.kiro/specs/census-mcp/tasks.md | 3.3 Write property test: name normalization is idempotent | yes |
+| 2026-12-04T18:25:44.434Z | /home/madha/apparition/.kiro/specs/census-mcp/tasks.md | 4.1 Implement `src/pure/warn.ts` | yes |
+| 2026-12-04T18:25:44.867Z | /home/madha/apparition/.kiro/specs/census-mcp/tasks.md | 2.7 Write unit tests for numbers, voice and retrieval | yes |
+| 2026-12-04T18:27:57.749Z | /home/madha/apparition/.kiro/specs/census-mcp/tasks.md | 2.6 Write property test: offset timestamps | yes |
+| 2026-12-04T18:27:58.737Z | /home/madha/apparition/.kiro/specs/census-mcp/tasks.md | 3.6 Write unit tests for `names.ts` | yes |
+| 2026-12-04T18:27:59.227Z | /home/madha/apparition/.kiro/specs/census-mcp/tasks.md | 2.5 Write property test: unterminated quoted field | yes |
+| 2026-12-04T18:28:00.714Z | /home/madha/apparition/.kiro/specs/census-mcp/tasks.md | 3.4 Write property test: name normalization ignores ASCII case | yes |
+| 2026-12-04T18:28:00.832Z | /home/madha/apparition/.kiro/specs/census-mcp/tasks.md | 4.2 Write property test: layoff matching model | yes |
+| 2026-12-04T18:30:20.288Z | /home/madha/apparition/.kiro/specs/census-mcp/tasks.md | 3.5 Write property test: name normalization ignores punctuation | yes |
+| 2026-12-04T18:30:21.282Z | /home/madha/apparition/.kiro/specs/census-mcp/tasks.md | 3.7 Write property test: seed row partition | yes |
+| 2026-12-04T18:30:22.280Z | /home/madha/apparition/.kiro/specs/census-mcp/tasks.md | 3.8 Write unit tests for `seeds.ts` | yes |
+| 2026-12-04T18:30:23.275Z | /home/madha/apparition/.kiro/specs/census-mcp/tasks.md | 4.3 Write property test: WARN conversion | yes |
+| 2026-12-04T18:30:23.491Z | /home/madha/apparition/.kiro/specs/census-mcp/tasks.md | 4.4 Write unit tests for `warn.ts` | yes |
+| 2026-12-04T18:31:39.647Z | /home/madha/apparition/.kiro/specs/census-mcp/tasks.md | 5. Checkpoint: pure foundations | yes |
+| 2026-12-04T18:33:48.493Z | /home/madha/apparition/.kiro/specs/census-mcp/tasks.md | 6.1 Implement `src/pure/probes.ts` | yes |
+| 2026-12-04T18:33:48.502Z | /home/madha/apparition/.kiro/specs/census-mcp/tasks.md | 7.2 Implement `src/pure/contract.ts` | yes |
+| 2026-12-04T18:36:31.133Z | /home/madha/apparition/.kiro/specs/census-mcp/tasks.md | 6.2 Implement `src/pure/board-summary.ts` | yes |
+| 2026-12-04T18:36:31.141Z | /home/madha/apparition/.kiro/specs/census-mcp/tasks.md | 6.3 Write property test: Ontario counts follow core's signal | yes |
+| 2026-12-04T18:36:31.439Z | /home/madha/apparition/.kiro/specs/census-mcp/tasks.md | 6.5 Write unit tests for `probes.ts` | yes |
+| 2026-12-04T18:40:10.741Z | /home/madha/apparition/.kiro/specs/census-mcp/tasks.md | 7.1 Implement `src/pure/aggregate.ts` | yes |
+| 2026-12-04T18:40:10.750Z | /home/madha/apparition/.kiro/specs/census-mcp/tasks.md | 6.7 Write property test: postings CSV row formats | yes |
+| 2026-12-04T18:40:11.118Z | /home/madha/apparition/.kiro/specs/census-mcp/tasks.md | 6.4 Write property test: evergreen phrase counts | yes |
+| 2026-12-04T18:43:56.314Z | /home/madha/apparition/.kiro/specs/census-mcp/tasks.md | 6.6 Write property test: census age statistics agree with `boardReport` | yes |
+| 2026-12-04T18:43:56.692Z | /home/madha/apparition/.kiro/specs/census-mcp/tasks.md | 7.3 Write `content/census/text.json` and implement `src/pure/text.ts` | yes |
+| 2026-12-04T18:47:06.966Z | /home/madha/apparition/.kiro/specs/census-mcp/tasks.md | 7.13 Write property test: generated census text voice | yes |
+| 2026-12-04T18:47:07.253Z | /home/madha/apparition/.kiro/specs/census-mcp/tasks.md | 7.4 Implement `src/pure/summary.ts` | yes |
+| 2026-12-04T18:49:49.735Z | /home/madha/apparition/.kiro/specs/census-mcp/tasks.md | 7.5 Export the pure API from `packages/census/src/index.ts` | yes |
+| 2026-12-04T18:49:50.743Z | /home/madha/apparition/.kiro/specs/census-mcp/tasks.md | 7.6 Write property test: aggregation is order-independent | yes |
+| 2026-12-04T18:49:51.755Z | /home/madha/apparition/.kiro/specs/census-mcp/tasks.md | 7.7 Write property test: every Percentage is in range | yes |
+| 2026-12-04T18:49:52.760Z | /home/madha/apparition/.kiro/specs/census-mcp/tasks.md | 7.11 Write property test: generated summaries pass the real web parser | yes |
+| 2026-12-04T18:49:53.203Z | /home/madha/apparition/.kiro/specs/census-mcp/tasks.md | 7.12 Write property test: `layoffsStillPosting` | yes |
+| 2026-12-04T18:51:20.512Z | /home/madha/apparition/.kiro/specs/census-mcp/tasks.md | 7.8 Write property test: histogram and long ages | yes |
+| 2026-12-04T18:51:20.961Z | /home/madha/apparition/.kiro/specs/census-mcp/tasks.md | 7.14 Write `packages/census/test/purity.test.ts` | yes |
+| 2026-12-04T18:52:42.949Z | /home/madha/apparition/.kiro/specs/census-mcp/tasks.md | 7.9 Write property test: band counts | yes |
+| 2026-12-04T18:53:58.595Z | /home/madha/apparition/.kiro/specs/census-mcp/tasks.md | 7.10 Write property test: per-provider sums | yes |
+| 2026-12-04T18:55:10.229Z | /home/madha/apparition/.kiro/specs/census-mcp/tasks.md | 8. Checkpoint: census pure layer | yes |
+| 2026-12-04T18:56:57.847Z | /home/madha/apparition/.kiro/specs/census-mcp/tasks.md | 9.1 Implement `src/io/census-fs.ts` | yes |
+| 2026-12-04T18:56:58.242Z | /home/madha/apparition/.kiro/specs/census-mcp/tasks.md | 9.2 Implement `src/io/response-cache.ts` | yes |
+| 2026-12-04T18:59:30.171Z | /home/madha/apparition/.kiro/specs/census-mcp/tasks.md | 9.3 Implement `src/io/fetch-stack.ts` | yes |
+| 2026-12-04T18:59:30.491Z | /home/madha/apparition/.kiro/specs/census-mcp/tasks.md | 9.5 Write unit tests for `response-cache.ts` | yes |
+| 2026-12-04T19:04:48.982Z | /home/madha/apparition/.kiro/specs/census-mcp/tasks.md | 9.4 Write property test: fetch allowlist | yes |
+| 2026-12-04T19:04:49.399Z | /home/madha/apparition/.kiro/specs/census-mcp/tasks.md | 9.6 Implement `src/io/run.ts` | yes |
+| 2026-12-04T19:09:15.264Z | /home/madha/apparition/.kiro/specs/census-mcp/tasks.md | 9.8 Write `packages/census/test/run.test.ts` | yes |
+| 2026-12-04T19:09:16.176Z | /home/madha/apparition/.kiro/specs/census-mcp/tasks.md | 9.9 Implement `src/io/cli.ts`, I/O exports and the root `census` script | yes |
+| 2026-12-04T19:09:16.454Z | /home/madha/apparition/.kiro/specs/census-mcp/tasks.md | 9.7 Write property test: byte-identical outputs | yes |
+| 2026-12-04T19:10:49.393Z | /home/madha/apparition/.kiro/specs/census-mcp/tasks.md | 9.10 Write `packages/census/test/fixture-summary.test.ts` | yes |
+| 2026-12-04T19:10:49.603Z | /home/madha/apparition/.kiro/specs/census-mcp/tasks.md | 9.11 Write a repository smoke test | yes |
+| 2026-12-04T19:12:01.257Z | /home/madha/apparition/.kiro/specs/census-mcp/tasks.md | 10. Checkpoint: census pipeline | yes |
+| 2026-12-04T19:13:48.681Z | /home/madha/apparition/.kiro/specs/census-mcp/tasks.md | 11.1 Create the `apparition-mcp` package skeleton | yes |
+| 2026-12-04T19:18:21.759Z | /home/madha/apparition/.kiro/specs/census-mcp/tasks.md | 11.2 Implement messages, Source_Spans and errors | yes |
+| 2026-12-04T19:18:22.735Z | /home/madha/apparition/.kiro/specs/census-mcp/tasks.md | 11.3 Implement `src/schemas.ts` and `src/guards.ts` | yes |
+| 2026-12-04T19:18:23.248Z | /home/madha/apparition/.kiro/specs/census-mcp/tasks.md | 11.4 Implement `src/context.ts` and `src/data.ts`, and document env vars | yes |
+| 2026-12-04T19:28:10.499Z | /home/madha/apparition/.kiro/specs/census-mcp/tasks.md | 11.5 Implement the pure formatters in `src/format/` | yes |
+| 2026-12-04T19:28:10.884Z | /home/madha/apparition/.kiro/specs/census-mcp/tasks.md | 11.6 Write MCP test generators in `apps/mcp/test/arbitraries.ts` | yes |
+| 2026-12-04T19:28:11.172Z | /home/madha/apparition/.kiro/specs/census-mcp/tasks.md | 11.7 Write `apps/mcp/test/errors.test.ts` | yes |
+| 2026-12-04T19:33:29.334Z | /home/madha/apparition/.kiro/specs/census-mcp/tasks.md | 11.8 Write property test: tool text voice and spans | yes |
+| 2026-12-04T19:33:30.307Z | /home/madha/apparition/.kiro/specs/census-mcp/tasks.md | 12.1 Implement `src/tools/check-posting.ts` | yes |
+| 2026-12-04T19:33:30.801Z | /home/madha/apparition/.kiro/specs/census-mcp/tasks.md | 12.2 Implement `src/tools/company-report.ts` | yes |
+| 2026-12-04T19:33:32.279Z | /home/madha/apparition/.kiro/specs/census-mcp/tasks.md | 12.3 Implement `src/tools/census-lookup.ts` | yes |
+| 2026-12-04T19:33:32.772Z | /home/madha/apparition/.kiro/specs/census-mcp/tasks.md | 12.4 Implement `src/tools/layoff-notices.ts` | yes |
+| 2026-12-04T19:36:41.777Z | /home/madha/apparition/.kiro/specs/census-mcp/tasks.md | 12.5 Implement `src/resources/census-summary.ts` and `src/server.ts` | yes |
+| 2026-12-04T19:36:42.757Z | /home/madha/apparition/.kiro/specs/census-mcp/tasks.md | 15.1 Write the files in `powers/apparition/` | yes |
+| 2026-12-04T19:36:43.251Z | /home/madha/apparition/.kiro/specs/census-mcp/tasks.md | 17.1 Regenerate the dataset and test the committed summary with the real web parser | yes |
+| 2026-12-04T19:41:48.951Z | /home/madha/apparition/.kiro/specs/census-mcp/tasks.md | 13.2 Write the stdio integration test | yes |
+| 2026-12-04T19:46:53.616Z | /home/madha/apparition/.kiro/specs/census-mcp/tasks.md | 14. Checkpoint: MCP server | yes |
+| 2026-12-04T19:47:03.918Z | /home/madha/apparition/.kiro/specs/census-mcp/tasks.md | 17.2 Confirm nothing changed under `packages/core/` or `apps/web/` | yes |
+| 2026-12-04T19:48:29.732Z | /home/madha/apparition/.kiro/specs/census-mcp/tasks.md | 18. Final checkpoint | yes |

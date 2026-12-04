@@ -9,7 +9,8 @@
 // A disable of `no-explicit-any` without a ` -- reason` is itself an error
 // (`apparition/any-needs-reason`), and unused disable directives are errors too.
 //
-// Pure_Module files in packages/core (Req 22) get extra bans: no fs/http/https/net imports,
+// Pure_Module files in packages/core (Req 22), the Census_Core files in packages/census
+// (src/pure/**, src/archive/{cdx,html,history}.ts) and apps/web/lib get extra bans: no fs/http/https/net imports,
 // no global `fetch`, no `process.env`, no `Date.now()`, `new Date()`, `Date()`,
 // `performance.now()` or `Math.random()`. "Now" is always passed in as an argument.
 import tseslint from "typescript-eslint";
@@ -65,6 +66,14 @@ const PURE_MODULE_FILES = [
   "src/describe.ts",
 ].map((file) => `packages/core/${file}`);
 
+/** Census_Core files in packages/census are pure too (census-mcp Req 24.2). */
+const CENSUS_PURE_FILES = [
+  "src/pure/**/*.ts",
+  "src/archive/cdx.ts",
+  "src/archive/html.ts",
+  "src/archive/history.ts",
+].map((file) => `packages/census/${file}`);
+
 /** Web_App lib/ is pure too: no I/O and no clock (haunted-ui design.md, Req 23.4). */
 const WEB_PURE_FILES = ["apps/web/lib/**/*.ts"];
 
@@ -111,7 +120,13 @@ export default tseslint.config(
     rules: { "no-undef": "error" },
   },
   {
-    files: [...PURE_MODULE_FILES, ...WEB_PURE_FILES],
+    // apparition-mcp speaks MCP over stdout, so a stray console.log would corrupt the protocol
+    // stream. Logs go to stderr only (census-mcp Req 15.3).
+    files: ["apps/mcp/src/**/*.ts"],
+    rules: { "no-console": ["error", { allow: ["error"] }] },
+  },
+  {
+    files: [...PURE_MODULE_FILES, ...CENSUS_PURE_FILES, ...WEB_PURE_FILES],
     rules: {
       "no-restricted-imports": [
         "error",

@@ -1,0 +1,423 @@
+{
+  "edition": "2026",
+  "generatedAt": 1796324289000,
+  "sourceNote": "Snapshot of public Greenhouse, Lever and Ashby job boards taken at 2026-12-03T18:58:09.000Z (UTC). Apparition covers most startups and tech companies that use Greenhouse, Lever or Ashby, and can't read other job boards yet.",
+  "companies": 487,
+  "postings": 30815,
+  "headline": {
+    "pctOver90Days": 40.3,
+    "pctOver365Days": 13,
+    "pctInCloneGroups": 21.4,
+    "ontarioNoStatementPct": 87.8
+  },
+  "ageHistogram": [
+    {
+      "fromDays": 0,
+      "toDays": 30,
+      "count": 8909
+    },
+    {
+      "fromDays": 31,
+      "toDays": 60,
+      "count": 5811
+    },
+    {
+      "fromDays": 61,
+      "toDays": 90,
+      "count": 3691
+    }
+  ],
+  "byProvider": [
+    {
+      "provider": "greenhouse",
+      "companies": 157,
+      "postings": 20982,
+      "pctOver90Days": 42.9
+    },
+    {
+      "provider": "lever",
+      "companies": 45,
+      "postings": 1319,
+      "pctOver90Days": 46.2
+    },
+    {
+      "provider": "ashby",
+      "companies": 285,
+      "postings": 8514,
+      "pctOver90Days": 32.7
+    }
+  ],
+  "evergreenPhrases": [
+    {
+      "phrase": "future opportunities",
+      "postings": 163
+    },
+    {
+      "phrase": "talent community",
+      "postings": 50
+    },
+    {
+      "phrase": "talent pipeline",
+      "postings": 35
+    }
+  ],
+  "ontario": {
+    "postingsInOntario": 556,
+    "withStatement": 68,
+    "withoutStatement": 488
+  },
+  "companyRows": [
+    {
+      "provider": "greenhouse",
+      "board": "aclu",
+      "companyName": "ACLU",
+      "postings": 17,
+      "medianAgeDays": 70.1,
+      "pctOver90Days": 35.3,
+      "boardSourceUrl": "https://boards-api.greenhouse.io/v1/boards/aclu/jobs?content=true",
+      "retrievedAt": 1796321592000
+    },
+    {
+      "provider": "greenhouse",
+      "board": "affirm",
+      "companyName": "affirm",
+      "postings": 219,
+      "medianAgeDays": 42.9,
+      "pctOver90Days": 24.7,
+      "boardSourceUrl": "https://boards-api.greenhouse.io/v1/boards/affirm/jobs?content=true",
+      "retrievedAt": 1796322255000
+    },
+    {
+      "provider": "greenhouse",
+      "board": "agency",
+      "companyName": "Agency",
+      "postings": 827,
+      "medianAgeDays": 468.8,
+      "pctOver90Days": 98.7,
+      "boardSourceUrl": "https://boards-api.greenhouse.io/v1/boards/agency/jobs?content=true",
+      "retrievedAt": 1796321958000
+    }
+  ],
+  "csvFile": "postings.csv",
+  "license": "CC BY 4.0",
+  "totals": {
+    "boards": 487,
+    "distinctCompanies": 462,
+    "postings": 30815,
+    "datedPostings": 30814,
+    "medianAgeDays": 64.9,
+    "pctOver30Days": 71.1,
+    "bandCounts": {
+      "alive": 21013,
+      "restless": 9066,
+      "haunted": 736,
+      "likely-ghost": 0
+    }
+  },
+  "longAges": [
+    {
+      "overDays": 730,
+      "postings": 1011,
+      "pct": 3.3
+    },
+    {
+      "overDays": 1095,
+      "postings": 252,
+      "pct": 0.8
+    },
+    {
+      "overDays": 1825,
+      "postings": 73,
+      "pct": 0.2
+    }
+  ],
+  "cloneGroups": {
+    "requisitionGroups": 2039,
+    "contentGroups": 961,
+    "clonePostings": 6598
+  },
+  "providers": [
+    {
+      "provider": "greenhouse",
+      "boards": 157,
+      "postings": 20982,
+      "datedPostings": 20981,
+      "medianAgeDays": 71,
+      "pctOver30Days": 72.6,
+      "pctOver90Days": 42.9,
+      "pctOver365Days": 15.6,
+      "pctInCloneGroups": 28.1,
+      "bandCounts": {
+        "alive": 13366,
+        "restless": 6952,
+        "haunted": 664,
+        "likely-ghost": 0
+      },
+      "ageHistogram": [
+        {
+          "fromDays": 0,
+          "toDays": 30,
+          "count": 5750
+        },
+        {
+          "fromDays": 31,
+          "toDays": 60,
+          "count": 3702
+        },
+        {
+          "fromDays": 61,
+          "toDays": 90,
+          "count": 2520
+        },
+        {
+          "fromDays": 91,
+          "toDays": 180,
+          "count": 3690
+        },
+        {
+          "fromDays": 181,
+          "toDays": 365,
+          "count": 2037
+        },
+        {
+          "fromDays": 366,
+          "count": 3282
+        }
+      ],
+      "longAges": [
+        {
+          "overDays": 730,
+          "postings": 739,
+          "pct": 3.5
+        },
+        {
+          "overDays": 1095,
+          "postings": 120,
+          "pct": 0.6
+        },
+        {
+          "overDays": 1825,
+          "postings": 16,
+          "pct": 0.1
+        }
+      ],
+      "cloneGroups": {
+        "requisitionGroups": 2039,
+        "contentGroups": 660,
+        "clonePostings": 5890
+      }
+    },
+    {
+      "provider": "lever",
+      "boards": 45,
+      "postings": 1319,
+      "datedPostings": 1319,
+      "medianAgeDays": 73.1,
+      "pctOver30Days": 75.4,
+      "pctOver90Days": 46.2,
+      "pctOver365Days": 22.9,
+      "pctInCloneGroups": 12.1,
+      "bandCounts": {
+        "alive": 822,
+        "restless": 457,
+        "haunted": 40,
+        "likely-ghost": 0
+      },
+      "ageHistogram": [
+        {
+          "fromDays": 0,
+          "toDays": 30,
+          "count": 324
+        },
+        {
+          "fromDays": 31,
+          "toDays": 60,
+          "count": 265
+        },
+        {
+          "fromDays": 61,
+          "toDays": 90,
+          "count": 120
+        },
+        {
+          "fromDays": 91,
+          "toDays": 180,
+          "count": 160
+        },
+        {
+          "fromDays": 181,
+          "toDays": 365,
+          "count": 148
+        },
+        {
+          "fromDays": 366,
+          "count": 302
+        }
+      ],
+      "longAges": [
+        {
+          "overDays": 730,
+          "postings": 182,
+          "pct": 13.8
+        },
+        {
+          "overDays": 1095,
+          "postings": 114,
+          "pct": 8.6
+        },
+        {
+          "overDays": 1825,
+          "postings": 50,
+          "pct": 3.8
+        }
+      ],
+      "cloneGroups": {
+        "requisitionGroups": 0,
+        "contentGroups": 68,
+        "clonePostings": 159
+      }
+    },
+    {
+      "provider": "ashby",
+      "boards": 285,
+      "postings": 8514,
+      "datedPostings": 8514,
+      "medianAgeDays": 51.1,
+      "pctOver30Days": 66.7,
+      "pctOver90Days": 32.7,
+      "pctOver365Days": 5,
+      "pctInCloneGroups": 6.4,
+      "bandCounts": {
+        "alive": 6825,
+        "restless": 1657,
+        "haunted": 32,
+        "likely-ghost": 0
+      },
+      "ageHistogram": [
+        {
+          "fromDays": 0,
+          "toDays": 30,
+          "count": 2835
+        },
+        {
+          "fromDays": 31,
+          "toDays": 60,
+          "count": 1844
+        },
+        {
+          "fromDays": 61,
+          "toDays": 90,
+          "count": 1051
+        },
+        {
+          "fromDays": 91,
+          "toDays": 180,
+          "count": 1457
+        },
+        {
+          "fromDays": 181,
+          "toDays": 365,
+          "count": 901
+        },
+        {
+          "fromDays": 366,
+          "count": 426
+        }
+      ],
+      "longAges": [
+        {
+          "overDays": 730,
+          "postings": 90,
+          "pct": 1.1
+        },
+        {
+          "overDays": 1095,
+          "postings": 18,
+          "pct": 0.2
+        },
+        {
+          "overDays": 1825,
+          "postings": 7,
+          "pct": 0.1
+        }
+      ],
+      "cloneGroups": {
+        "requisitionGroups": 0,
+        "contentGroups": 233,
+        "clonePostings": 549
+      }
+    }
+  ],
+  "layoffsStillPosting": [
+    {
+      "provider": "greenhouse",
+      "board": "dropbox",
+      "companyName": "dropbox",
+      "postings": 70,
+      "notices": [
+        {
+          "employerName": "Dropbox, Inc.",
+          "normalizedName": "dropbox",
+          "state": "CA",
+          "noticeDate": "2026-10-28",
+          "affectedCount": 57,
+          "sourceUrl": "https://edd.ca.gov/en/jobs_and_training/Layoff_Services_WARN",
+          "retrievedAt": 1796321888000
+        }
+      ]
+    },
+    {
+      "provider": "greenhouse",
+      "board": "qualtrics",
+      "companyName": "qualtrics",
+      "postings": 197,
+      "notices": [
+        {
+          "employerName": "Qualtrics LLC",
+          "normalizedName": "qualtrics",
+          "state": "WA",
+          "noticeDate": "2026-09-02",
+          "affectedCount": 117,
+          "sourceUrl": "https://esd.wa.gov/about-employees/WARN",
+          "retrievedAt": 1796321888000
+        }
+      ]
+    }
+  ],
+  "warnAvailable": true,
+  "warnStates": [
+    "CA",
+    "CO",
+    "IL"
+  ],
+  "warnNoticesRead": 6004,
+  "warnNoticesDropped": 0,
+  "skippedSeeds": [
+    {
+      "row": 28,
+      "reason": "duplicate"
+    },
+    {
+      "row": 42,
+      "reason": "duplicate"
+    },
+    {
+      "row": 341,
+      "reason": "duplicate"
+    }
+  ],
+  "skippedBoards": [],
+  "skippedPostings": 0,
+  "inputs": {
+    "seedsSha256": "f9204925bfd2a916e913a9acc7304f3dd47d15572d8562f455d98a70edebcdd6",
+    "warnSha256": "5d01d293a8b10e7410f5c8af1ce7d2ea441c770af6782357d1119b902109444e",
+    "rawSha256": "776f3fd491b404ad56489cf452da68c83309a28a3a2a0d0ab808d54da299dd7f",
+    "coreVersion": "0.1.0"
+  },
+  "coverageStatement": "Apparition covers most startups and tech companies that use Greenhouse, Lever or Ashby, and can't read other job boards yet.",
+  "methodology": [
+    "This snapshot counts 30,815 open postings on 487 public job boards read through the Greenhouse, Lever and Ashby APIs at 2026-12-03T18:58:09.000Z (UTC). 30,814 of those postings have a known first-published date.",
+    "A posting's age is the time from the first-published date in its board feed to the snapshot time, in days. A posting with no first-published date, or with one after the snapshot, has no known age and is left out of the age figures. Postings a board marks as unlisted are not counted.",
+    "Percentages are rounded to one decimal place, with halves rounded away from zero. A percentage of zero postings is left out rather than shown as 0."
+  ]
+}
