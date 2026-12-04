@@ -3,6 +3,7 @@
 // inputs are never modified. Both functions run in O(n) map passes plus an O(n log n) sort, so a
 // 5,000-posting board needs no pairwise comparison.
 
+import { clonesText } from "../evidence-text.js";
 import { normalizeText } from "../text.js";
 import type {
   Board,
@@ -164,11 +165,8 @@ export const clonesSignal: Signal = (
   const { sourceUrl, retrievedAt } = board;
   if (!isValidSource(sourceUrl, retrievedAt)) return none();
 
-  const shared = kind === "requisition" ? "the same requisition ID" : "the same title and description";
   const evidence: EvidenceItem = {
-    text:
-      `This posting is one of ${count} postings on this board that share ${shared}, ` +
-      `so each copy may not be a separate opening.`,
+    text: clonesText(String(count), kind),
     sourceUrl,
     retrievedAt,
   };

@@ -166,6 +166,11 @@ export interface LayoffNotice {
   location?: string;
   /** The number of affected workers. Absent when unknown. */
   affectedCount?: number;
+  /**
+   * The two-letter US state or territory code of the notice (for example "CA"), as listed in
+   * `WEIGHTS.ontario.usStateCodes`. Absent when unknown; any other value is treated as unknown.
+   */
+  state?: string;
 }
 
 /** Data from outside the job board, supplied by the caller. Either member may be absent. */

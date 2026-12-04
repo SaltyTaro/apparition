@@ -2,6 +2,7 @@
 // title under several posting ids, or one long continuous listing. Pure_Module: no I/O, no clock,
 // no randomness, inputs are never modified.
 
+import { repostCaptureText, repostSpanText } from "../evidence-text.js";
 import { normalizeText, toUtcDate } from "../text.js";
 import type {
   Board,
@@ -88,9 +89,7 @@ function captureEvidence(
   const chosen = [...earliest.values()].sort(compareCaptures);
   const count = chosen.length;
   return chosen.map((c) => ({
-    text:
-      `The Internet Archive captured this title on ${toUtcDate(c.capturedAt)} under a separate ` +
-      `posting ID, one of ${count} posting IDs seen with the same title, so the role may have been posted more than once.`,
+    text: repostCaptureText(toUtcDate(c.capturedAt), String(count)),
     sourceUrl: c.archiveUrl,
     retrievedAt: c.retrievedAt,
     quote: c.title,
@@ -112,9 +111,7 @@ function spanEvidence(span: unknown, continuousDays: number): EvidenceItem | und
   // A time outside the Date range has no UTC_Date; the evidence could not state it.
   if (start === "" || end === "") return undefined;
   return {
-    text:
-      `Internet Archive records show this posting listed from ${start} to ${end}, ` +
-      `${Math.floor(lengthDays)} days without a break.`,
+    text: repostSpanText(start, end, String(Math.floor(lengthDays))),
     sourceUrl: archiveUrl as string,
     retrievedAt: retrievedAt as number,
   };

@@ -68,6 +68,11 @@ describe("public exports (src/index.ts)", () => {
     expect(new core.AdapterError("not-found", "x")).toBeInstanceOf(Error);
   });
 
+  it("exports nothing else at runtime; evidence-text.ts stays internal (verdict-specifics)", () => {
+    expect(Object.keys(core).sort()).toEqual([...RUNTIME_EXPORTS].sort());
+    expect("readAge" in core || "ageText" in core || "displayDate" in core).toBe(false);
+  });
+
   it("exports SIGNALS with eight signals", () => {
     expect(core.SIGNALS).toHaveLength(8);
   });

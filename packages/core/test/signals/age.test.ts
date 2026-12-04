@@ -70,6 +70,22 @@ describe("age signal: evidence (Req 13.5, 12.8)", () => {
     expect(item?.retrievedAt).toBe(POSTING_RETRIEVED);
   });
 
+  it("states the first-published UTC_Date (verdict-specifics, bugfix.md 2.2)", () => {
+    const now = Date.UTC(2026, 10, 24);
+    const posting = makePosting({ firstPublishedAt: Date.UTC(2024, 10, 12, 18, 30) });
+    const result = ageSignal(posting, makeBoard(), NO_EXTERNAL, now, WEIGHTS);
+    expect(result.evidence[0]?.text).toBe(
+      "This posting has been open for 741 days since it was first published on 2024-11-12.",
+    );
+  });
+
+  it("leaves the date out when it has an expanded year (outside 0000–9999)", () => {
+    const now = 8.64e15;
+    const posting = makePosting({ firstPublishedAt: now - 400 * DAY });
+    const result = ageSignal(posting, makeBoard(), NO_EXTERNAL, now, WEIGHTS);
+    expect(result.evidence[0]?.text).toBe("This posting has been open for 400 days since it was first published.");
+  });
+
   it("states 525 days for a posting open 525.9 days", () => {
     const result = ageOf(525.9);
     expect(result.points).toBe(40);

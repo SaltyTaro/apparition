@@ -78,10 +78,20 @@ describe("ontario signal: location table (Req 17.1–17.3)", () => {
     expectNone(run([location]));
   });
 
-  it("pins 'Hamilton, NZ' as an Ontario_Location: 17.3's markers list 'New Zealand', not 'NZ'", () => {
-    // Follows Requirement 17.3 as written. If "NZ" is added to the non-Ontario markers, this
-    // expectation should flip to 0.
-    expect(run(["Hamilton, NZ"]).points).toBe(10);
+  // verdict-specifics bugfix (bugfix.md 2.13–2.15): Requirement 17.3 now lists "NZ" and
+  // "Waikato" after "New Zealand", so these flipped from 10 points to 0.
+  it.each([
+    ["Hamilton, NZ", "NZ marker"],
+    ["hamilton, nz", "NZ marker, any case"],
+    ["Hamilton, Waikato", "Waikato marker"],
+    ["Hamilton, Waikato, New Zealand", "Waikato and New Zealand markers"],
+  ])("%j is not an Ontario_Location (%s) → 0", (location) => {
+    expectNone(run([location]));
+  });
+
+  it("still treats 'Hamilton, ON' and a bare 'Hamilton' as Ontario_Locations", () => {
+    expect(run(["Hamilton, ON"]).points).toBe(10);
+    expect(run(["Hamilton"]).points).toBe(10);
   });
 
   it("returns 0 for empty locations (Req 17.8)", () => {

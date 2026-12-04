@@ -2,6 +2,7 @@
 // caller matched to the posting's employer. Pure_Module: no I/O, no clock (`now` is an
 // argument), no randomness, inputs are never modified.
 
+import { layoffText } from "../evidence-text.js";
 import { toUtcDate } from "../text.js";
 import type {
   Board,
@@ -59,15 +60,22 @@ interface Qualifying {
 }
 
 /**
- * Builds the evidence text from the Requirement 19.3 template: the notice date as a UTC_Date,
- * plus the affected-worker count when it is a positive finite integer.
+ * Builds the evidence text from the Requirement 19.3 template: the notice's US state code when
+ * it is one of `stateCodes` (written as the config's entry, never the notice's own string), the
+ * notice date as a UTC_Date, plus the affected-worker count when it is a positive finite integer.
  */
-function evidenceText(date: string, affectedCount: unknown): string {
-  let text = `A WARN layoff notice dated ${date} was matched to this employer.`;
-  if (isFiniteNumber(affectedCount) && Number.isInteger(affectedCount) && affectedCount > 0) {
-    text += ` It lists ${formatWholeNumber(affectedCount)} affected workers.`;
-  }
-  return text;
+function evidenceText(date: string, affectedCount: unknown, state: unknown, stateCodes: readonly string[]): string {
+  const count =
+    isFiniteNumber(affectedCount) && Number.isInteger(affectedCount) && affectedCount > 0
+      ? formatWholeNumber(affectedCount)
+      : undefined;
+  const code = typeof state === "string" ? stateCodes.find((c) => c === state) : undefined;
+  return layoffText(date, count, code);
+}
+
+/** The string entries of a list; `[]` when it is not an array. */
+function stringList(list: unknown): string[] {
+  return Array.isArray(list) ? list.filter((s): s is string => typeof s === "string") : [];
 }
 
 /**
@@ -115,9 +123,10 @@ export const layoffsSignal: Signal = (
       compareCodeUnits(a.notice.sourceUrl, b.notice.sourceUrl),
   );
 
+  const stateCodes = stringList(config.ontario.usStateCodes);
   const evidence: EvidenceItem[] = qualifying.map(({ notice, date }) => {
     const item: EvidenceItem = {
-      text: evidenceText(date, notice.affectedCount),
+      text: evidenceText(date, notice.affectedCount, notice.state, stateCodes),
       sourceUrl: notice.sourceUrl,
       retrievedAt: notice.retrievedAt,
     };

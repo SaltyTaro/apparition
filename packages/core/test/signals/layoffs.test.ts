@@ -63,6 +63,18 @@ describe("layoffs signal: evidence (Req 19.2, 19.3, 12.8)", () => {
     );
   });
 
+  it("states a valid US state code (verdict-specifics, bugfix.md 2.9)", () => {
+    const result = run({ layoffs: [notice(Date.UTC(2026, 2, 1), { affectedCount: 120, state: "CA" })] });
+    expect(result.evidence[0]?.text).toBe(
+      "A WARN layoff notice from CA dated 2026-03-01 was matched to this employer. It lists 120 affected workers.",
+    );
+  });
+
+  it.each(["ca", "ZZ", "California", "", "fraud", " CA"])("omits a state that is not a listed code: %j", (state) => {
+    const result = run({ layoffs: [notice(Date.UTC(2026, 2, 1), { state })] });
+    expect(result.evidence[0]?.text).toBe("A WARN layoff notice dated 2026-03-01 was matched to this employer.");
+  });
+
   it.each([0, -5, 2.5, NaN, Infinity])("omits the count when affectedCount is %s", (affectedCount) => {
     const result = run({ layoffs: [notice(Date.UTC(2026, 2, 1), { affectedCount })] });
     expect(result.evidence[0]?.text).toBe(

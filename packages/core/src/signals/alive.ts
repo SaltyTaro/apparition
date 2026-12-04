@@ -2,6 +2,7 @@
 // posting, an existing-vacancy statement and a listed pay range each subtract points.
 // Pure_Module: no I/O, no clock (`now` is an argument), no randomness, inputs are never modified.
 
+import { ALIVE_PAY_TEXT, ALIVE_VACANCY_TEXT, aliveFreshText } from "../evidence-text.js";
 import { normalizeText } from "../text.js";
 import type { Board, EvidenceItem, ExternalData, Posting, Signal, SignalResult } from "../types.js";
 import type { WeightsConfig } from "../weights.js";
@@ -125,9 +126,7 @@ export const aliveSignal: Signal = (
     points += weights.freshPoints;
     const days = formatWholeNumber(Math.floor(age));
     evidence.push({
-      text:
-        `This posting has been open for ${days} days, under ${String(weights.freshUnderDays)} ` +
-        `days since it was first published.`,
+      text: aliveFreshText(days, String(weights.freshUnderDays)),
       sourceUrl,
       retrievedAt,
     });
@@ -140,7 +139,7 @@ export const aliveSignal: Signal = (
     if (quote !== undefined) {
       points += weights.vacancyPoints;
       evidence.push({
-        text: "The posting states that it is for an existing vacancy.",
+        text: ALIVE_VACANCY_TEXT,
         sourceUrl,
         retrievedAt,
         quote,
@@ -153,7 +152,7 @@ export const aliveSignal: Signal = (
   if (isSubtraction(weights.payPoints) && isValidPayRange(pay)) {
     points += weights.payPoints;
     evidence.push({
-      text: "The posting lists a pay range.",
+      text: ALIVE_PAY_TEXT,
       sourceUrl,
       retrievedAt,
       quote: `${String(pay.min)}–${String(pay.max)} ${pay.currency}`,

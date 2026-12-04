@@ -232,6 +232,8 @@ export const WEIGHTS: WeightsConfig = deepFreeze<WeightsConfig>({
       "US",
       "United States",
       "New Zealand",
+      "NZ",
+      "Waikato",
       "Bermuda",
       "United Kingdom",
       "UK",

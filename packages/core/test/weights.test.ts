@@ -56,7 +56,7 @@ const ONTARIO_MARKERS = [
 
 /** Requirement 17.3. */
 const NON_ONTARIO_MARKERS = [
-  "California", "USA", "U.S.", "US", "United States", "New Zealand", "Bermuda",
+  "California", "USA", "U.S.", "US", "United States", "New Zealand", "NZ", "Waikato", "Bermuda",
   "United Kingdom", "UK", "England", "Belgium",
 ];
 

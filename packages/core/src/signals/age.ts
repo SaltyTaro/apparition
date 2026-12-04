@@ -1,6 +1,8 @@
 // The `age` Signal (requirements.md, Requirement 13): older postings score higher.
 // Pure_Module: no I/O, no clock (`now` is an argument), no randomness, inputs are never modified.
 
+import { ageText } from "../evidence-text.js";
+import { toUtcDate } from "../text.js";
 import type { Board, EvidenceItem, ExternalData, Posting, Signal, SignalResult } from "../types.js";
 import type { WeightsConfig } from "../weights.js";
 
@@ -77,8 +79,9 @@ function formatWholeNumber(n: number): string {
  * `age`: 0 points under `noneUnderDays`; a ramp from 0 to `midPoints` up to `midDays`
  * (inclusive); a ramp from `midPoints` towards `maxPoints` below `maxDays`; `maxPoints` at or
  * above `maxDays`. Ramps round halves up. A future `firstPublishedAt` is an age of 0 Days.
- * Nonzero points carry one evidence item, "open for N days" with `N = floor(Posting_Age)`,
- * cited to the Posting's `sourceUrl` and `retrievedAt`. An unknown Posting_Age (including a
+ * Nonzero points carry one evidence item, "open for N days" with `N = floor(Posting_Age)` and
+ * the first-published UTC_Date when it has the `YYYY-MM-DD` form, cited to the Posting's
+ * `sourceUrl` and `retrievedAt`. An unknown Posting_Age (including a
  * non-finite `now`) or an invalid source gives 0 points and no evidence.
  */
 export const ageSignal: Signal = (
@@ -97,8 +100,10 @@ export const ageSignal: Signal = (
   if (!isValidSource(sourceUrl, retrievedAt)) return none();
 
   const days = formatWholeNumber(Math.floor(age));
+  // firstPublishedAt is finite here. An expanded year (outside 0000–9999) is left out.
+  const date = toUtcDate(firstPublishedAt as number);
   const evidence: EvidenceItem = {
-    text: `This posting has been open for ${days} days since it was first published.`,
+    text: /^\d{4}-\d{2}-\d{2}$/.test(date) ? ageText(days, date) : ageText(days),
     sourceUrl,
     retrievedAt,
   };

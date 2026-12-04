@@ -2,6 +2,7 @@
 // shows a recent update. Pure_Module: no I/O, no clock (`now` is an argument), no randomness,
 // inputs are never modified.
 
+import { refreshedText } from "../evidence-text.js";
 import { toUtcDate } from "../text.js";
 import type { Board, EvidenceItem, ExternalData, Posting, Signal, SignalResult } from "../types.js";
 import type { WeightsConfig } from "../weights.js";
@@ -100,9 +101,7 @@ export const refreshedSignal: Signal = (
   const published = utcDateOf(firstPublishedAt);
 
   const evidence: EvidenceItem = {
-    text:
-      `The board lists an update on ${updated} for a posting first published on ${published}, ` +
-      `so the recent date does not reflect how long it has been open.`,
+    text: refreshedText(updated, published),
     sourceUrl,
     retrievedAt,
   };

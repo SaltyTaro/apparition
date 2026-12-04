@@ -12,6 +12,18 @@
 // boundary ages), so "old" and "recent" mean something. Without a finite `now`, times are absolute.
 
 import fc from "fast-check";
+import {
+  ALIVE_PAY_TEXT,
+  ALIVE_VACANCY_TEXT,
+  aliveFreshText,
+  ageText,
+  clonesText,
+  evergreenText,
+  layoffText,
+  refreshedText,
+  repostCaptureText,
+  repostSpanText,
+} from "../src/evidence-text.js";
 import { normalizeText } from "../src/text.js";
 import type {
   Band,
@@ -783,6 +795,15 @@ function layoffArb(opts: ExternalOptions, biased: boolean): fc.Arbitrary<LayoffN
           fc.oneof({ weight: 3, arbitrary: fc.integer({ min: 1, max: 5000 }) }, { weight: 1, arbitrary: fc.constantFrom(0, -3, 2.5, NaN, Infinity) }),
           2,
         ),
+        // verdict-specifics: valid codes, invalid codes and banned strings.
+        state: maybe(
+          fc.oneof(
+            { weight: 3, arbitrary: fc.constantFrom(...WEIGHTS.ontario.usStateCodes) },
+            { weight: 1, arbitrary: fc.constantFrom("ZZ", "ca", "California", "", " CA") },
+            { weight: 1, arbitrary: fc.constantFrom(...BANNED_SAMPLES) },
+          ),
+          2,
+        ),
       },
       { noNullPrototype: true },
     )
@@ -880,10 +901,36 @@ const bannedText: fc.Arbitrary<string> = fc.oneof(
   { weight: 1, arbitrary: fc.string() },
 );
 
+/** A filler for template-shaped text: digits, dates, config literals or banned words. */
+const templateFiller: fc.Arbitrary<string> = fc.oneof(
+  fc.constantFrom(...BANNED_SAMPLES),
+  fc.nat().map(String),
+  fc.constantFrom("2024-11-12", "2025-02-30", "+275760-09-13", "0742", "-3", "1e21"),
+  fc.constantFrom(...WEIGHTS.evergreen.phrases, ...WEIGHTS.ontario.usStateCodes, "ZZ"),
+  textArb(false),
+);
+
+/**
+ * Evidence text shaped like each Apparition template (verdict-specifics), with adversarial
+ * fillers, so the Describer's readers are exercised by Property 7.
+ */
+const templateShapedText: fc.Arbitrary<string> = fc.oneof(
+  fc.tuple(templateFiller, templateFiller).map(([a, b]) => ageText(a, b)),
+  templateFiller.map((a) => ageText(a)),
+  fc.tuple(templateFiller, templateFiller).map(([a, b]) => refreshedText(a, b)),
+  fc.tuple(templateFiller, fc.constantFrom<"requisition" | "content">("requisition", "content")).map(([a, k]) => clonesText(a, k)),
+  templateFiller.map(evergreenText),
+  fc.tuple(templateFiller, templateFiller).map(([a, b]) => repostCaptureText(a, b)),
+  fc.tuple(templateFiller, templateFiller, templateFiller).map(([a, b, c]) => repostSpanText(a, b, c)),
+  fc.tuple(templateFiller, templateFiller, templateFiller).map(([a, b, c]) => layoffText(a, b, c)),
+  fc.tuple(templateFiller, templateFiller).map(([a, b]) => aliveFreshText(a, b)),
+  fc.constantFrom(ALIVE_VACANCY_TEXT, ALIVE_PAY_TEXT),
+);
+
 const evidenceArb: fc.Arbitrary<EvidenceItem> = fc
   .record(
     {
-      text: bannedText,
+      text: fc.oneof({ weight: 3, arbitrary: bannedText }, { weight: 2, arbitrary: templateShapedText }),
       sourceUrl: invalidOr(
         fc.constantFrom(
           "https://boards-api.greenhouse.io/v1/boards/airbnb/jobs?content=true",
@@ -894,7 +941,19 @@ const evidenceArb: fc.Arbitrary<EvidenceItem> = fc
         false,
       ),
       retrievedAt: fc.oneof({ weight: 3, arbitrary: msBetween(Date.UTC(2024, 0, 1), Date.UTC(2028, 0, 1)) }, { weight: 1, arbitrary: anyNumber }),
-      quote: maybe(bannedText, 2),
+      quote: maybe(
+        fc.oneof(
+          { weight: 2, arbitrary: bannedText },
+          // An Ontario marker inside banned text: only the marker may reach the prose.
+          {
+            weight: 1,
+            arbitrary: fc
+              .tuple(fc.constantFrom(...BANNED_SAMPLES), fc.constantFrom(...WEIGHTS.ontario.markersOntario))
+              .map(([banned, marker]) => `${banned} ${marker} ${banned}`),
+          },
+        ),
+        2,
+      ),
     },
     { noNullPrototype: true },
   )

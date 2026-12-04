@@ -2,6 +2,7 @@
 // rather than one opening. Pure_Module: no I/O, no clock, no randomness, inputs are never
 // modified.
 
+import { evergreenText } from "../evidence-text.js";
 import { collapseWhitespace, normalizeText, phraseMatch } from "../text.js";
 import type { Board, EvidenceItem, ExternalData, Posting, Signal, SignalResult } from "../types.js";
 import type { WeightsConfig } from "../weights.js";
@@ -93,7 +94,7 @@ export const evergreenSignal: Signal = (
       const match = phraseMatch(text, phrase);
       if (match === null) continue;
       evidence.push({
-        text: `The posting uses the phrase "${phrase}", wording often used for a pool of future candidates rather than one open role.`,
+        text: evergreenText(phrase),
         sourceUrl: posting.sourceUrl,
         retrievedAt: posting.retrievedAt,
         quote: quoteWindow(text, match.index, match.length, radius),

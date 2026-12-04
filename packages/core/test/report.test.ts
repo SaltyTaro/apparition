@@ -3,7 +3,10 @@
 // Unknown_Values (absent keys) when no age is known, and verdicts equal to plain `score` against
 // the Board with `postings` replaced by the Counted_Postings. The last group guards the per-group
 // Board shortcut in src/report.ts by comparing against that plain scoring.
+import { readFileSync } from "node:fs";
 import { describe, expect, it } from "vitest";
+import { normalizeLever } from "../src/adapters/lever.js";
+import { describeVerdict } from "../src/describe.js";
 import { boardReport } from "../src/report.js";
 import { score } from "../src/score.js";
 import { groupClones } from "../src/signals/clones.js";
@@ -301,5 +304,46 @@ describe("boardReport verdicts equal plain scoring against the filtered Board (R
     filtered.postings.forEach((posting, i) => {
       expect(report.verdicts[i]).toEqual(score(posting, filtered, NO_EXTERNAL, NOW, config));
     });
+  });
+});
+
+// verdict-specifics integration (bugfix.md 2.1, 2.12): a recorded Lever board, scored and
+// described. Every nonzero `age` sentence states its days, and every number in a signal
+// sentence (other than its points) is a number its own evidence states.
+describe("verdict-specifics: recorded Lever board → boardReport → describeVerdict", () => {
+  const body: unknown = JSON.parse(readFileSync(new URL("./fixtures/lever/palantir.json", import.meta.url), "utf8"));
+  const meta = JSON.parse(readFileSync(new URL("./fixtures/lever/palantir.meta.json", import.meta.url), "utf8")) as {
+    sourceUrl: string;
+    retrievedAt: string;
+  };
+  const retrievedAt = Date.parse(meta.retrievedAt);
+  const leverBoard = normalizeLever(body, "palantir", meta.sourceUrl, retrievedAt);
+  const report = boardReport(leverBoard, {}, retrievedAt + 3_600_000);
+
+  /** Digit runs as numbers, so "01" in a UTC_Date and "1" in a Display_Date compare equal. */
+  const numbers = (text: string): string[] => (text.match(/[0-9]+/g) ?? []).map((d) => String(Number(d)));
+
+  it("has old postings to check", () => {
+    expect(report.verdicts.filter((v) => v.signals.some((s) => s.id === "age" && s.points !== 0)).length).toBeGreaterThan(5);
+  });
+
+  it("states the days open in every nonzero age sentence, and only numbers from the evidence", () => {
+    for (const verdict of report.verdicts) {
+      const prose = describeVerdict(verdict).prose;
+      const nonzero = verdict.signals.filter((s) => s.points !== 0);
+      nonzero.forEach((signal, i) => {
+        const sentence = prose[1 + i] ?? "";
+        const evidenceNumbers = new Set(signal.evidence.flatMap((e) => numbers(e.text)));
+        const pointsNumbers = new Set(numbers(String(Math.abs(signal.points))));
+        for (const n of numbers(sentence)) {
+          expect(evidenceNumbers.has(n) || pointsNumbers.has(n), `${n} in "${sentence}"`).toBe(true);
+        }
+        if (signal.id === "age") {
+          const days = /open for ([0-9]+) days/.exec(signal.evidence[0]?.text ?? "")?.[1];
+          expect(days).toBeDefined();
+          expect(sentence).toContain(`open for ${days ?? ""} days (first published `);
+        }
+      });
+    }
   });
 });
