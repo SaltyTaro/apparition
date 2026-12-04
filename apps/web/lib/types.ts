@@ -67,6 +67,10 @@ export interface CardModel {
 export interface Whisper {
   text: string;
   sourceUrl?: string;
+  /** Visible citation text: the source's host (masked in Mask_Mode with the rest of the card). */
+  displayUrl?: string;
+  /** Tooltip text: the source's host and path; masked in Mask_Mode, unlike `sourceUrl`. */
+  titleText?: string;
   /** UTC epoch milliseconds. */
   retrievedAt?: number;
   signalId?: string;

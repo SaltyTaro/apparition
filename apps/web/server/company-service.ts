@@ -17,11 +17,12 @@ import { AdapterError, WEIGHTS, boardReport, fetchBoard } from "@apparition/core
 import type { Board, ExternalData, LayoffNotice, Posting, Provider } from "@apparition/core";
 import { parseCompanyParams } from "../lib/intake";
 import { BAD_REQUEST_MESSAGE } from "../lib/messages";
+import { seedNameKey, type SeedNames } from "../lib/seed-names";
 import type { CompanyResult, Result, UiError } from "../lib/types";
 import { matchLayoffs } from "../lib/warn";
 import { routeCaches } from "./caches";
 import { boardMeta } from "./check-service";
-import { loadWarnNotices } from "./data";
+import { loadSeedNames, loadWarnNotices } from "./data";
 import { mapAdapterError } from "./errors";
 import { withTrueRetrievalTime } from "./retrieval-time";
 import type { ServerDeps } from "./types";
@@ -40,6 +41,8 @@ export interface CompanyServiceOptions {
   cache?: CompanyCache;
   /** Defaults to `loadWarnNotices()` (census/data/warn_notices.json). */
   loadNotices?: () => Promise<readonly LayoffNotice[]>;
+  /** Defaults to `loadSeedNames()` (census/data/seeds.csv). */
+  loadSeedNames?: () => Promise<SeedNames>;
 }
 
 /** Statuses whose results may be stored in a Route_Cache (Requirement 22.8). */
@@ -137,5 +140,18 @@ async function runReport(
     postingsById[posting.id] = stripDescription(posting);
   }
 
-  return { ok: true, value: { board: boardMeta(board), report, postingsById, layoffs } };
+  // Display name: the board's own companyName, else the census seed list's name, else the token
+  // (the view model falls back to the token). Display only: scoring has already run.
+  const meta = boardMeta(board);
+  if (meta.companyName === undefined || meta.companyName.trim() === "") {
+    try {
+      const seeds = await (options.loadSeedNames ?? loadSeedNames)();
+      const name = seeds.get(seedNameKey(board.provider, board.board));
+      if (name !== undefined) meta.companyName = name;
+    } catch {
+      deps.log.warn("company: could not load census seed names");
+    }
+  }
+
+  return { ok: true, value: { board: meta, report, postingsById, layoffs } };
 }

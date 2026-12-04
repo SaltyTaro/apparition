@@ -199,7 +199,10 @@ describe("Property 11: Voice in UI-authored text", () => {
         const result: CompanyResult = { board: meta, report, postingsById, layoffs: external.layoffs ?? [] };
         const { view } = buildCompanyViewModel(result, { masked, registryOrder: [], log: () => {} });
 
-        for (const stat of view.stats) expectClean(`header stat ${stat.id}`, stat.text);
+        for (const stat of view.stats) {
+          expectClean(`header stat ${stat.id}`, stat.text);
+          expectClean(`header stat ${stat.id} label`, `${stat.figure} ${stat.label}`);
+        }
         if (view.layoffs !== undefined) {
           expectClean("layoff line", view.layoffs.text);
           for (const n of view.layoffs.notices) expectClean("layoff notice", n.text);

@@ -14,9 +14,9 @@ export function SiteFooter() {
         <p className="site-footer__coverage">{WEIGHTS.coverageStatement}</p>
         <div className="site-footer__notes">
           <p>
-            Every fact links to its source (the company&apos;s own job-board feed, the Internet
-            Archive or a state layoff notice) with the time we read it, in UTC. The score is
-            deterministic, so anyone can check it again.
+            Every fact links to its source (the company&apos;s own job-board feed or a state layoff
+            notice) with the time we read it, in UTC. The score is deterministic, so anyone can
+            check it again.
           </p>
           <p>
             We describe signals and evidence, never intent. Employers can{" "}

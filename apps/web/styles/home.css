@@ -495,15 +495,10 @@
   gap: var(--space-7);
 }
 
-@media (min-width: 64rem) {
-  .stat-panel[data-state="available"] {
-    grid-template-columns: minmax(0, 1fr) minmax(0, 1.1fr);
-    align-items: start;
-  }
-}
+/* The explainer runs full width (about 65ch); the statistics follow as a grid of cards. */
 
 .home-explainer {
-  max-width: var(--measure);
+  max-width: 65ch;
   color: var(--slate-text);
   line-height: var(--leading-relaxed);
 }
@@ -547,40 +542,48 @@
 
 .stat-panel__list {
   display: grid;
+  grid-template-columns: minmax(0, 1fr);
   gap: var(--space-4);
   margin: 0;
   padding: 0;
   list-style: none;
 }
 
+@media (min-width: 40rem) {
+  .stat-panel__list {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+}
+
+@media (min-width: 64rem) {
+  .stat-panel__list {
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+  }
+}
+
+/* One stat card: headline figure, text, definition, then the cited source at the bottom. */
 .stat-panel__entry {
-  display: grid;
-  grid-template-columns: minmax(6.5rem, auto) minmax(0, 1fr);
-  gap: var(--space-1) var(--space-5);
+  display: flex;
+  flex-direction: column;
+  gap: var(--space-2);
   padding: var(--space-5);
   border-radius: var(--radius-md);
   border: 1px solid var(--night-ink-line);
+  border-top: 2px solid rgba(244, 184, 96, 0.55);
   background-color: var(--night-ink-raised);
 }
 
 .stat-panel__entry > * {
   margin: 0;
-  grid-column: 2;
 }
 
 .stat-panel__headline {
-  grid-column: 1;
-  grid-row: 1 / span 3;
   font-family: var(--font-display);
   font-size: var(--text-xl);
   font-weight: var(--weight-display);
   font-variant-numeric: lining-nums;
   line-height: var(--leading-tight);
   color: var(--candle-amber);
-}
-
-.stat-panel__entry > .stat-panel__headline {
-  grid-column: 1;
 }
 
 .stat-panel__text {
@@ -594,10 +597,11 @@
 
 .stat-panel__source {
   display: flex;
-  flex-wrap: wrap;
-  gap: var(--space-1) var(--space-2);
-  align-items: baseline;
-  margin-top: var(--space-1);
+  flex-direction: column; /* publisher name, then the citation on its own line */
+  gap: var(--space-1);
+  align-items: flex-start;
+  margin-top: auto;
+  padding-top: var(--space-1);
   font-size: var(--text-sm);
 }
 
@@ -607,17 +611,6 @@
 
 .stat-panel__source-name::after {
   content: ":";
-}
-
-@media (max-width: 36rem) {
-  .stat-panel__entry {
-    grid-template-columns: minmax(0, 1fr);
-  }
-  .stat-panel__entry > *,
-  .stat-panel__entry > .stat-panel__headline {
-    grid-column: 1;
-    grid-row: auto;
-  }
 }
 
 /* ── Reduced motion: the fog holds still ──────────────────────────────────────────────────── */

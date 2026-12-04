@@ -328,7 +328,13 @@ function notListedView(meta: BoardMeta, registry: string[]): CheckErrorView {
   const mask = buildMask(collectMaskEntities({ boards: [meta] }), registry, { warn: () => {} });
   appendKeys(registry, mask.keys);
   let source = citeSource(meta.sourceUrl, meta.retrievedAt);
-  if (source !== undefined) source = { ...source, displayUrl: maskText(mask, source.displayUrl) };
+  if (source !== undefined) {
+    source = {
+      ...source,
+      displayUrl: maskText(mask, source.displayUrl),
+      ...(source.titleText !== undefined ? { titleText: maskText(mask, source.titleText) } : {}),
+    };
+  }
   return {
     kind: "posting-not-listed",
     message: uiErrorMessage("posting-not-listed"),
@@ -426,7 +432,6 @@ function checkSection(view: CheckViewModel): ReactElement {
     lead !== undefined ? h("p", { className: "check-prose__lead" }, lead) : null,
     rest.length > 0 ? h("p", { className: "check-prose__rest" }, rest.join(" ")) : null,
     h("a", { href: view.board.href }, view.board.label),
-    h("p", { className: "check-coverage" }, view.coverage),
     h(EvidenceList, { rows: view.evidence }),
     h(Timeline, { timeline: view.timeline }),
     h(WhatYouCanDo, { email: view.recruiterEmail, applyCopy: COPY.apply, watchCopy: COPY.watch }),

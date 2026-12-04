@@ -45,6 +45,11 @@
 
 .source-link__url {
   color: inherit;
+  white-space: nowrap; /* a host is short; keep it whole */
+}
+
+.source-link__when {
+  white-space: nowrap; /* the middle dot and the time stay on one line */
 }
 
 .source-link__sep,

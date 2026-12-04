@@ -18,6 +18,7 @@ import path from "node:path";
 import type { LayoffNotice } from "@apparition/core";
 import { isPlainBasename, parseCensusSummary, type CensusSummary } from "../lib/census-schema";
 import { DATA_UNAVAILABLE_MESSAGE } from "../lib/messages";
+import { parseSeedNames, type SeedNames } from "../lib/seed-names";
 import { parseStats, type StatsFile } from "../lib/stats-schema";
 import type { Result, UiError } from "../lib/types";
 import { toLayoffNotices } from "../lib/warn";
@@ -234,6 +235,25 @@ export function loadWarnNotices(deps: DataDeps = {}): Promise<LayoffNotice[]> {
       return read.kind === "ok" ? toLayoffNotices(read.value) : [];
     });
     warnByRoot.set(root, pending);
+  }
+  return pending;
+}
+
+const seedsByRoot = new Map<string, Promise<SeedNames>>();
+
+/**
+ * Company display names from census/data/seeds.csv (column `company`, keyed by provider + token),
+ * parsed once per process (per root). An empty map when the file is absent or unreadable.
+ */
+export function loadSeedNames(deps: DataDeps = {}): Promise<SeedNames> {
+  const root = deps.root ?? repoRoot();
+  let pending = seedsByRoot.get(root);
+  if (pending === undefined) {
+    const log = deps.log ?? defaultLog;
+    pending = readText(path.join(root, "census", "data", "seeds.csv"), log).then((text) =>
+      text === undefined ? new Map<string, string>() : parseSeedNames(text),
+    );
+    seedsByRoot.set(root, pending);
   }
   return pending;
 }

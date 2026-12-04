@@ -63,7 +63,7 @@ export function buildRecruiterEmail(
   if (hasOntarioPoints(verdict)) {
     paragraphs.push(
       "I didn't find a statement in the posting about whether it is for an existing vacancy. " +
-        "Since 1 January 2026, Ontario's Employment Standards Act asks employers with 25 or more " +
+        "Since 1 January 2026, Ontario's Employment Standards Act requires employers with 25 or more " +
         "employees to say this in publicly advertised job postings " +
         `(${ONTARIO_ESA_URL}). I may have missed it, so a short note would help me a lot.`,
     );

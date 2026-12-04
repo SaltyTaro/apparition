@@ -11,11 +11,18 @@
 //     </ol>
 //   </section>
 //
-// Rows come from `CheckViewModel.evidence` in Signal_Order, zero-point signals included. Items are
-// already filtered to Citable_Sources by the view model (omissions are logged there, server-side).
+// Rows come from `CheckViewModel.evidence` in Signal_Order. The list leads with what was found:
+// first the signals with nonzero points, then zero-point signals that still have evidence (for
+// example a capped rule), each in Signal_Order with its own row. All zero-point signals with no
+// evidence share one compact last row:
+//       <li class="evidence-row evidence-row--none" data-sign="zero">
+//         <p>No evidence found for these signals: <span>Recently refreshed</span> · …</p>
+//       </li>
+// Items are already filtered to Citable_Sources by the view model (omissions are logged there).
 // Source_Quotes appear only inside `<q>` (JetBrains Mono via `.source-quote`).
 // Server-compatible: no hooks, no "use client".
 
+import { NO_EVIDENCE_FOR_SIGNALS } from "../lib/messages";
 import type { EvidenceRowView } from "../lib/view-models";
 import { SourceLink } from "./SourceLink";
 
@@ -30,18 +37,30 @@ function sign(points: number): "positive" | "zero" | "negative" {
   return points > 0 ? "positive" : "negative";
 }
 
+/** The rows in display order, and the zero-point, no-evidence rows to group. */
+export function orderEvidenceRows(rows: readonly EvidenceRowView[]): {
+  shown: EvidenceRowView[];
+  grouped: EvidenceRowView[];
+} {
+  const found = rows.filter((r) => sign(r.points) !== "zero");
+  const zeroWithEvidence = rows.filter((r) => sign(r.points) === "zero" && r.items.length > 0);
+  const grouped = rows.filter((r) => sign(r.points) === "zero" && r.items.length === 0);
+  return { shown: [...found, ...zeroWithEvidence], grouped };
+}
+
 function pointsWord(points: number): string {
   return Math.abs(points) === 1 ? "point" : "points";
 }
 
 export function EvidenceList({ rows, title = "Evidence" }: EvidenceListProps) {
+  const { shown, grouped } = orderEvidenceRows(rows);
   return (
     <section className="check-section evidence" aria-labelledby="evidence-title">
       <h2 id="evidence-title" className="check-section__title">
         {title}
       </h2>
       <ol className="evidence-list">
-        {rows.map((row) => (
+        {shown.map((row) => (
           <li key={row.signalId} className="evidence-row" data-signal={row.signalId} data-sign={sign(row.points)}>
             <div className="evidence-row__head">
               <h3 className="evidence-row__label">{row.label}</h3>
@@ -71,6 +90,20 @@ export function EvidenceList({ rows, title = "Evidence" }: EvidenceListProps) {
             ) : null}
           </li>
         ))}
+        {grouped.length > 0 ? (
+          <li className="evidence-row evidence-row--none" data-sign="zero" data-signals={grouped.map((r) => r.signalId).join(" ")}>
+            <p className="evidence-row__none">
+              {NO_EVIDENCE_FOR_SIGNALS}{" "}
+              {grouped.map((row, i) => (
+                <span key={row.signalId}>
+                  {i > 0 ? <span aria-hidden="true"> · </span> : null}
+                  <span className="evidence-row__none-label">{row.label}</span>
+                  {i < grouped.length - 1 ? <span className="visually-hidden">,</span> : null}
+                </span>
+              ))}
+            </p>
+          </li>
+        ) : null}
       </ol>
     </section>
   );

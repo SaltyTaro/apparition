@@ -29,9 +29,10 @@ import { withMask } from "../../../../lib/mask";
 import { uiErrorMessage } from "../../../../lib/messages";
 import type { UiErrorKind } from "../../../../lib/types";
 import { buildCompanyViewModel, type CompanyViewModel } from "../../../../lib/view-models";
-import { maskRegistry } from "../../../../server/caches";
+import { exampleMaskRegistry } from "../../../../server/examples";
 import { companyReport } from "../../../../server/company-service";
 import { serverDeps } from "../../../../server/deps";
+import { OG_IMAGE } from "../../../../lib/site";
 
 type RouteParams = { provider: string; board: string };
 type SearchParams = Record<string, string | string[] | undefined>;
@@ -64,7 +65,7 @@ const loadCompany = cache(async (provider: string, board: string, masked: boolea
     // Fixed strings per kind, so an upstream body can never reach the page (Requirement 9.7).
     return { ok: false, kind: outcome.error.kind, message: uiErrorMessage(outcome.error.kind, known) };
   }
-  const registry = maskRegistry();
+  const registry = exampleMaskRegistry();
   const { view, newMaskKeys } = buildCompanyViewModel(outcome.value, {
     masked,
     registryOrder: registry.order(),
@@ -86,13 +87,13 @@ async function resolve(props: CompanyPageProps) {
 export async function generateMetadata(props: CompanyPageProps): Promise<Metadata> {
   const { loaded } = await resolve(props);
   if (!loaded.ok) {
-    return { title: "Company board", openGraph: { title: "Company board · Apparition", type: "website" } };
+    return { title: "Company board", openGraph: { title: "Company board · Apparition", type: "website", images: [OG_IMAGE] } };
   }
   const { meta } = loaded.view;
   return {
     title: { absolute: meta.title },
     description: meta.ogDescription,
-    openGraph: { title: meta.ogTitle, description: meta.ogDescription, type: meta.ogType },
+    openGraph: { title: meta.ogTitle, description: meta.ogDescription, type: meta.ogType, images: [OG_IMAGE] },
   };
 }
 

@@ -191,7 +191,9 @@ export function GhostCard({
           {cited ? (
             <>
               {" "}
-              <SourceLink url={whisper.sourceUrl} at={whisper.retrievedAt} />
+              <SourceLink url={whisper.sourceUrl} at={whisper.retrievedAt} displayUrl={whisper.displayUrl}
+                title={whisper.titleText}
+              />
             </>
           ) : null}
         </p>

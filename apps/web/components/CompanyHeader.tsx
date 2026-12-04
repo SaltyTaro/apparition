@@ -31,7 +31,8 @@ export function CompanyHeader({ view }: CompanyHeaderProps) {
         <ul className="board-stats" aria-label="Board statistics">
           {view.stats.map((stat) => (
             <li key={stat.id} className="board-stat" data-stat={stat.id} data-known={stat.value !== undefined}>
-              <span className="board-stat__text">{stat.text}</span>
+              <span className="board-stat__figure">{stat.figure}</span>
+              <span className="board-stat__label">{stat.label}</span>
               <SourceLink source={stat.source} className="board-stat__source" />
             </li>
           ))}

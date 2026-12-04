@@ -1,6 +1,6 @@
 // The Home_Page statistics panel (Requirements 2.3, 2.4, 2.5).
 //
-// `available`: the "what a ghost job is" copy beside a cited list. Each Stats_File entry shows its
+// `available`: the "what a ghost job is" copy at full width, then a grid of cited cards. Each Stats_File entry shows its
 // headline, text and definition, then the publisher's name and a SourceLink to its `url` at the
 // entry's retrieval time (`statRetrievedAt`: the entry's `retrievedAt`, else the file `checkedAt`).
 // `copy-only` (stats.json missing, invalid or without a parseable `checkedAt`): the copy alone,

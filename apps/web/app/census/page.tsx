@@ -15,9 +15,10 @@ import { CensusView } from "../../components/census/CensusView";
 import { MaskProvider } from "../../components/MaskProvider";
 import { parseMask } from "../../lib/intake";
 import { buildCensusViewModel, type CensusViewModel } from "../../lib/view-models";
-import { maskRegistry } from "../../server/caches";
+import { exampleMaskRegistry } from "../../server/examples";
 import { loadCensusSummary, loadContent } from "../../server/data";
 import { serverDeps } from "../../server/deps";
+import { OG_IMAGE } from "../../lib/site";
 
 type SearchParams = Record<string, string | string[] | undefined>;
 
@@ -29,7 +30,7 @@ interface CensusPageProps {
 const loadCensus = cache(async (masked: boolean): Promise<CensusViewModel> => {
   const deps = serverDeps();
   const summary = await loadCensusSummary();
-  const registry = maskRegistry();
+  const registry = exampleMaskRegistry();
   const { view, newMaskKeys } = buildCensusViewModel(summary, {
     masked,
     registryOrder: registry.order(),
@@ -45,7 +46,7 @@ export async function generateMetadata(props: CensusPageProps): Promise<Metadata
   return {
     title: { absolute: meta.title },
     description: meta.ogDescription,
-    openGraph: { title: meta.ogTitle, description: meta.ogDescription, type: meta.ogType },
+    openGraph: { title: meta.ogTitle, description: meta.ogDescription, type: meta.ogType, images: [OG_IMAGE] },
   };
 }
 

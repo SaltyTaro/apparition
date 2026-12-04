@@ -15,11 +15,12 @@
 // The visible text is never derived from the URL here: in Mask_Mode the URL holds the real board
 // token, so without a (masked) `displayUrl` the link reads "source" instead.
 //
-// Accessible name, from the content: "Source: <displayUrl>, retrieved <time>".
+// Visible: "<host> · 4 Dec 2026, 17:31 UTC"; the dot and the time never wrap apart. The full URL
+// stays in `href`; `title` shows host and path. Accessible name: "Source: <host> retrieved <time>".
 // Styles: `.source-link*` in styles/components.css (imported by the root layout, task 8.6).
 // Server-compatible: no hooks, no "use client".
 
-import { formatUtc, isCitable, toUtcIso } from "../lib/citations";
+import { displayPath, formatUtc, isCitable, toUtcIso } from "../lib/citations";
 import type { CitedSource } from "../lib/view-models";
 
 export interface SourceLinkProps {
@@ -31,6 +32,11 @@ export interface SourceLinkProps {
   source?: CitedSource | undefined;
   /** Visible link text (already masked in Mask_Mode). Overrides `source.displayUrl`. */
   displayUrl?: string | undefined;
+  /**
+   * Tooltip text (already masked in Mask_Mode). Overrides `source.titleText`. Without either, a
+   * `source` citation gets no tooltip and a `url` citation shows its URL.
+   */
+  title?: string | undefined;
   /** Extra class names for layout by the caller. */
   className?: string | undefined;
 }
@@ -40,6 +46,7 @@ interface ResolvedCitation {
   iso: string;
   text: string;
   label: string | undefined;
+  title: string | undefined;
 }
 
 function nonEmpty(value: string | undefined): string | undefined {
@@ -67,6 +74,7 @@ export function resolveCitation(props: SourceLinkProps): ResolvedCitation | unde
     iso: givenIso !== undefined && givenIso.endsWith("Z") ? givenIso : computedIso,
     text: givenText !== undefined && givenText.endsWith("UTC") ? givenText : computedText,
     label: nonEmpty(props.displayUrl) ?? nonEmpty(props.source?.displayUrl),
+    title: nonEmpty(props.title) ?? (props.source ? nonEmpty(props.source.titleText) : displayPath(sourceUrl)),
   };
 }
 
@@ -77,13 +85,18 @@ export function SourceLink(props: SourceLinkProps) {
   const className = props.className ? `source-link ${props.className}` : "source-link";
 
   return (
-    <a className={className} href={citation.href} rel="noopener noreferrer">
+    <a className={className} href={citation.href} title={citation.title} rel="noopener noreferrer">
       <span className="visually-hidden">Source: </span>
-      <span className="source-link__url">{citation.label ?? "source"}</span>
-      <span className="source-link__sep">, retrieved </span>
-      <time className="source-link__time" dateTime={citation.iso}>
-        {citation.text}
-      </time>
+      <span className="source-link__url">{citation.label ?? "source"}</span>{" "}
+      <span className="source-link__when">
+        <span className="source-link__sep" aria-hidden="true">
+          ·{" "}
+        </span>
+        <span className="visually-hidden">retrieved </span>
+        <time className="source-link__time" dateTime={citation.iso}>
+          {citation.text}
+        </time>
+      </span>
     </a>
   );
 }

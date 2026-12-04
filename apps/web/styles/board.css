@@ -72,35 +72,76 @@
 
 .board-stats {
   display: grid;
-  grid-template-columns: repeat(auto-fit, minmax(min(100%, 13.5rem), 1fr));
-  gap: var(--space-3);
+  /* 14rem holds a citation's "· 4 Dec 2026, 17:31 UTC" on one line. */
+  grid-template-columns: repeat(auto-fit, minmax(min(100%, 14rem), 1fr));
+  gap: var(--space-2);
   padding: 0;
   list-style: none;
 }
 
+/* A compact tile: big figure, short label, short citation (host · time). */
 .board-stat {
   display: grid;
+  grid-template-rows: auto 1fr auto;
   align-content: start;
-  gap: var(--space-2);
-  padding: var(--space-3) var(--space-4);
+  gap: var(--space-1);
+  padding: var(--space-3);
   background-color: var(--night-ink);
   border: var(--border-hairline);
-  border-inline-start: 2px solid var(--ectoplasm);
+  border-top: 2px solid var(--ectoplasm);
   border-radius: var(--radius-md);
+  min-width: 0;
 }
 .board-stat[data-known="false"] {
-  border-inline-start-color: var(--night-ink-line);
+  border-top-color: var(--night-ink-line);
 }
 
-.board-stat__text {
-  font-family: var(--font-mono);
-  font-size: var(--text-base);
-  letter-spacing: var(--tracking-mono);
+.board-stat__figure {
+  font-family: var(--font-display);
+  font-size: var(--text-xl);
+  font-weight: var(--weight-display);
+  font-variation-settings: var(--fraunces-soft);
+  line-height: var(--leading-tight);
   color: var(--title-text);
+}
+
+.board-stat__label {
+  font-size: var(--text-sm);
+  line-height: var(--leading-snug);
+  color: var(--slate-text);
 }
 
 .board-stat__source {
   font-size: var(--text-sm);
+}
+
+/* Wide screens: all five tiles in one row. */
+@media (min-width: 72rem) {
+  .board-stats {
+    grid-template-columns: repeat(auto-fit, minmax(12.5rem, 1fr));
+  }
+  .board-stat {
+    padding-inline: var(--space-2);
+  }
+}
+
+/* Phones: one compact row per stat (figure left, label and citation right). Two columns would
+   be too narrow to keep each citation's time on one line. */
+@media (max-width: 30rem) {
+  .board-stats {
+    grid-template-columns: minmax(0, 1fr);
+  }
+  .board-stat {
+    grid-template-columns: 4.5rem minmax(0, 1fr);
+    grid-template-rows: auto auto;
+    column-gap: var(--space-3);
+    row-gap: 0;
+    padding: var(--space-2) var(--space-3);
+  }
+  .board-stat__figure {
+    grid-row: 1 / span 2;
+    align-self: center;
+  }
 }
 
 .board-layoffs {
