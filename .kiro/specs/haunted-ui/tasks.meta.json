@@ -1,0 +1,563 @@
+{
+  "pbtResults": {},
+  "executionHistory": {
+    "1.1 Create the `apps/web` package skeleton": [
+      {
+        "executionId": "4271f334-1a6f-44d3-9d04-570d942f63f4",
+        "chatSessionId": "sess_ea52b600-66c3-4e72-8561-e1591cbd9765",
+        "timestamp": 1796350050324
+      },
+      {
+        "executionId": "4271f334-1a6f-44d3-9d04-570d942f63f4",
+        "chatSessionId": "sess_ea52b600-66c3-4e72-8561-e1591cbd9765",
+        "timestamp": 1796350087956
+      }
+    ],
+    "1.2 Apply the purity lint rule to `apps/web/lib/**` (**ROOT FILE**: `eslint.config.js`)": [
+      {
+        "executionId": "4271f334-1a6f-44d3-9d04-570d942f63f4",
+        "chatSessionId": "sess_ea52b600-66c3-4e72-8561-e1591cbd9765",
+        "timestamp": 1796350050329
+      }
+    ],
+    "1.3 Check that the root `npm run test:props` runs the Web_App property tests (**ROOT FILE**: `package.json`, only if needed)": [
+      {
+        "executionId": "4271f334-1a6f-44d3-9d04-570d942f63f4",
+        "chatSessionId": "sess_ea52b600-66c3-4e72-8561-e1591cbd9765",
+        "timestamp": 1796350050331
+      }
+    ],
+    "2.1 Implement the LRU cache in `apps/web/lib/lru.ts`": [
+      {
+        "executionId": "4271f334-1a6f-44d3-9d04-570d942f63f4",
+        "chatSessionId": "sess_ea52b600-66c3-4e72-8561-e1591cbd9765",
+        "timestamp": 1796350050334
+      }
+    ],
+    "2.3 Implement the lantern falloff in `apps/web/lib/lantern.ts`": [
+      {
+        "executionId": "4271f334-1a6f-44d3-9d04-570d942f63f4",
+        "chatSessionId": "sess_ea52b600-66c3-4e72-8561-e1591cbd9765",
+        "timestamp": 1796350050337
+      }
+    ],
+    "2.5 Implement the ghost intensity mapping in `apps/web/lib/ghost-style.ts`": [
+      {
+        "executionId": "4271f334-1a6f-44d3-9d04-570d942f63f4",
+        "chatSessionId": "sess_ea52b600-66c3-4e72-8561-e1591cbd9765",
+        "timestamp": 1796350050339
+      }
+    ],
+    "2.9 Implement the palette, the contrast helpers and the design tokens": [
+      {
+        "executionId": "4271f334-1a6f-44d3-9d04-570d942f63f4",
+        "chatSessionId": "sess_ea52b600-66c3-4e72-8561-e1591cbd9765",
+        "timestamp": 1796350050342
+      }
+    ],
+    "2.11 Implement the voice check in `apps/web/lib/voice.ts`": [
+      {
+        "executionId": "4271f334-1a6f-44d3-9d04-570d942f63f4",
+        "chatSessionId": "sess_ea52b600-66c3-4e72-8561-e1591cbd9765",
+        "timestamp": 1796350050344
+      }
+    ],
+    "3. Checkpoint: core-engine public API is available (external dependency)": [
+      {
+        "executionId": "4271f334-1a6f-44d3-9d04-570d942f63f4",
+        "chatSessionId": "sess_ea52b600-66c3-4e72-8561-e1591cbd9765",
+        "timestamp": 1796350050347
+      }
+    ],
+    "4.1 Define the shared UI types and band labels": [
+      {
+        "executionId": "4271f334-1a6f-44d3-9d04-570d942f63f4",
+        "chatSessionId": "sess_ea52b600-66c3-4e72-8561-e1591cbd9765",
+        "timestamp": 1796350050350
+      }
+    ],
+    "4.2 Implement the citation helpers in `apps/web/lib/citations.ts`": [
+      {
+        "executionId": "4271f334-1a6f-44d3-9d04-570d942f63f4",
+        "chatSessionId": "sess_ea52b600-66c3-4e72-8561-e1591cbd9765",
+        "timestamp": 1796350050353
+      }
+    ],
+    "4.3 Implement intake classification in `apps/web/lib/intake.ts`": [
+      {
+        "executionId": "4271f334-1a6f-44d3-9d04-570d942f63f4",
+        "chatSessionId": "sess_ea52b600-66c3-4e72-8561-e1591cbd9765",
+        "timestamp": 1796350050355
+      }
+    ],
+    "4.5 Implement the recruiter email in `apps/web/lib/recruiter-email.ts`": [
+      {
+        "executionId": "4271f334-1a6f-44d3-9d04-570d942f63f4",
+        "chatSessionId": "sess_ea52b600-66c3-4e72-8561-e1591cbd9765",
+        "timestamp": 1796350050358
+      }
+    ],
+    "4.7 Implement masking in `apps/web/lib/mask.ts`": [
+      {
+        "executionId": "4271f334-1a6f-44d3-9d04-570d942f63f4",
+        "chatSessionId": "sess_ea52b600-66c3-4e72-8561-e1591cbd9765",
+        "timestamp": 1796350050360
+      }
+    ],
+    "4.9 Implement layoff notices and matching in `apps/web/lib/warn.ts`": [
+      {
+        "executionId": "4271f334-1a6f-44d3-9d04-570d942f63f4",
+        "chatSessionId": "sess_ea52b600-66c3-4e72-8561-e1591cbd9765",
+        "timestamp": 1796350050362
+      }
+    ],
+    "4.11 Implement the stats and census schemas": [
+      {
+        "executionId": "4271f334-1a6f-44d3-9d04-570d942f63f4",
+        "chatSessionId": "sess_ea52b600-66c3-4e72-8561-e1591cbd9765",
+        "timestamp": 1796350050365
+      }
+    ],
+    "4.13 Implement the signal catalogue in `apps/web/lib/signal-catalogue.ts`": [
+      {
+        "executionId": "4271f334-1a6f-44d3-9d04-570d942f63f4",
+        "chatSessionId": "sess_ea52b600-66c3-4e72-8561-e1591cbd9765",
+        "timestamp": 1796350050368
+      }
+    ],
+    "4.15 Implement the whisper in `apps/web/lib/whisper.ts`": [
+      {
+        "executionId": "4271f334-1a6f-44d3-9d04-570d942f63f4",
+        "chatSessionId": "sess_ea52b600-66c3-4e72-8561-e1591cbd9765",
+        "timestamp": 1796350050370
+      }
+    ],
+    "4.16 Implement the timeline in `apps/web/lib/timeline.ts`": [
+      {
+        "executionId": "4271f334-1a6f-44d3-9d04-570d942f63f4",
+        "chatSessionId": "sess_ea52b600-66c3-4e72-8561-e1591cbd9765",
+        "timestamp": 1796350050373
+      }
+    ],
+    "4.17 Implement the board view in `apps/web/lib/board-view.ts`": [
+      {
+        "executionId": "4271f334-1a6f-44d3-9d04-570d942f63f4",
+        "chatSessionId": "sess_ea52b600-66c3-4e72-8561-e1591cbd9765",
+        "timestamp": 1796350050375
+      }
+    ],
+    "4.19 Write the short UI messages in `apps/web/lib/messages.ts`": [
+      {
+        "executionId": "4271f334-1a6f-44d3-9d04-570d942f63f4",
+        "chatSessionId": "sess_ea52b600-66c3-4e72-8561-e1591cbd9765",
+        "timestamp": 1796350050379
+      }
+    ],
+    "4.20 Create shared fast-check generators in `apps/web/test/arbitraries.ts`": [
+      {
+        "executionId": "4271f334-1a6f-44d3-9d04-570d942f63f4",
+        "chatSessionId": "sess_ea52b600-66c3-4e72-8561-e1591cbd9765",
+        "timestamp": 1796350050381
+      }
+    ],
+    "4.21 Implement the view-model builders in `apps/web/lib/view-models.ts`": [
+      {
+        "executionId": "4271f334-1a6f-44d3-9d04-570d942f63f4",
+        "chatSessionId": "sess_ea52b600-66c3-4e72-8561-e1591cbd9765",
+        "timestamp": 1796350050384
+      }
+    ],
+    "5.1 Implement the fetch stack in `apps/web/server/fetch-stack.ts`": [
+      {
+        "executionId": "4271f334-1a6f-44d3-9d04-570d942f63f4",
+        "chatSessionId": "sess_ea52b600-66c3-4e72-8561-e1591cbd9765",
+        "timestamp": 1796350050386
+      }
+    ],
+    "5.3 Implement server deps and fixture mode": [
+      {
+        "executionId": "4271f334-1a6f-44d3-9d04-570d942f63f4",
+        "chatSessionId": "sess_ea52b600-66c3-4e72-8561-e1591cbd9765",
+        "timestamp": 1796350050389
+      }
+    ],
+    "5.4 Implement the route caches and registries in `apps/web/server/caches.ts`": [
+      {
+        "executionId": "4271f334-1a6f-44d3-9d04-570d942f63f4",
+        "chatSessionId": "sess_ea52b600-66c3-4e72-8561-e1591cbd9765",
+        "timestamp": 1796350050391
+      }
+    ],
+    "5.5 Implement the data loaders in `apps/web/server/data.ts`": [
+      {
+        "executionId": "4271f334-1a6f-44d3-9d04-570d942f63f4",
+        "chatSessionId": "sess_ea52b600-66c3-4e72-8561-e1591cbd9765",
+        "timestamp": 1796350050394
+      }
+    ],
+    "5.6 Map adapter errors to UI errors in `apps/web/server/errors.ts`": [
+      {
+        "executionId": "4271f334-1a6f-44d3-9d04-570d942f63f4",
+        "chatSessionId": "sess_ea52b600-66c3-4e72-8561-e1591cbd9765",
+        "timestamp": 1796350050397
+      }
+    ],
+    "5.7 Implement the check service in `apps/web/server/check-service.ts`": [
+      {
+        "executionId": "4271f334-1a6f-44d3-9d04-570d942f63f4",
+        "chatSessionId": "sess_ea52b600-66c3-4e72-8561-e1591cbd9765",
+        "timestamp": 1796350050399
+      }
+    ],
+    "5.8 Implement the company service in `apps/web/server/company-service.ts`": [
+      {
+        "executionId": "4271f334-1a6f-44d3-9d04-570d942f63f4",
+        "chatSessionId": "sess_ea52b600-66c3-4e72-8561-e1591cbd9765",
+        "timestamp": 1796350050402
+      }
+    ],
+    "5.9 Implement the resolve service in `apps/web/server/resolve-service.ts`": [
+      {
+        "executionId": "4271f334-1a6f-44d3-9d04-570d942f63f4",
+        "chatSessionId": "sess_ea52b600-66c3-4e72-8561-e1591cbd9765",
+        "timestamp": 1796350050404
+      }
+    ],
+    "6. Checkpoint: pure logic and services": [
+      {
+        "executionId": "4271f334-1a6f-44d3-9d04-570d942f63f4",
+        "chatSessionId": "sess_ea52b600-66c3-4e72-8561-e1591cbd9765",
+        "timestamp": 1796350050408
+      }
+    ],
+    "7.1 Implement the response helpers in `apps/web/server/http.ts`": [
+      {
+        "executionId": "4271f334-1a6f-44d3-9d04-570d942f63f4",
+        "chatSessionId": "sess_ea52b600-66c3-4e72-8561-e1591cbd9765",
+        "timestamp": 1796350050410
+      }
+    ],
+    "7.2 Implement `GET /api/check` in `apps/web/app/api/check/route.ts`": [
+      {
+        "executionId": "4271f334-1a6f-44d3-9d04-570d942f63f4",
+        "chatSessionId": "sess_ea52b600-66c3-4e72-8561-e1591cbd9765",
+        "timestamp": 1796350050413
+      }
+    ],
+    "7.3 Implement `GET /api/company` in `apps/web/app/api/company/route.ts`": [
+      {
+        "executionId": "4271f334-1a6f-44d3-9d04-570d942f63f4",
+        "chatSessionId": "sess_ea52b600-66c3-4e72-8561-e1591cbd9765",
+        "timestamp": 1796350050416
+      }
+    ],
+    "7.4 Implement `GET /api/resolve` in `apps/web/app/api/resolve/route.ts`": [
+      {
+        "executionId": "4271f334-1a6f-44d3-9d04-570d942f63f4",
+        "chatSessionId": "sess_ea52b600-66c3-4e72-8561-e1591cbd9765",
+        "timestamp": 1796350050419
+      }
+    ],
+    "7.5 Implement `GET /api/census` in `apps/web/app/api/census/route.ts`": [
+      {
+        "executionId": "4271f334-1a6f-44d3-9d04-570d942f63f4",
+        "chatSessionId": "sess_ea52b600-66c3-4e72-8561-e1591cbd9765",
+        "timestamp": 1796350050422
+      }
+    ],
+    "8.1 Write the art-layer styles in `apps/web/styles/ghost.css`": [
+      {
+        "executionId": "4271f334-1a6f-44d3-9d04-570d942f63f4",
+        "chatSessionId": "sess_ea52b600-66c3-4e72-8561-e1591cbd9765",
+        "timestamp": 1796350050425
+      }
+    ],
+    "8.2 Implement `components/SourceLink.tsx`": [
+      {
+        "executionId": "4271f334-1a6f-44d3-9d04-570d942f63f4",
+        "chatSessionId": "sess_ea52b600-66c3-4e72-8561-e1591cbd9765",
+        "timestamp": 1796350050427
+      }
+    ],
+    "8.3 Implement `components/GhostCard.tsx`": [
+      {
+        "executionId": "4271f334-1a6f-44d3-9d04-570d942f63f4",
+        "chatSessionId": "sess_ea52b600-66c3-4e72-8561-e1591cbd9765",
+        "timestamp": 1796350050430
+      }
+    ],
+    "8.5 Implement `components/VerdictAnnouncer.tsx`": [
+      {
+        "executionId": "4271f334-1a6f-44d3-9d04-570d942f63f4",
+        "chatSessionId": "sess_ea52b600-66c3-4e72-8561-e1591cbd9765",
+        "timestamp": 1796350050433
+      }
+    ],
+    "8.6 Implement the root layout in `apps/web/app/layout.tsx`": [
+      {
+        "executionId": "4271f334-1a6f-44d3-9d04-570d942f63f4",
+        "chatSessionId": "sess_ea52b600-66c3-4e72-8561-e1591cbd9765",
+        "timestamp": 1796350050435
+      }
+    ],
+    "8.7 Implement security headers in `apps/web/middleware.ts`": [
+      {
+        "executionId": "4271f334-1a6f-44d3-9d04-570d942f63f4",
+        "chatSessionId": "sess_ea52b600-66c3-4e72-8561-e1591cbd9765",
+        "timestamp": 1796350050438
+      }
+    ],
+    "8.8 Implement `apps/web/app/error.tsx` and `apps/web/app/not-found.tsx`": [
+      {
+        "executionId": "4271f334-1a6f-44d3-9d04-570d942f63f4",
+        "chatSessionId": "sess_ea52b600-66c3-4e72-8561-e1591cbd9765",
+        "timestamp": 1796350050443
+      }
+    ],
+    "8.9 Write the long UI copy in `content/ui/*.md`": [
+      {
+        "executionId": "4271f334-1a6f-44d3-9d04-570d942f63f4",
+        "chatSessionId": "sess_ea52b600-66c3-4e72-8561-e1591cbd9765",
+        "timestamp": 1796350050446
+      }
+    ],
+    "9.1 Implement the Home_Page in `apps/web/app/page.tsx`": [
+      {
+        "executionId": "4271f334-1a6f-44d3-9d04-570d942f63f4",
+        "chatSessionId": "sess_ea52b600-66c3-4e72-8561-e1591cbd9765",
+        "timestamp": 1796350050449
+      }
+    ],
+    "9.2 Implement the Check_Page in `apps/web/app/check/page.tsx`": [
+      {
+        "executionId": "4271f334-1a6f-44d3-9d04-570d942f63f4",
+        "chatSessionId": "sess_ea52b600-66c3-4e72-8561-e1591cbd9765",
+        "timestamp": 1796350050452
+      }
+    ],
+    "9.3 Implement the Company_Page in `apps/web/app/company/[provider]/[board]/page.tsx`": [
+      {
+        "executionId": "4271f334-1a6f-44d3-9d04-570d942f63f4",
+        "chatSessionId": "sess_ea52b600-66c3-4e72-8561-e1591cbd9765",
+        "timestamp": 1796350050454
+      }
+    ],
+    "9.5 Implement the Census_Page in `apps/web/app/census/page.tsx`": [
+      {
+        "executionId": "4271f334-1a6f-44d3-9d04-570d942f63f4",
+        "chatSessionId": "sess_ea52b600-66c3-4e72-8561-e1591cbd9765",
+        "timestamp": 1796350050457
+      }
+    ],
+    "9.6 Implement the About_Page in `apps/web/app/about/page.tsx`": [
+      {
+        "executionId": "4271f334-1a6f-44d3-9d04-570d942f63f4",
+        "chatSessionId": "sess_ea52b600-66c3-4e72-8561-e1591cbd9765",
+        "timestamp": 1796350050460
+      }
+    ],
+    "10. Checkpoint: pages and components": [
+      {
+        "executionId": "4271f334-1a6f-44d3-9d04-570d942f63f4",
+        "chatSessionId": "sess_ea52b600-66c3-4e72-8561-e1591cbd9765",
+        "timestamp": 1796350050462
+      }
+    ],
+    "11.1 Configure Playwright in `apps/web/playwright.config.ts`": [
+      {
+        "executionId": "4271f334-1a6f-44d3-9d04-570d942f63f4",
+        "chatSessionId": "sess_ea52b600-66c3-4e72-8561-e1591cbd9765",
+        "timestamp": 1796350050465
+      }
+    ],
+    "12. Final checkpoint": [
+      {
+        "executionId": "4271f334-1a6f-44d3-9d04-570d942f63f4",
+        "chatSessionId": "sess_ea52b600-66c3-4e72-8561-e1591cbd9765",
+        "timestamp": 1796350050468
+      }
+    ],
+    "2.2 Write property test for LRU bounds and freshness": [
+      {
+        "executionId": "4271f334-1a6f-44d3-9d04-570d942f63f4",
+        "chatSessionId": "sess_ea52b600-66c3-4e72-8561-e1591cbd9765",
+        "timestamp": 1796350061206
+      }
+    ],
+    "2.4 Write property test for lantern falloff": [
+      {
+        "executionId": "4271f334-1a6f-44d3-9d04-570d942f63f4",
+        "chatSessionId": "sess_ea52b600-66c3-4e72-8561-e1591cbd9765",
+        "timestamp": 1796350062200
+      }
+    ],
+    "2.6 Write unit tests for the ghost anchors": [
+      {
+        "executionId": "4271f334-1a6f-44d3-9d04-570d942f63f4",
+        "chatSessionId": "sess_ea52b600-66c3-4e72-8561-e1591cbd9765",
+        "timestamp": 1796350062698
+      }
+    ],
+    "2.7 Write property test for intensity monotonicity": [
+      {
+        "executionId": "4271f334-1a6f-44d3-9d04-570d942f63f4",
+        "chatSessionId": "sess_ea52b600-66c3-4e72-8561-e1591cbd9765",
+        "timestamp": 1796350063691
+      }
+    ],
+    "2.8 Write property test for motion safety": [
+      {
+        "executionId": "4271f334-1a6f-44d3-9d04-570d942f63f4",
+        "chatSessionId": "sess_ea52b600-66c3-4e72-8561-e1591cbd9765",
+        "timestamp": 1796350064207
+      }
+    ],
+    "2.10 Write property test for the contrast floor": [
+      {
+        "executionId": "4271f334-1a6f-44d3-9d04-570d942f63f4",
+        "chatSessionId": "sess_ea52b600-66c3-4e72-8561-e1591cbd9765",
+        "timestamp": 1796350065700
+      }
+    ],
+    "2.12 Write unit tests for the voice check": [
+      {
+        "executionId": "4271f334-1a6f-44d3-9d04-570d942f63f4",
+        "chatSessionId": "sess_ea52b600-66c3-4e72-8561-e1591cbd9765",
+        "timestamp": 1796350066180
+      }
+    ],
+    "4.4 Write unit tests for intake classification": [
+      {
+        "executionId": "4271f334-1a6f-44d3-9d04-570d942f63f4",
+        "chatSessionId": "sess_ea52b600-66c3-4e72-8561-e1591cbd9765",
+        "timestamp": 1796350067171
+      }
+    ],
+    "4.6 Write unit tests for the recruiter email": [
+      {
+        "executionId": "4271f334-1a6f-44d3-9d04-570d942f63f4",
+        "chatSessionId": "sess_ea52b600-66c3-4e72-8561-e1591cbd9765",
+        "timestamp": 1796350068287
+      }
+    ],
+    "4.8 Write unit tests for masking": [
+      {
+        "executionId": "4271f334-1a6f-44d3-9d04-570d942f63f4",
+        "chatSessionId": "sess_ea52b600-66c3-4e72-8561-e1591cbd9765",
+        "timestamp": 1796350068715
+      }
+    ],
+    "4.10 Write unit tests for layoff matching": [
+      {
+        "executionId": "4271f334-1a6f-44d3-9d04-570d942f63f4",
+        "chatSessionId": "sess_ea52b600-66c3-4e72-8561-e1591cbd9765",
+        "timestamp": 1796350069655
+      }
+    ],
+    "4.12 Write unit tests for the schemas": [
+      {
+        "executionId": "4271f334-1a6f-44d3-9d04-570d942f63f4",
+        "chatSessionId": "sess_ea52b600-66c3-4e72-8561-e1591cbd9765",
+        "timestamp": 1796350070156
+      }
+    ],
+    "4.14 Write unit tests for the signal catalogue": [
+      {
+        "executionId": "4271f334-1a6f-44d3-9d04-570d942f63f4",
+        "chatSessionId": "sess_ea52b600-66c3-4e72-8561-e1591cbd9765",
+        "timestamp": 1796350071646
+      }
+    ],
+    "4.18 Write property test for board view partition": [
+      {
+        "executionId": "4271f334-1a6f-44d3-9d04-570d942f63f4",
+        "chatSessionId": "sess_ea52b600-66c3-4e72-8561-e1591cbd9765",
+        "timestamp": 1796350072154
+      }
+    ],
+    "4.22 Write property test for every rendered claim being cited": [
+      {
+        "executionId": "4271f334-1a6f-44d3-9d04-570d942f63f4",
+        "chatSessionId": "sess_ea52b600-66c3-4e72-8561-e1591cbd9765",
+        "timestamp": 1796350073161
+      }
+    ],
+    "4.23 Write property test for voice in UI-authored text": [
+      {
+        "executionId": "4271f334-1a6f-44d3-9d04-570d942f63f4",
+        "chatSessionId": "sess_ea52b600-66c3-4e72-8561-e1591cbd9765",
+        "timestamp": 1796350074135
+      }
+    ],
+    "5.2 Write unit tests for the fetch stack": [
+      {
+        "executionId": "4271f334-1a6f-44d3-9d04-570d942f63f4",
+        "chatSessionId": "sess_ea52b600-66c3-4e72-8561-e1591cbd9765",
+        "timestamp": 1796350075166
+      }
+    ],
+    "5.10 Write unit tests for the services": [
+      {
+        "executionId": "4271f334-1a6f-44d3-9d04-570d942f63f4",
+        "chatSessionId": "sess_ea52b600-66c3-4e72-8561-e1591cbd9765",
+        "timestamp": 1796350076110
+      }
+    ],
+    "7.6 Write route-handler tests": [
+      {
+        "executionId": "4271f334-1a6f-44d3-9d04-570d942f63f4",
+        "chatSessionId": "sess_ea52b600-66c3-4e72-8561-e1591cbd9765",
+        "timestamp": 1796350076601
+      }
+    ],
+    "7.7 Write property test for the host allowlist at the API boundary": [
+      {
+        "executionId": "4271f334-1a6f-44d3-9d04-570d942f63f4",
+        "chatSessionId": "sess_ea52b600-66c3-4e72-8561-e1591cbd9765",
+        "timestamp": 1796350078095
+      }
+    ],
+    "8.4 Write component tests for GhostCard": [
+      {
+        "executionId": "4271f334-1a6f-44d3-9d04-570d942f63f4",
+        "chatSessionId": "sess_ea52b600-66c3-4e72-8561-e1591cbd9765",
+        "timestamp": 1796350078589
+      }
+    ],
+    "8.10 Write property test for labels": [
+      {
+        "executionId": "4271f334-1a6f-44d3-9d04-570d942f63f4",
+        "chatSessionId": "sess_ea52b600-66c3-4e72-8561-e1591cbd9765",
+        "timestamp": 1796350079577
+      }
+    ],
+    "9.4 Write component tests for BoardGrid": [
+      {
+        "executionId": "4271f334-1a6f-44d3-9d04-570d942f63f4",
+        "chatSessionId": "sess_ea52b600-66c3-4e72-8561-e1591cbd9765",
+        "timestamp": 1796350080119
+      }
+    ],
+    "9.7 Write component tests for the home, check and census pages": [
+      {
+        "executionId": "4271f334-1a6f-44d3-9d04-570d942f63f4",
+        "chatSessionId": "sess_ea52b600-66c3-4e72-8561-e1591cbd9765",
+        "timestamp": 1796350081594
+      }
+    ],
+    "9.8 Write property test for masking": [
+      {
+        "executionId": "4271f334-1a6f-44d3-9d04-570d942f63f4",
+        "chatSessionId": "sess_ea52b600-66c3-4e72-8561-e1591cbd9765",
+        "timestamp": 1796350082410
+      }
+    ],
+    "11.2 Write the Playwright smoke test in `apps/web/e2e/smoke.spec.ts`": [
+      {
+        "executionId": "4271f334-1a6f-44d3-9d04-570d942f63f4",
+        "chatSessionId": "sess_ea52b600-66c3-4e72-8561-e1591cbd9765",
+        "timestamp": 1796350082896
+      }
+    ]
+  }
+}
