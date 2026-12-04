@@ -76,8 +76,8 @@ function evidenceText(date: string, affectedCount: unknown): string {
  * one evidence item per qualifying notice, ordered by ascending `noticeDate` and then
  * `sourceUrl` in Code_Unit_Order, cited to the notice's own `sourceUrl` and `retrievedAt`, with
  * the notice's `employer` (source-derived text) in `quote`. Notices without a Valid_Source or
- * with a non-finite `noticeDate` are ignored. An absent or empty list, a non-finite `now`, or no
- * qualifying notice gives 0 points and no evidence.
+ * with a non-finite `noticeDate` are ignored. An absent or empty list, a non-finite `now`, a
+ * non-integer or zero `points` weight, or no qualifying notice gives 0 points and no evidence.
  */
 export const layoffsSignal: Signal = (
   _posting: Posting,
@@ -86,10 +86,14 @@ export const layoffsSignal: Signal = (
   now: number,
   config: WeightsConfig,
 ): SignalResult => {
-  const notices: unknown = external?.layoffs;
+  const { points, windowDays } = config.layoffs;
+  // Requirement 12.4: points are integers; a zero weight means the signal never fires.
+  if (!Number.isSafeInteger(points) || points === 0) return none();
+
+  const notices: unknown = (external as ExternalData | undefined)?.layoffs;
   if (!isFiniteNumber(now) || !Array.isArray(notices) || notices.length === 0) return none();
 
-  const windowStart = now - config.layoffs.windowDays * DAY;
+  const windowStart = now - windowDays * DAY;
   const qualifying: Qualifying[] = [];
   for (const candidate of notices as readonly unknown[]) {
     if (typeof candidate !== "object" || candidate === null) continue;
@@ -122,5 +126,5 @@ export const layoffsSignal: Signal = (
     }
     return item;
   });
-  return { id: ID, label: LABEL, points: config.layoffs.points, evidence };
+  return { id: ID, label: LABEL, points, evidence };
 };

@@ -9,5 +9,9 @@ export default defineConfig({
     environment: "node",
     include: ["test/**/*.test.ts"],
     setupFiles: ["./test/setup.ts"],
+    // Memory cap for standalone runs (a full run once exhausted RAM). When run as a project
+    // of the root config, vitest 3.2 uses the root's maxWorkers/minWorkers instead.
+    maxWorkers: 4,
+    minWorkers: 1,
   },
 });

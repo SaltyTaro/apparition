@@ -39,3 +39,27 @@ Written by the `build-log` hook (`.kiro/hooks/build-log.json`) after each spec t
 | 2026-12-03T19:32:29.324Z | /home/madha/apparition/.kiro/specs/core-engine/tasks.md | 10.3 Implement the `refreshed` Signal in `src/signals/refreshed.ts` | yes |
 | 2026-12-03T19:32:30.418Z | /home/madha/apparition/.kiro/specs/core-engine/tasks.md | 10.4 Implement `groupClones` and the `clones` Signal in `src/signals/clones.ts` | yes |
 | 2026-12-03T19:32:30.769Z | /home/madha/apparition/.kiro/specs/core-engine/tasks.md | 10.5 Implement the `evergreen` Signal in `src/signals/evergreen.ts` | yes |
+| 2026-12-04T00:56:31.364Z | /home/madha/apparition/.kiro/specs/core-engine/tasks.md | 10.7 Implement the `reposted` Signal in `src/signals/reposted.ts` | yes |
+| 2026-12-04T00:57:43.643Z | /home/madha/apparition/.kiro/specs/core-engine/tasks.md | 10.8 Implement the `layoffs` Signal in `src/signals/layoffs.ts` | yes |
+| 2026-12-04T01:00:42.609Z | /home/madha/apparition/.kiro/specs/core-engine/tasks.md | 10.6 Implement the `ontario` Signal in `src/signals/ontario.ts` | yes |
+| 2026-12-04T01:02:21.412Z | /home/madha/apparition/.kiro/specs/core-engine/tasks.md | 10.9 Implement the `alive` Signal in `src/signals/alive.ts` | yes |
+| 2026-12-04T01:04:10.189Z | /home/madha/apparition/.kiro/specs/core-engine/tasks.md | 10.11 Write property test for clone grouping confluence | yes |
+| 2026-12-04T01:10:45.113Z | /home/madha/apparition/.kiro/specs/core-engine/tasks.md | 10.10 Write unit tests for each Signal | yes |
+| 2026-12-04T01:11:58.475Z | /home/madha/apparition/.kiro/specs/core-engine/tasks.md | 10.12 Write property test for clone grouping idempotence | yes |
+| 2026-12-04T01:13:56.835Z | /home/madha/apparition/.kiro/specs/core-engine/tasks.md | 11.1 Implement the signal registry and the Scorer | yes |
+| 2026-12-04T01:16:08.425Z | /home/madha/apparition/.kiro/specs/core-engine/tasks.md | 11.2 Write unit tests for the Scorer | yes |
+| 2026-12-04T01:17:14.938Z | /home/madha/apparition/.kiro/specs/core-engine/tasks.md | 11.3 Write property test for determinism | yes |
+| 2026-12-04T01:20:45.550Z | /home/madha/apparition/.kiro/specs/core-engine/tasks.md | 11.4 Write property test for age monotonicity | yes |
+| 2026-12-04T01:22:13.204Z | /home/madha/apparition/.kiro/specs/core-engine/tasks.md | 11.5 Write property test for accounting | yes |
+| 2026-12-04T01:23:27.630Z | /home/madha/apparition/.kiro/specs/core-engine/tasks.md | 11.6 Write property test for bounds | yes |
+| 2026-12-04T01:24:56.969Z | /home/madha/apparition/.kiro/specs/core-engine/tasks.md | 11.7 Write property test for adding a pay range | yes |
+| 2026-12-04T01:27:10.063Z | /home/madha/apparition/.kiro/specs/core-engine/tasks.md | 11.8 Write property test for adding an existing-vacancy statement | yes |
+| 2026-12-04T01:28:01.578Z | /home/madha/apparition/.kiro/specs/core-engine/tasks.md | 12. Checkpoint: scoring | yes |
+| 2026-12-04T01:32:32.989Z | /home/madha/apparition/.kiro/specs/core-engine/tasks.md | 13.1 Implement `boardReport` in `src/report.ts` | yes |
+| 2026-12-04T01:35:14.479Z | /home/madha/apparition/.kiro/specs/core-engine/tasks.md | 13.3 Implement `describeVerdict` in `src/describe.ts` | yes |
+| 2026-12-04T01:37:41.020Z | /home/madha/apparition/.kiro/specs/core-engine/tasks.md | 13.2 Write unit tests for the Board_Reporter | yes |
+| 2026-12-04T01:39:17.702Z | /home/madha/apparition/.kiro/specs/core-engine/tasks.md | 13.4 Write unit tests for the Describer | yes |
+| 2026-12-04T01:40:43.483Z | /home/madha/apparition/.kiro/specs/core-engine/tasks.md | 13.5 Write property test for voice | yes |
+| 2026-12-04T01:41:40.245Z | /home/madha/apparition/.kiro/specs/core-engine/tasks.md | 14.1 Write the public exports in `src/index.ts` | yes |
+| 2026-12-04T01:43:44.342Z | /home/madha/apparition/.kiro/specs/core-engine/tasks.md | 14.2 Write an export smoke test | yes |
+| 2026-12-04T01:44:40.155Z | /home/madha/apparition/.kiro/specs/core-engine/tasks.md | 15. Final checkpoint | yes |

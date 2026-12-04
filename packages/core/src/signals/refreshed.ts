@@ -13,6 +13,41 @@ const LABEL = "Recently refreshed";
 /** One Day, in milliseconds. */
 const DAY = 86_400_000;
 
+/** Largest |Epoch_Ms| a JavaScript Date can hold. */
+const DATE_LIMIT = 8.64e15;
+
+/** Floor division for BigInts (rounds toward −∞). */
+function floorDiv(a: bigint, b: bigint): bigint {
+  const q = a / b;
+  return a % b !== 0n && a < 0n !== b < 0n ? q - 1n : q;
+}
+
+/**
+ * The UTC_Date of any finite Epoch_Ms. Inside the Date range this is `toUtcDate`. Outside it,
+ * the proleptic Gregorian date is computed exactly with BigInts (every finite double beyond
+ * ±8.64e15 is an integer), and the year is written in ISO expanded form (`+`/`-` and all digits),
+ * so a finite `firstPublishedAt` always has a date the evidence can state (Requirements 14.1,
+ * 14.2; correctness property 2). Returns `""` only for a non-finite input.
+ */
+function utcDateOf(epochMs: number): string {
+  if (!Number.isFinite(epochMs)) return "";
+  if (Math.abs(epochMs) <= DATE_LIMIT) return toUtcDate(epochMs);
+  // Days since 1970-01-01, then Howard Hinnant's civil_from_days.
+  const z = floorDiv(BigInt(epochMs), BigInt(DAY)) + 719_468n;
+  const era = floorDiv(z, 146_097n);
+  const doe = z - era * 146_097n;
+  const yoe = (doe - doe / 1_460n + doe / 36_524n - doe / 146_096n) / 365n;
+  const doy = doe - (365n * yoe + yoe / 4n - yoe / 100n);
+  const mp = (5n * doy + 2n) / 153n;
+  const day = doy - (153n * mp + 2n) / 5n + 1n;
+  const month = mp < 10n ? mp + 3n : mp - 9n;
+  const year = yoe + era * 400n + (month <= 2n ? 1n : 0n);
+  const pad2 = (n: bigint): string => n.toString().padStart(2, "0");
+  const sign = year < 0n ? "-" : "+";
+  const absYear = (year < 0n ? -year : year).toString().padStart(6, "0");
+  return `${sign}${absYear}-${pad2(month)}-${pad2(day)}`;
+}
+
 /** A zero-point result with no evidence. */
 function none(): SignalResult {
   return { id: ID, label: LABEL, points: 0, evidence: [] };
@@ -60,10 +95,9 @@ export const refreshedSignal: Signal = (
 
   if (!isValidSource(sourceUrl, retrievedAt)) return none();
 
-  const updated = toUtcDate(updatedAt);
-  const published = toUtcDate(firstPublishedAt);
-  // A time outside the Date range has no UTC_Date; the evidence could not state it.
-  if (updated === "" || published === "") return none();
+  // Both are finite here, so both have a UTC_Date (even outside the Date range).
+  const updated = utcDateOf(updatedAt);
+  const published = utcDateOf(firstPublishedAt);
 
   const evidence: EvidenceItem = {
     text:

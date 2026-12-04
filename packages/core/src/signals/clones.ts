@@ -48,7 +48,7 @@ function isValidSource(sourceUrl: unknown, retrievedAt: unknown): boolean {
 }
 
 /** The requisition group key of a posting, or `undefined` when its `requisitionId` is unknown. */
-function requisitionKey(posting: Posting): string | undefined {
+export function requisitionKey(posting: Posting): string | undefined {
   return typeof posting.requisitionId === "string" ? posting.requisitionId : undefined;
 }
 
@@ -57,7 +57,7 @@ function requisitionKey(posting: Posting): string | undefined {
  * description. `undefined` when the normalized description is empty (Requirement 15.4).
  * Normalized_Text never contains a line feed, so distinct (title, description) pairs never share a key.
  */
-function contentKey(posting: Posting): string | undefined {
+export function contentKey(posting: Posting): string | undefined {
   const description = normalizeText(posting.descriptionText);
   if (description === "") return undefined;
   return normalizeText(posting.title) + KEY_SEPARATOR + description;
