@@ -20,6 +20,7 @@ import type { Band, LayoffNotice, Posting, PostingRef, Provider, Verdict } from 
 import { bandLabel, checkBand, scoreLabel } from "./bands";
 import type { CensusSummary } from "./census-schema";
 import { displayHost, displayPath, formatUtc, isCitable, keepCitable, toUtcIso, UNKNOWN, unknownOr } from "./citations";
+import { formatCount } from "./format";
 import { buildMask, collectMaskEntities, HREF_KEYS, maskDeep, withMask } from "./mask";
 import {
   CENSUS_EMPTY,
@@ -546,7 +547,7 @@ function censusHeadline(summary: CensusSummary, source: CitedSource): CensusNumb
 }
 
 function censusCountsText(summary: CensusSummary): string {
-  return `${summary.postings} ${summary.postings === 1 ? "posting" : "postings"} counted at ${summary.companies} ${summary.companies === 1 ? "company" : "companies"}`;
+  return `${formatCount(summary.postings)} ${summary.postings === 1 ? "posting" : "postings"} counted at ${formatCount(summary.companies)} ${summary.companies === 1 ? "company" : "companies"}`;
 }
 
 // ---------------------------------------------------------------------------------------------

@@ -1023,7 +1023,9 @@ other than `href`, no case-insensitive bounded occurrence of any `companyName` o
 within that render every occurrence that came from the same entity key shows the same label while
 distinct keys show distinct labels.
 
-**Preconditions:** every real name has trimmed length ≥ 2 and is not a bounded occurrence within the
+**Preconditions:** every real name has trimmed length ≥ 2, is not a provider name ("greenhouse",
+"lever" or "ashby", compared case-insensitively after trimming; `buildMask` leaves those out with a
+warning so coverage copy keeps them), and is not a bounded occurrence within the
 label vocabulary (the word "company", or a word of 1–2 letters) or within the fixed UI vocabulary
 that never passes through the Masker (component literals and copy, class names, ids, numbers, and
 the verbatim UTC time strings); and distinct entity keys have case-insensitively distinct real

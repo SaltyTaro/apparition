@@ -28,6 +28,8 @@
 // (P1) Every real name has trimmed length ≥ 2 (shorter names are left out of the mask, Req 24.10).
 // (P2) No real name is a bounded occurrence within the label vocabulary: the run's Mask_Labels
 //      ("Company A", …), which covers the word "company" and 1–2 letter words (Req 24.11).
+//      No real name equals a provider name ("greenhouse", "lever", "ashby", case-insensitively
+//      after trimming): `buildMask` leaves those out so coverage copy keeps the provider names.
 // (P3) "Outside the label vocabulary" also covers the fixed UI vocabulary that never passes through
 //      the Masker: component literals and copy (content/ui/*.md), class names, ids, numbers and
 //      styles rendered from numeric fields, and the generated UTC time strings, which the view
@@ -125,6 +127,9 @@ function boundedRe(name: string): RegExp {
 function realNames(boards: readonly BoardIdentity[]): string[] {
   return [...new Set(collectMaskEntities({ boards }).flatMap((e) => e.names))];
 }
+
+/** Provider names, which `buildMask` never masks (precondition P2). */
+const PROVIDER_NAMES: ReadonlySet<string> = new Set(["greenhouse", "lever", "ashby"]);
 
 /** Mask_Labels found in a string. */
 const LABEL_RE = /Company [A-Z]+(?![\p{L}\p{N}])/gu;
@@ -597,8 +602,9 @@ describe("masking (Property 2)", () => {
         fc.pre(namesAreDisjoint(s.boards));
         const views = buildViews(s);
         const labels = views.registry.map((_, i) => labelAt(i));
-        // (P2) no real name occurs inside the label vocabulary.
+        // (P2) no real name occurs inside the label vocabulary or is a provider name.
         fc.pre(!names.some((n) => labels.some((l) => boundedRe(n).test(l))));
+        fc.pre(!names.some((n) => PROVIDER_NAMES.has(n.trim().toLowerCase())));
 
         const doc = render(views);
         const skel = render(skeletonViews(views));

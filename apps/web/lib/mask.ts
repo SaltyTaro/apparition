@@ -42,6 +42,9 @@ const REGEX_SYNTAX_RE = /[\\^$.*+?()[\]{}|/]/g;
 /** A name that would match inside label text: "company", a 1–2 letter word, or both. */
 const LABEL_VOCABULARY_RE = /^(?:company|\p{L}{1,2}|company\s+\p{L}{1,2})$/iu;
 
+/** Job-board provider names, lower-cased. They appear in fixed copy and are never masked. */
+const PROVIDER_NAMES: ReadonlySet<string> = new Set(["greenhouse", "lever", "ashby"]);
+
 /** The entity key for a board: `${provider}:${board lower-cased}`. */
 export function maskKey(provider: string, board: string): string {
   return `${provider.toLowerCase()}:${board.toLowerCase()}`;
@@ -100,8 +103,10 @@ const COMPILED = new WeakMap<Mask, { re: RegExp; labels: string[] } | null>();
 /**
  * Builds the mask. Label order: keys in `registryOrder` (in that order), then the remaining
  * entity keys sorted by key, so a key keeps its label across pages while the registry grows.
- * Names shorter than 2 characters after trimming are left out (warned, Req 24.10). Names in the
- * label vocabulary are kept but warned (Req 24.11). A name claimed by two keys goes to the key
+ * Names shorter than 2 characters after trimming are left out (warned, Req 24.10). Names equal
+ * to a provider name ("Greenhouse", "Lever", "Ashby", case-insensitively) are left out (warned),
+ * so coverage copy such as "Greenhouse, Lever or Ashby" is never masked. Names in the label
+ * vocabulary are kept but warned (Req 24.11). A name claimed by two keys goes to the key
  * that comes first in label order.
  */
 export function buildMask(
@@ -145,6 +150,10 @@ export function buildMask(
         continue;
       }
       const folded = real.toLowerCase();
+      if (PROVIDER_NAMES.has(folded)) {
+        warn?.(`mask: left out the provider name ${JSON.stringify(real)} for ${key}`);
+        continue;
+      }
       if (claimed.has(folded)) continue;
       claimed.add(folded);
       if (LABEL_VOCABULARY_RE.test(real)) {

@@ -105,6 +105,17 @@ describe("warnings", () => {
     expect(maskText(mask, "X at Xenon")).toBe(`X at ${mask.labelFor("greenhouse:x")}`);
   });
 
+  it("leaves out a name equal to a provider name and warns with the key", () => {
+    const warn: string[] = [];
+    const mask = buildMask([{ key: "ashby:ashby", names: [" Ashby ", "ashby"] }, ACME], [], {
+      warn: (m) => warn.push(m),
+    });
+    expect(mask.replacements.map((r) => r.real)).toEqual(["Acme"]);
+    expect(warn.length).toBeGreaterThan(0);
+    expect(warn.every((m) => m.includes("ashby:ashby"))).toBe(true);
+    expect(maskText(mask, "Greenhouse, Lever or Ashby")).toBe("Greenhouse, Lever or Ashby");
+  });
+
   it('still masks "company" and 1–2 letter words but warns with the key (24.11)', () => {
     const warn: string[] = [];
     const mask = buildMask(
