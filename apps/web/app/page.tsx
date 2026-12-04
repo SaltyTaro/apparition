@@ -15,16 +15,17 @@ import type { Metadata } from "next";
 import { cache } from "react";
 
 import { CensusHeadline } from "../components/CensusHeadline";
-import { ExampleChips, HOME_EXAMPLE_BOARDS } from "../components/ExampleChips";
+import { ExampleChips } from "../components/ExampleChips";
 import { IntakeForm } from "../components/IntakeForm";
 import { ContentSection } from "../components/Markdown";
 import { MaskProvider } from "../components/MaskProvider";
 import { StatPanel } from "../components/StatPanel";
 import { parseMask } from "../lib/intake";
 import { buildHomeViewModel, type HomeViewModel } from "../lib/view-models";
-import { maskRegistry } from "../server/caches";
+import { exampleMaskRegistry, homeExamples } from "../server/examples";
 import { loadCensusSummary, loadStats } from "../server/data";
 import { serverDeps } from "../server/deps";
+import { OG_IMAGE } from "../lib/site";
 
 type SearchParams = Record<string, string | string[] | undefined>;
 
@@ -37,10 +38,10 @@ const loadHome = cache(async (masked: boolean): Promise<HomeViewModel> => {
   const deps = serverDeps();
   const log = (message: string) => deps.log.warn(message);
   const [stats, census] = await Promise.all([loadStats({ log }), loadCensusSummary({ log })]);
-  const registry = maskRegistry();
+  const registry = exampleMaskRegistry();
   const { view, newMaskKeys } = buildHomeViewModel(
     {
-      examples: HOME_EXAMPLE_BOARDS,
+      examples: homeExamples(),
       ...(stats.ok ? { stats: stats.value } : {}),
       ...(census !== undefined ? { census } : {}),
     },
@@ -60,7 +61,7 @@ export async function generateMetadata({ searchParams }: HomePageProps): Promise
       title: meta.ogTitle,
       description: meta.ogDescription,
       type: meta.ogType,
-      images: [{ url: view.hero.src, width: 1536, height: 1024, alt: view.hero.alt }],
+      images: [OG_IMAGE],
     },
   };
 }

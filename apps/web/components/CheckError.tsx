@@ -14,6 +14,7 @@
 import Link from "next/link";
 
 import { withMask } from "../lib/mask";
+import { CHECK_ERROR_HINTS } from "../lib/messages";
 import type { UiErrorKind } from "../lib/types";
 import type { CitedSource } from "../lib/view-models";
 import { SourceLink } from "./SourceLink";
@@ -42,22 +43,11 @@ export interface CheckErrorProps {
   retryHref?: string | undefined;
 }
 
-/** A short next step under each message. Label-sized, on-voice. */
-const HINT: Partial<Record<UiErrorKind, string>> = {
-  "bad-request": "Copy the link from the job's page on its Greenhouse, Lever or Ashby board.",
-  "unsupported-url": "Look for an “Apply” link that opens a Greenhouse, Lever or Ashby page.",
-  "needs-board": "Open the job's “Apply” button; the address often starts with boards.greenhouse.io.",
-  "board-not-found": "Check the spelling of the board name in the link.",
-  "posting-not-listed": "The role may have been filled or closed. The board still shows what is open now.",
-  "upstream-busy": "Nothing is wrong with your link.",
-  "upstream-error": "Nothing is wrong with your link.",
-};
-
 export function CheckError({ error, coverage, masked, retryHref }: CheckErrorProps) {
   const { kind } = error;
   const goesHome = kind === "bad-request" || kind === "unsupported-url" || kind === "needs-board";
   const retryable = (kind === "upstream-busy" || kind === "upstream-error") && retryHref !== undefined;
-  const hint = HINT[kind];
+  const hint = CHECK_ERROR_HINTS[kind];
 
   return (
     <section className="check-error" data-kind={kind} aria-labelledby="check-error-title">

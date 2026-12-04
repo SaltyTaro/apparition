@@ -95,11 +95,11 @@ function finite(n: unknown): n is number {
 }
 
 /**
- * Board tokens that also occur inside rendered times ("2026-01-15 14:03 UTC"), so Mask_Mode is
+ * Board tokens that also occur inside rendered times ("15 Jan 2026, 14:03 UTC"), so Mask_Mode is
  * checked to leave retrieval times intact. `undefined` = the shared generator's token.
  */
 const timeLikeTokenArb: fc.Arbitrary<string | undefined> = fc.option(
-  fc.constantFrom("UTC", "utc", "01", "14", "00", "2025", "2026", "2027", "000Z"),
+  fc.constantFrom("UTC", "utc", "01", "14", "00", "2025", "2026", "2027", "000Z", "Dec", "jan"),
   { nil: undefined, freq: 3 },
 );
 

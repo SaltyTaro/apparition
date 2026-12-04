@@ -57,6 +57,7 @@ describe("buildRecruiterEmail", () => {
     expect(email.body).toContain("Employment Standards Act");
     expect(email.body).toContain("1 January 2026");
     expect(email.body).toContain("25 or more");
+    expect(email.body).toContain("Employment Standards Act requires employers");
     expect(ONTARIO_ESA_URL.startsWith("https://www.ontario.ca/")).toBe(true);
   });
 

@@ -4,7 +4,7 @@
 //
 // Server shell: `checkPosting` → `buildCheckViewModel` (masked here on the server when `mask=1`,
 // so no real name reaches the client), then:
-//   the hero GhostCard · the verdict plate (Score_Label, canonical URL, coverage, prose, links)
+//   the hero GhostCard · the verdict plate (Score_Label, canonical URL, prose ending in the coverage statement, links)
 //   · EvidenceList · Timeline · WhatYouCanDo · EmployerReply · the announcer message.
 // Failures render CheckError with the fixed Requirement 9 messages and the Coverage_Statement.
 //
@@ -35,10 +35,11 @@ import {
   citeSource,
   type CheckViewModel,
 } from "../../lib/view-models";
-import { maskRegistry } from "../../server/caches";
+import { exampleMaskRegistry } from "../../server/examples";
 import { checkPosting, type CheckError as ServiceCheckError } from "../../server/check-service";
 import { loadContent } from "../../server/data";
 import { serverDeps } from "../../server/deps";
+import { OG_IMAGE } from "../../lib/site";
 
 type SearchParams = Record<string, string | string[] | undefined>;
 
@@ -59,12 +60,16 @@ function boardBlock(board: BoardMeta, masked: boolean, log: (m: string) => void)
   const href = withMask(`/company/${board.provider}/${encodeURIComponent(board.board)}`, masked);
   let source = citeSource(board.sourceUrl, board.retrievedAt);
   if (source !== undefined && masked) {
-    const registry = maskRegistry();
+    const registry = exampleMaskRegistry();
     const mask = buildMask(collectMaskEntities({ boards: [board] }), registry.order(), { warn: log });
     const known = new Set(registry.order().map((k) => k.toLowerCase()));
     const fresh = mask.keys.filter((k) => !known.has(k));
     if (fresh.length > 0) registry.append(fresh);
-    source = { ...source, displayUrl: maskText(mask, source.displayUrl) };
+    source = {
+      ...source,
+      displayUrl: maskText(mask, source.displayUrl),
+      ...(source.titleText !== undefined ? { titleText: maskText(mask, source.titleText) } : {}),
+    };
   }
   return { source, href, label: SEE_WHOLE_BOARD };
 }
@@ -89,7 +94,7 @@ const loadCheck = cache(async (url: string | undefined, masked: boolean): Promis
   const outcome = await checkPosting(url, deps);
   if (!outcome.ok) return { ok: false, error: errorView(outcome.error, url, masked, log) };
 
-  const registry = maskRegistry();
+  const registry = exampleMaskRegistry();
   const contactEmail = process.env.CONTACT_EMAIL;
   const { view, newMaskKeys } = buildCheckViewModel(outcome.value, {
     masked,
@@ -111,13 +116,13 @@ async function resolve(props: CheckPageProps) {
 export async function generateMetadata(props: CheckPageProps): Promise<Metadata> {
   const { loaded } = await resolve(props);
   if (!loaded.ok) {
-    return { title: "Check a posting", openGraph: { title: "Check a posting · Apparition", type: "website" } };
+    return { title: "Check a posting", openGraph: { title: "Check a posting · Apparition", type: "website", images: [OG_IMAGE] } };
   }
   const { meta } = loaded.view;
   return {
     title: { absolute: meta.title },
     description: meta.ogDescription,
-    openGraph: { title: meta.ogTitle, description: meta.ogDescription, type: meta.ogType },
+    openGraph: { title: meta.ogTitle, description: meta.ogDescription, type: meta.ogType, images: [OG_IMAGE] },
   };
 }
 
@@ -179,8 +184,6 @@ export default async function CheckPage(props: CheckPageProps) {
                 {view.board.label}
               </Link>
             </p>
-
-            <p className="check-coverage">{view.coverage}</p>
           </div>
         </section>
 

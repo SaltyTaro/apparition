@@ -24,8 +24,10 @@ import "../styles/board.css";
 import "../styles/check.css";
 import "../styles/home.css";
 import "../styles/census.css";
+import { OG_IMAGE, siteUrl } from "../lib/site";
 
 export const metadata: Metadata = {
+  metadataBase: siteUrl(process.env.SITE_URL),
   title: {
     default: "Apparition: is this job posting a ghost?",
     template: "%s · Apparition",
@@ -33,7 +35,7 @@ export const metadata: Metadata = {
   description:
     "Paste a Greenhouse, Lever or Ashby job link and see the evidence on whether the role is likely a ghost job, with a source link for every fact.",
   applicationName: "Apparition",
-  openGraph: { siteName: "Apparition", type: "website" },
+  openGraph: { siteName: "Apparition", type: "website", images: [OG_IMAGE] },
 };
 
 export const viewport: Viewport = {

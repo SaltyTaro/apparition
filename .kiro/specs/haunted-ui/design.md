@@ -1159,7 +1159,7 @@ used and its TTL has not elapsed; otherwise `undefined`.
 `score` / `boardReport`), every evidence row, timeline event, header statistic and whisper that the
 view-model builders emit as a claim carries an `https:` `sourceUrl` and a finite `retrievedAt`, and
 its rendered form shows the retrieval time as a UTC string produced by `toUtcIso`/`formatUtc` (ending
-in `Z` or "UTC"). Evidence items without a Citable_Source are omitted rather than rendered
+in `Z` or "UTC"; `formatUtc` reads like `4 Dec 2026, 17:31 UTC`). Evidence items without a Citable_Source are omitted rather than rendered
 uncited. Timeline events are sorted ascending (ties in kind order), and a kind with an unknown time
 appears in `unknown`, never as an event at time 0. Unknown header statistics render as "unknown".
 

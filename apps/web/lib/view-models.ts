@@ -19,7 +19,7 @@ import type { Band, LayoffNotice, Posting, PostingRef, Provider, Verdict } from 
 
 import { bandLabel, checkBand, scoreLabel } from "./bands";
 import type { CensusSummary } from "./census-schema";
-import { formatUtc, isCitable, keepCitable, toUtcIso, UNKNOWN, unknownOr } from "./citations";
+import { displayHost, displayPath, formatUtc, isCitable, keepCitable, toUtcIso, UNKNOWN, unknownOr } from "./citations";
 import { buildMask, collectMaskEntities, HREF_KEYS, maskDeep, withMask } from "./mask";
 import {
   CENSUS_EMPTY,
@@ -33,6 +33,7 @@ import {
   over90DaysLine,
   postingCountLine,
   PROVIDER_LABEL,
+  statTile,
   verdictAnnouncement,
 } from "./messages";
 import { buildRecruiterEmail } from "./recruiter-email";
@@ -77,10 +78,12 @@ export interface CitedSource {
   retrievedAt: number;
   /** `toUtcIso(retrievedAt)`, for `<time dateTime>`. */
   retrievedAtIso: string;
-  /** `formatUtc(retrievedAt)`, the visible time ("2026-01-15 14:03 UTC"). */
+  /** `formatUtc(retrievedAt)`, the visible time ("15 Jan 2026, 14:03 UTC"). */
   retrievedAtText: string;
-  /** Visible link text (host and path); masked in Mask_Mode. */
+  /** Visible link text (the host, without `www.`); masked in Mask_Mode. */
   displayUrl: string;
+  /** Tooltip text (`title`): host and path; masked in Mask_Mode, unlike `sourceUrl`. */
+  titleText?: string;
 }
 
 /** Page `<title>` and Open Graph fields, masked with the rest of the view model. */
@@ -112,15 +115,6 @@ export interface Built<T> {
 
 type BoardIdentity = { provider: Provider; board: string; companyName?: string };
 
-function displayUrlOf(url: string): string {
-  try {
-    const u = new URL(url);
-    return `${u.host}${u.pathname === "/" ? "" : u.pathname}`;
-  } catch {
-    return url;
-  }
-}
-
 /** The CitedSource for a source, or `undefined` when it is not a Citable_Source. */
 export function citeSource(sourceUrl: unknown, retrievedAt: unknown): CitedSource | undefined {
   const candidate = {
@@ -133,7 +127,8 @@ export function citeSource(sourceUrl: unknown, retrievedAt: unknown): CitedSourc
     retrievedAt: candidate.retrievedAt,
     retrievedAtIso: toUtcIso(candidate.retrievedAt),
     retrievedAtText: formatUtc(candidate.retrievedAt),
-    displayUrl: displayUrlOf(candidate.sourceUrl),
+    displayUrl: displayHost(candidate.sourceUrl),
+    titleText: displayPath(candidate.sourceUrl),
   };
 }
 
@@ -417,6 +412,10 @@ export interface HeaderStatView {
   id: "postings" | "median-age" | "over-90" | "over-365" | "clone-groups";
   /** The stat line, e.g. "Median age: 41 days" or "Median age: unknown". */
   text: string;
+  /** The tile's big figure, e.g. "41", "12%" or "unknown". */
+  figure: string;
+  /** The tile's short label, e.g. "days median age". */
+  label: string;
   /** The value, absent when unknown. */
   value?: number;
   source: CitedSource;
@@ -458,7 +457,7 @@ export function buildCompanyViewModel(
   const stats: HeaderStatView[] = [];
   if (boardSource) {
     const stat = (id: HeaderStatView["id"], text: string, value: number | undefined): HeaderStatView => {
-      const s: HeaderStatView = { id, text, source: boardSource };
+      const s: HeaderStatView = { id, text, ...statTile(id, value), source: boardSource };
       if (typeof value === "number" && Number.isFinite(value)) s.value = value;
       return s;
     };

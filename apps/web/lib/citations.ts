@@ -34,16 +34,43 @@ export function toUtcIso(ms: number): string {
   return d === undefined ? UNKNOWN : d.toISOString();
 }
 
+const MONTHS = ["Jan", "Feb", "Mar", "Apr", "May", "Jun", "Jul", "Aug", "Sep", "Oct", "Nov", "Dec"] as const;
+
 /**
- * Human-readable UTC date-time followed by "UTC" (for example `2026-01-15 14:03 UTC`).
+ * Human-readable UTC date-time followed by "UTC" (for example `4 Dec 2026, 17:31 UTC`).
  * Returns "unknown" when `ms` is not a finite Epoch_Ms within the `Date` range.
  */
 export function formatUtc(ms: number): string {
   const d = validDate(ms);
   if (d === undefined) return UNKNOWN;
-  const date = `${pad(d.getUTCFullYear(), 4)}-${pad(d.getUTCMonth() + 1, 2)}-${pad(d.getUTCDate(), 2)}`;
+  const date = `${d.getUTCDate()} ${MONTHS[d.getUTCMonth()] ?? ""} ${pad(d.getUTCFullYear(), 4)}`;
   const time = `${pad(d.getUTCHours(), 2)}:${pad(d.getUTCMinutes(), 2)}`;
-  return `${date} ${time} UTC`;
+  return `${date}, ${time} UTC`;
+}
+
+/**
+ * Tooltip text of a citation: host and path, without the query or fragment (fixed API parameters
+ * such as `?content=true` add nothing for a reader). The input unchanged when it does not parse.
+ */
+export function displayPath(url: string): string {
+  try {
+    const u = new URL(url);
+    return `${u.host}${u.pathname === "/" ? "" : u.pathname}`;
+  } catch {
+    return url;
+  }
+}
+
+/**
+ * The visible text of a citation: the URL's host without a leading `www.` (for example
+ * `api.lever.co`). Returns the input unchanged when it does not parse as a URL.
+ */
+export function displayHost(url: string): string {
+  try {
+    return new URL(url).hostname.replace(/^www\./i, "");
+  } catch {
+    return url;
+  }
 }
 
 /** True when `sourceUrl` parses as an `https:` URL and `retrievedAt` is a finite Epoch_Ms. */

@@ -10,13 +10,14 @@ import Link from "next/link";
 import type { ExampleBoard, ExampleChipView } from "../lib/view-models";
 
 /**
- * The recorded fixture boards the chips point at (packages/core/test/fixtures/), in the order
+ * Fixture_Mode's example boards (server/examples.ts; outside it, content/examples.json): the recorded
+ * fixture boards (packages/core/test/fixtures/), in the order
  * Greenhouse, Lever, Ashby. The Greenhouse one is the demo path's first paste.
  */
 export const HOME_EXAMPLE_BOARDS: readonly ExampleBoard[] = Object.freeze([
   { provider: "greenhouse", board: "airbnb", companyName: "Airbnb", postingId: "8357059" },
-  { provider: "lever", board: "palantir", postingId: "ac978161-6f46-4f6b-ad9e-a258e642751c" },
-  { provider: "ashby", board: "openai", postingId: "240d459b-696d-43eb-8497-fab3e56ecd9b" },
+  { provider: "lever", board: "palantir", companyName: "Palantir", postingId: "ac978161-6f46-4f6b-ad9e-a258e642751c" },
+  { provider: "ashby", board: "openai", companyName: "OpenAI", postingId: "240d459b-696d-43eb-8497-fab3e56ecd9b" },
 ]);
 
 export interface ExampleChipsProps {

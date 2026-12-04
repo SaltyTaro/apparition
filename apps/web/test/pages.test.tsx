@@ -33,7 +33,7 @@ import {
   EMAIL_COPIED,
   NEEDS_BOARD_MESSAGE,
   NO_ARCHIVE_SIGHTINGS,
-  NO_EVIDENCE_FOR_SIGNAL,
+  NO_EVIDENCE_FOR_SIGNALS,
   NO_SUPPORTED_BOARD,
   PASTE_LINK_OR_COMPANY,
   UI_ERROR_MESSAGES,
@@ -376,24 +376,36 @@ async function checkView(
 }
 
 describe("Check_Page: EvidenceList", () => {
-  it("shows one row per signal with signed points, cited items and the No evidence found row", async () => {
+  it("leads with found signals and groups the zero-point, no-evidence ones in one row (A4)", async () => {
     const view = await checkView(POSTINGS[0] as string);
     render(<EvidenceList rows={view.evidence} />);
-    const rows = document.querySelectorAll<HTMLElement>(".evidence-row");
-    expect(rows.length).toBe(view.evidence.length);
-    expect(view.evidence.some((r) => r.items.length === 0)).toBe(true);
-    view.evidence.forEach((row, i) => {
+    const isZero = (r: (typeof view.evidence)[number]) => !Number.isFinite(r.points) || r.points === 0;
+    const own = [
+      ...view.evidence.filter((r) => !isZero(r)),
+      ...view.evidence.filter((r) => isZero(r) && r.items.length > 0),
+    ];
+    const grouped = view.evidence.filter((r) => isZero(r) && r.items.length === 0);
+    expect(grouped.length).toBeGreaterThan(0);
+
+    const rows = document.querySelectorAll<HTMLElement>(".evidence-row:not(.evidence-row--none)");
+    expect(rows.length).toBe(own.length);
+    own.forEach((row, i) => {
       const li = rows[i] as HTMLElement;
       expect(li.dataset.signal).toBe(row.signalId);
       expect(li.querySelector(".evidence-row__points")?.textContent).toContain(row.pointsText);
-      if (row.items.length === 0) {
-        expect(li.querySelector(".evidence-row__empty")?.textContent).toBe(NO_EVIDENCE_FOR_SIGNAL);
-        expect(li.querySelector("a")).toBeNull();
-      } else {
-        expect(li.querySelectorAll(".evidence-item").length).toBe(row.items.length);
-        expect(li.querySelectorAll("a.source-link").length).toBe(row.items.length);
-      }
+      expect(li.querySelectorAll(".evidence-item").length).toBe(row.items.length);
+      expect(li.querySelectorAll("a.source-link").length).toBe(row.items.length);
     });
+
+    const none = document.querySelectorAll<HTMLElement>(".evidence-row--none");
+    expect(none.length).toBe(1);
+    const group = none[0] as HTMLElement;
+    expect(group.textContent).toContain(NO_EVIDENCE_FOR_SIGNALS);
+    expect([...group.querySelectorAll(".evidence-row__none-label")].map((e) => e.textContent)).toEqual(
+      grouped.map((r) => r.label),
+    );
+    expect(group.querySelector("a")).toBeNull();
+    expect(document.querySelector(".evidence-list > li:last-child")).toBe(group);
   });
 
   it("puts every Source_Quote inside <q class=source-quote>", async () => {

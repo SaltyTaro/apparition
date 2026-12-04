@@ -104,10 +104,15 @@
 /* Wide hero: the spectre floats in a moonlit window on the left, the plate stands on the right. */
 @media (min-width: 52rem) {
   .ghost-card[data-size="hero"] {
-    --spectre-left: 30%;
-    --spectre-top: 22%;
+    /* Centre the spectre in the left column. `100%` resolves where the variable is used: in the
+       art layer (card + 2 × bleed wide) and in the card's ::after (card wide), the left column's
+       centre is (100% − plate) / 2 in both. Vertically, 50% of the art is the card's middle. */
+    --hero-plate: 30rem;
+    --spectre-size: clamp(12rem, 4rem + 14vw, 16rem);
+    --spectre-left: calc((100% - var(--hero-plate)) / 2);
+    --spectre-top: calc(50% - var(--art-bleed) - var(--spectre-size) * 0.61);
     display: grid;
-    grid-template-columns: minmax(0, 1fr) minmax(0, 30rem);
+    grid-template-columns: minmax(0, 1fr) minmax(0, var(--hero-plate));
     border-radius: var(--radius-xl);
   }
 
@@ -123,13 +128,14 @@
 }
 
 /* Gentle variety across a grid, so a board reads as a crowd and not a stamp. Static only. */
-.ghost-card:nth-child(3n + 2),
-:nth-child(3n + 2) > .ghost-card {
+/* Grid cards only: the hero's position is set above and must not be overridden here. */
+.ghost-card[data-size="grid"]:nth-child(3n + 2),
+:nth-child(3n + 2) > .ghost-card[data-size="grid"] {
   --spectre-left: 40%;
   --spectre-tilt: -4deg;
 }
-.ghost-card:nth-child(3n),
-:nth-child(3n) > .ghost-card {
+.ghost-card[data-size="grid"]:nth-child(3n),
+:nth-child(3n) > .ghost-card[data-size="grid"] {
   --spectre-left: 60%;
   --spectre-tilt: 3deg;
 }
@@ -338,6 +344,39 @@
   animation-play-state: paused;
 }
 
+/* ── Hero backdrop: the night office behind the spectre ───────────────────────────────────── */
+
+/* The backdrop is part of the art layer, so it fades and blurs with the score like the spectre.
+   Darkened by a night-ink veil and slightly desaturated (saturate in the same filter list). */
+.ghost-card[data-size="hero"] > .ghost-art {
+  background:
+    radial-gradient(
+      circle at var(--spectre-left) calc(var(--art-bleed) + var(--spectre-top) + var(--spectre-size) * 0.5),
+      var(--halo) 0,
+      transparent calc(var(--spectre-size) * 1.15)
+    ),
+    var(--moon-wash),
+    linear-gradient(180deg, rgba(11, 13, 18, 0.35) 0%, rgba(11, 13, 18, 0.5) 55%, rgba(7, 8, 12, 0.8) 100%),
+    url("/art/hero-768.webp") center / cover no-repeat,
+    var(--night-ink);
+  filter: blur(var(--art-blur, 0px)) saturate(0.7);
+}
+
+@media (min-width: 52rem) {
+  .ghost-card[data-size="hero"] > .ghost-art {
+    background:
+      radial-gradient(
+        circle at var(--spectre-left) calc(var(--art-bleed) + var(--spectre-top) + var(--spectre-size) * 0.5),
+        var(--halo) 0,
+        transparent calc(var(--spectre-size) * 1.15)
+      ),
+      var(--moon-wash),
+      linear-gradient(90deg, rgba(11, 13, 18, 0.3) 0%, rgba(11, 13, 18, 0.4) 55%, rgba(7, 8, 12, 0.8) 100%),
+      url("/art/hero.webp") center / cover no-repeat,
+      var(--night-ink);
+  }
+}
+
 /* ── Hero entrance: solid → ghost over 1.2 s (opacity and filter on the art only) ─────────── */
 
 .ghost-card[data-size="hero"] > .ghost-art {
@@ -348,13 +387,13 @@
 
 .ghost-card[data-size="hero"][data-entrance="pending"] > .ghost-art {
   opacity: 1;
-  filter: blur(0px);
+  filter: blur(0px) saturate(0.7);
 }
 
 @starting-style {
   .ghost-card[data-size="hero"]:not([data-entrance]) > .ghost-art {
     opacity: 1;
-    filter: blur(0px);
+    filter: blur(0px) saturate(0.7);
   }
 }
 
@@ -513,6 +552,28 @@
   clip-path: inset(0 0 0 0);
 }
 
+/* Grid cards reserve no space for a hidden whisper: the plate expands to reveal it (height and
+   clip-path; the text itself is never faded). Cards in a row stretch together, so rows stay
+   aligned. The whisper stays in the DOM and the accessibility tree while collapsed. */
+.ghost-card[data-size="grid"] .whisper {
+  max-height: 0;
+  margin-top: 0;
+  padding-block: 0;
+  overflow: hidden;
+  transition:
+    clip-path var(--duration-reveal) var(--ease-out),
+    max-height var(--duration-reveal) var(--ease-out),
+    padding-block var(--duration-reveal) var(--ease-out),
+    margin-top var(--duration-reveal) var(--ease-out);
+}
+.ghost-card[data-size="grid"] .whisper[data-lit="true"],
+.ghost-card[data-size="grid"][data-lit="true"] .whisper,
+.ghost-card[data-size="grid"]:focus-within .whisper {
+  max-height: 24rem;
+  margin-top: var(--space-1);
+  padding-block: var(--space-2);
+}
+
 /* Source links in the whisper sit above the stretched title link. */
 .whisper a {
   position: relative;
@@ -529,6 +590,11 @@
 @media (hover: none) {
   .whisper {
     clip-path: none;
+  }
+  .ghost-card[data-size="grid"] .whisper {
+    max-height: none;
+    margin-top: var(--space-1);
+    padding-block: var(--space-2);
   }
 }
 
@@ -582,11 +648,12 @@
   /* If a hero was left "pending", show its final ghost style at once. */
   .ghost-card[data-size="hero"][data-entrance="pending"] > .ghost-art {
     opacity: var(--art-opacity, 1);
-    filter: blur(var(--art-blur, 0px));
+    filter: blur(var(--art-blur, 0px)) saturate(0.7);
   }
 
   .ghost-card,
   .whisper,
+  .ghost-card[data-size="grid"] .whisper,
   .lantern-overlay {
     transition: none;
   }
@@ -612,8 +679,12 @@
   .band-label {
     border: 1px solid CanvasText;
   }
-  .whisper {
+  .whisper,
+  .ghost-card[data-size="grid"] .whisper {
     clip-path: none;
+    max-height: none;
+    margin-top: var(--space-1);
+    padding-block: var(--space-2);
   }
 }
 
@@ -630,7 +701,9 @@
   .ghost-plate {
     margin-top: 0;
   }
-  .whisper {
+  .whisper,
+  .ghost-card[data-size="grid"] .whisper {
     clip-path: none;
+    max-height: none;
   }
 }

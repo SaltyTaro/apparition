@@ -277,6 +277,17 @@ describe("companyReport", () => {
     expect(h.calls.map((u) => new URL(u).hostname)).toEqual(["api.lever.co", "api.eu.lever.co"]);
   });
 
+  it("names a board without a feed company name from the census seed list (C6)", async () => {
+    const h = harness();
+    const result = await companyReport("lever", "palantir", h.deps, {
+      cache: h.companyLru(),
+      loadNotices: noNotices,
+      loadSeedNames: async () => new Map([["lever:palantir", "Palantir Technologies"]]),
+    });
+    if (!result.ok) throw new Error("expected a result");
+    expect(result.value.board.companyName).toBe("Palantir Technologies");
+  });
+
   it("serves an LRU hit that still cites the original retrieval time", async () => {
     const h = harness();
     const cache = h.companyLru();

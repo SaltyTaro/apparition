@@ -90,6 +90,9 @@ export const NO_SUPPORTED_BOARD = "No supported board found";
 export const SUMMONING = "Summoning the record…";
 /** Requirement 5.4. */
 export const NO_EVIDENCE_FOR_SIGNAL = "No evidence found for this signal";
+
+/** Lead-in of the Check_Page row that groups the zero-point signals with no evidence. */
+export const NO_EVIDENCE_FOR_SIGNALS = "No evidence found for these signals:";
 /** Requirement 6.7. */
 export const NO_ARCHIVE_SIGHTINGS = "No archive sightings checked yet";
 /** Requirement 11.12. */
@@ -179,6 +182,33 @@ export function cloneGroupsLine(groups: number | undefined): string {
   return `${groups} clone ${plural(groups, "group", "groups")}`;
 }
 
+/** A header stat as a tile: a big figure and a short label ("41" / "days median age"). */
+export interface StatTile {
+  figure: string;
+  label: string;
+}
+
+export type HeaderStatId = "postings" | "median-age" | "over-90" | "over-365" | "clone-groups";
+
+/** The tile for one header stat. Unknown values show "unknown" as the figure, never 0. */
+export function statTile(id: HeaderStatId, value: number | undefined): StatTile {
+  const known = isNum(value);
+  switch (id) {
+    case "postings":
+      return { figure: known ? String(value) : UNKNOWN, label: known && value === 1 ? "open posting" : "open postings" };
+    case "median-age": {
+      const d = known ? Math.floor(value) : undefined;
+      return { figure: d === undefined ? UNKNOWN : String(d), label: d === 1 ? "day median age" : "days median age" };
+    }
+    case "over-90":
+      return { figure: known ? pct(value) : UNKNOWN, label: "open over 90 days" };
+    case "over-365":
+      return { figure: known ? pct(value) : UNKNOWN, label: "open over 365 days" };
+    case "clone-groups":
+      return { figure: known ? String(value) : UNKNOWN, label: known && value === 1 ? "clone group" : "clone groups" };
+  }
+}
+
 /** Requirement 10.3: "N state layoff notices in the last <windowDays> days". */
 export function layoffLine(count: number, windowDays: number): string {
   return `${count} state layoff ${plural(count, "notice", "notices")} in the last ${windowDays} days`;
@@ -186,6 +216,17 @@ export function layoffLine(count: number, windowDays: number): string {
 
 // ---------------------------------------------------------------------------------------------
 // Every static string above, for the voice property test (Property 11).
+
+/** A short next step under each Check_Page error message (components/CheckError.tsx). */
+export const CHECK_ERROR_HINTS: Readonly<Partial<Record<UiErrorKind, string>>> = Object.freeze({
+  "bad-request": "Copy the link from the job's page on its Greenhouse, Lever or Ashby board.",
+  "unsupported-url": "Look for an “Apply” link that opens a Greenhouse, Lever or Ashby page.",
+  "needs-board": "Open the job's “Apply” button; the address often starts with boards.greenhouse.io.",
+  "board-not-found": "Check the spelling of the board name in the link.",
+  "posting-not-listed": "The role may have been filled or closed. The board still shows what is open now.",
+  "upstream-busy": "Nothing is wrong with your link.",
+  "upstream-error": "Nothing is wrong with your link.",
+});
 
 export const ALL_MESSAGES: readonly string[] = Object.freeze([
   ...Object.values(UI_ERROR_MESSAGES),
@@ -209,4 +250,5 @@ export const ALL_MESSAGES: readonly string[] = Object.freeze([
   NOT_FOUND_TITLE,
   NOT_FOUND_MESSAGE,
   BACK_HOME,
+  ...Object.values(CHECK_ERROR_HINTS),
 ]);

@@ -4,7 +4,7 @@
 
 import type { EvidenceItem, SignalResult, Verdict } from "@apparition/core";
 
-import { isCitable } from "./citations";
+import { displayHost, displayPath, isCitable } from "./citations";
 import type { Whisper } from "./types";
 
 /** The whisper text when no signal has nonzero points and a Citable_Source (Requirement 14.11). */
@@ -49,6 +49,7 @@ export function strongestEvidence(verdict: Pick<Verdict, "signals">): Whisper {
   return {
     text: chosen.item.text,
     sourceUrl: chosen.item.sourceUrl,
+    ...(typeof chosen.item.sourceUrl === "string" ? { displayUrl: displayHost(chosen.item.sourceUrl), titleText: displayPath(chosen.item.sourceUrl) } : {}),
     retrievedAt: chosen.item.retrievedAt,
     signalId: chosen.signal.id,
   };
