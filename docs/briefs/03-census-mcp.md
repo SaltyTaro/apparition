@@ -15,6 +15,9 @@ rule, ats-adapters, legal-signals). Reuse `packages/core`'s public API; do not d
   - Never fuzzy-match short names (under 4 characters) or generic words.
   - Each match records the matched notice's original name, so the evidence shows exactly what matched.
 - **Run:** score every posting with core's `score()`, with a fixed `now` passed as an argument. The run is deterministic given its inputs.
+  - `npm run census` defaults `now` to the latest `probed_at` in `seeds.csv` (the snapshot time), so ages describe the snapshot rather than the day the script runs.
+  - Memory is limited on this machine: read and score one board file at a time, never load all 404 MB of raw JSON at once.
+  - The census also measures the age distribution of postings open more than 365 days (2, 3 and 5 years or more), to inform a later review of the age weight. Report it as extra fields; don't change core's weights.
 - **Outputs**, under `census/data/`:
   - `census-summary.json`. **Contract with the web app:** the file must match the `CensusSummary`
     interface in `.kiro/specs/haunted-ui/design.md` ("Data Models", `lib/census-schema.ts`) and pass
@@ -26,7 +29,12 @@ rule, ats-adapters, legal-signals). Reuse `packages/core`'s public API; do not d
     `companyRows [{ provider, board, companyName?, postings, medianAgeDays?, pctOver90Days?, boardSourceUrl (https:), retrievedAt (Epoch_Ms) }]`,
     `csvFile` (a plain basename in `census/data/`, here `"postings.csv"`) and `license: "CC BY 4.0"`.
     Extra fields are allowed and the items below go in them. Add a test that runs the real
-    `parseCensusSummary` on the generated file. It contains:
+    `parseCensusSummary` on the generated file.
+    **Unknown values are omitted, never written as `null`:** the web parser rejects a row that has
+    `null` in an optional field. `companyName` comes from the `company` column of `seeds.csv`
+    (Lever and Ashby feeds carry no company name). `retrievedAt` for a board is when its raw file
+    was fetched (the `probed_at` column, or the file's own timestamp if it records one).
+    It contains:
     - totals (boards, companies, postings)
     - median age
     - % open over 30, 90 and 365 days
