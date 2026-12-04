@@ -13,6 +13,6 @@ if (left <= 0) {
 } else {
   const h = Math.floor(left / 3_600_000);
   const m = Math.floor((left % 3_600_000) / 60_000);
-  console.log(`Kiroween deadline: ${h} h ${m} min left (until 2026-12-04T22:00:00Z). Demo path first; see docs/PLAN.md §7 for the cut order.`);
+  console.log(`Kiroween deadline: ${h} h ${m} min left (until 2026-12-04T22:00:00Z). Demo path first.`);
 }
 process.exit(0);

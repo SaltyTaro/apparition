@@ -54,7 +54,7 @@ Coverage: most startups and tech companies that use Greenhouse, Lever or Ashby.
 | `apps/web` | Next.js (App Router, standalone) haunted UI, with four API routes (`/api/check`, `/api/company`, `/api/resolve`, `/api/census`). |
 | `packages/census` | The Ghost Census pipeline (`npm run census`), deterministic for a given snapshot. |
 | `apps/mcp` | An MCP server (stdio) with `check_posting`, `company_report`, `census_lookup` and `layoff_notices`, plus a `census://summary` resource. Registered for Kiro in `.kiro/settings/mcp.json`; see `apps/mcp/README.md`. |
-| `powers/apparition` | A Kiro Power that installs the MCP server with steering for answering "is this job real?" (`kiro-cli powers install ./powers/apparition`). |
+| `powers/apparition` | A Kiro Power that installs the MCP server with steering for answering "is this job real?". Build and link the server first (see `powers/apparition/README.md`), then run `kiro-cli powers install ./powers/apparition`. |
 | `.kiro/` | Everything Kiro used to build this: specs, steering, hooks, custom agents. |
 
 **Built spec-first with Kiro.** Each feature is a Kiro spec in `.kiro/specs/`:
@@ -64,8 +64,9 @@ Coverage: most startups and tech companies that use Greenhouse, Lever or Ashby.
 - a bugfix spec, `verdict-specifics`
 
 Each spec has EARS requirements, a design with numbered correctness properties, and tasks in
-dependency waves. Every correctness property is a [fast-check](https://fast-check.dev)
-property-based test (`*.props.test.ts`). `docs/BUILD_LOG.md` is written by a Kiro hook as tasks
+dependency waves. The correctness properties are [fast-check](https://fast-check.dev)
+property-based tests (`*.props.test.ts`): all of them for `core-engine`, `haunted-ui` and
+`verdict-specifics`, and 24 of 32 for `census-mcp`, whose archive-history reader is deferred. `docs/BUILD_LOG.md` is written by a Kiro hook as tasks
 finish.
 
 ## Run it locally

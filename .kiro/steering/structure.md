@@ -26,7 +26,7 @@ census/             crawler, seed list, output dataset (CSV/JSON; CC BY 4.0)
   raw/                raw crawl output (gitignored)
 content/            user-facing copy (if extracted from components)
 scripts/hooks/      Node-only hook scripts (*.mjs) and their test
-docs/               PLAN, BUILD_LOG (written by a hook), SUBMISSION, DEMO_SCRIPT, KIRO_WRITEUP, briefs/
+docs/               BUILD_LOG (written by a hook), briefs/ (the brief each spec started from)
 .cache/             HTTP response cache (gitignored)
 ```
 

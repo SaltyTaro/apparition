@@ -1,5 +1,5 @@
 # AGENTS.md: Apparition
-Apparition shows whether a job posting is likely a ghost job, with a sourced evidence item for every fact. Plan: `docs/PLAN.md`. Steering in `.kiro/steering/` is the source of truth:
+Apparition shows whether a job posting is likely a ghost job, with a sourced evidence item for every fact. Steering in `.kiro/steering/` is the source of truth:
 - `product.md` (always): mission, audience, voice rule "evidence, not accusations"; never say fake/scam/fraud/lying.
 - `tech.md` (always): TypeScript strict, Node 24, npm workspaces, pure `packages/core`, vitest + fast-check, polite crawling.
 - `structure.md` (always): repo layout and where new things go.
