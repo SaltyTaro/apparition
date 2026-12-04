@@ -566,4 +566,32 @@ describe("Census_Page: CensusView", () => {
     }
     expect(screen.getByRole("link", { name: "Acme" }).getAttribute("href")).toBe("/company/greenhouse/acme");
   });
+
+  it("in Mask_Mode, leaves the evergreen phrases unmasked even when a company name matches a word", () => {
+    const summary = validCensusSummary();
+    summary.evergreenPhrases = [{ phrase: "general application", postings: 5 }, ...summary.evergreenPhrases];
+    summary.companyRows = [
+      ...summary.companyRows,
+      {
+        provider: "greenhouse",
+        board: "general",
+        companyName: "General",
+        postings: 5,
+        boardSourceUrl: "https://boards-api.greenhouse.io/v1/boards/general/jobs?content=true",
+        retrievedAt: CENSUS_RETRIEVED_AT,
+      },
+    ];
+    const { view } = buildCensusViewModel(summary, { masked: true, registryOrder: [] });
+    if (view.kind !== "available") throw new Error("expected an available census view");
+
+    expect(view.evergreenPhrases.map((p) => p.phrase)).toEqual([
+      "general application",
+      "always accepting applications",
+      "talent pool",
+    ]);
+    // The company itself is still masked.
+    const companies = view.companyRows.map((r) => r.company);
+    expect(companies).not.toContain("General");
+    expect(companies).not.toContain("Acme");
+  });
 });

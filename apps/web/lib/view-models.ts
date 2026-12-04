@@ -207,15 +207,27 @@ const VERBATIM_KEYS: ReadonlySet<string> = new Set([
   "generatedAtText",
 ]);
 
+/**
+ * VERBATIM_KEYS plus the census evergreen phrases. The phrases are fixed product vocabulary
+ * (census/ counts a known list), never company names, so a board token such as "general" must not
+ * rewrite "general application" in Mask_Mode.
+ */
+const CENSUS_VERBATIM_KEYS: ReadonlySet<string> = new Set([...VERBATIM_KEYS, "phrase"]);
+
 /** Masks a finished view (when `masked`) and reports the new registry keys. */
-function finish<T>(view: T, boards: readonly BoardIdentity[], opts: ViewModelOptions): Built<T> {
+function finish<T>(
+  view: T,
+  boards: readonly BoardIdentity[],
+  opts: ViewModelOptions,
+  verbatimKeys: ReadonlySet<string> = VERBATIM_KEYS,
+): Built<T> {
   if (!opts.masked) return { view, newMaskKeys: [] };
   const mask = buildMask(collectMaskEntities({ boards }), opts.registryOrder, {
     warn: (m) => safeLog(opts.warn ?? opts.log, m),
   });
   const known = new Set(opts.registryOrder.map((k) => k.toLowerCase()));
   return {
-    view: maskDeep(mask, view, VERBATIM_KEYS),
+    view: maskDeep(mask, view, verbatimKeys),
     newMaskKeys: mask.keys.filter((k) => !known.has(k)),
   };
 }
@@ -801,5 +813,5 @@ export function buildCensusViewModel(
       license: summary.license,
     },
   };
-  return finish(view, summary.companyRows, opts);
+  return finish(view, summary.companyRows, opts, CENSUS_VERBATIM_KEYS);
 }

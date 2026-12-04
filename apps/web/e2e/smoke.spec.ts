@@ -108,6 +108,37 @@ async function expectMasked(page: Page, name: string): Promise<void> {
   }
 }
 
+// External review: /census scrolled sideways on phones. Every visited page must fit a 390 px
+// viewport: document.documentElement.scrollWidth may not exceed the viewport width.
+const PHONE_WIDTH = 390;
+const PHONE_PATHS = [
+  "/",
+  "/about",
+  "/census",
+  "/census?mask=1",
+  CHECK_PATH,
+  `/check?url=${encodeURIComponent("https://job-boards.greenhouse.io/okta/jobs/7936541")}`,
+  `/company/greenhouse/${FIXTURE_BOARD}`,
+  "/company/greenhouse/brex",
+];
+
+test.describe("390 px phone viewport", () => {
+  test.use({ viewport: { width: PHONE_WIDTH, height: 844 } });
+
+  for (const path of PHONE_PATHS) {
+    test(`no horizontal scroll on ${path}`, async ({ page }) => {
+      await page.goto(path);
+      await expect(page.locator("main")).toBeVisible();
+      const { scrollWidth, viewport } = await page.evaluate(() => ({
+        scrollWidth: document.documentElement.scrollWidth,
+        viewport: window.innerWidth,
+      }));
+      expect(viewport).toBe(PHONE_WIDTH);
+      expect(scrollWidth, `document scrollWidth on ${path}`).toBeLessThanOrEqual(viewport);
+    });
+  }
+});
+
 test("demo path: home → check → company → only the living", async ({ page }) => {
   await walkDemoPath(page, false, true);
 

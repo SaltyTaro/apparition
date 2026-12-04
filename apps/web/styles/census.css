@@ -11,8 +11,14 @@
  * Motion: the scene's glow and float stop under prefers-reduced-motion.
  */
 
+/*
+ * Narrow screens: every grid here uses minmax(0, …) or min(100%, …) tracks, so no child's
+ * min-content width (a table, a long timestamp) can widen the page past the viewport. Tables
+ * scroll inside their own overflow-x wrapper instead.
+ */
 .census-page {
   display: grid;
+  grid-template-columns: minmax(0, 1fr);
   gap: var(--space-7);
   padding-block: var(--space-6) var(--space-9);
 }
@@ -31,6 +37,7 @@
 }
 
 .census-panel {
+  min-width: 0;
   display: flex;
   flex-direction: column;
   gap: var(--space-4);
@@ -62,6 +69,7 @@
 
 .census-panel__source {
   margin: auto 0 0;
+  overflow-wrap: anywhere;
   padding-top: var(--space-3);
   border-top: var(--border-hairline);
   font-size: var(--text-sm);
@@ -88,6 +96,7 @@
 
 .census-hero {
   display: grid;
+  grid-template-columns: minmax(0, 1fr);
   gap: var(--space-4);
   max-width: 56rem;
   padding-bottom: var(--space-5);
@@ -110,6 +119,7 @@
 
 .census-title {
   margin: 0;
+  overflow-wrap: anywhere;
   font-family: var(--font-display);
   font-size: var(--text-3xl);
   font-weight: var(--weight-display);
@@ -136,6 +146,7 @@
 
 .census-meta__item {
   display: grid;
+  min-width: 0;
   gap: var(--space-1);
 }
 
@@ -149,6 +160,7 @@
 
 .census-meta dd {
   margin: 0;
+  overflow-wrap: anywhere;
   max-width: 48ch;
   font-size: var(--text-sm);
   color: var(--slate-text);
@@ -191,6 +203,7 @@
 }
 
 .census-download__license {
+  overflow-wrap: anywhere;
   font-size: var(--text-sm);
   color: var(--mist-text);
 }
@@ -209,7 +222,7 @@
 
 .census-figures__list {
   display: grid;
-  grid-template-columns: repeat(auto-fit, minmax(14rem, 1fr));
+  grid-template-columns: repeat(auto-fit, minmax(min(100%, 14rem), 1fr));
   gap: var(--space-4);
   margin: 0;
   padding: 0;
@@ -276,6 +289,7 @@
   margin: 0;
   padding: var(--space-3) 0 0;
   list-style: none;
+  position: relative;
   overflow-x: auto;
 }
 
@@ -367,6 +381,12 @@
 
 /* ── Provider breakdown ──────────────────────────────────────────────────────────────────── */
 
+.census-providers__scroll {
+  position: relative;
+  max-width: 100%;
+  overflow-x: auto;
+}
+
 .census-providers__table {
   width: 100%;
   border-collapse: collapse;
@@ -433,6 +453,8 @@
 
 .census-phrase__text {
   flex: 1 1 14rem;
+  min-width: 0;
+  overflow-wrap: anywhere;
   font-family: var(--font-mono);
   font-size: var(--text-base);
   letter-spacing: var(--tracking-mono);
@@ -450,7 +472,7 @@
 
 .census-ontario__counts {
   display: grid;
-  grid-template-columns: repeat(auto-fit, minmax(9rem, 1fr));
+  grid-template-columns: repeat(auto-fit, minmax(min(100%, 9rem), 1fr));
   gap: var(--space-4);
   margin: 0;
 }
@@ -508,6 +530,7 @@
 
 .census-companies {
   display: grid;
+  grid-template-columns: minmax(0, 1fr);
   gap: var(--space-4);
 }
 
@@ -515,7 +538,13 @@
   margin: 0;
 }
 
+/*
+ * position: relative makes the wrapper the containing block of the absolutely positioned
+ * .visually-hidden text inside its source links; without it they escape the scroll clip and
+ * widen the whole document on narrow screens.
+ */
 .census-table-wrap {
+  position: relative;
   overflow-x: auto;
   background-color: var(--night-ink-raised);
   border: var(--border-hairline);
@@ -659,6 +688,7 @@
 
 .census-table__source {
   font-size: var(--text-sm);
+  overflow-wrap: anywhere;
   max-width: 22rem;
 }
 
@@ -739,6 +769,7 @@
 }
 
 .census-empty__plate {
+  min-width: 0;
   display: grid;
   gap: var(--space-4);
 }
@@ -783,6 +814,8 @@
 }
 
 .census-copy__section {
+  min-width: 0;
+  overflow-wrap: anywhere;
   padding: var(--space-6);
   background-color: var(--night-ink-raised);
   border: var(--border-hairline);
