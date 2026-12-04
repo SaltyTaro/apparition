@@ -1,0 +1,13 @@
+**/node_modules
+**/.next
+**/.cache
+**/coverage
+**/test-results
+**/playwright-report
+.git
+census/raw
+docs
+*.log
+.env
+.env.*
+!.env.example
